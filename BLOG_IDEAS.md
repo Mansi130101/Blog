@@ -25,6 +25,8 @@ Theme tags: AI & Machine Learning, Deep Learning, Computer Vision, Generative AI
 - [ ] **Why language models give confident wrong answers.** Explain uncertainty, grounding, and practical verification.
 - [ ] **Split learning vs. federated learning.** Follow up on the SGLR posts with a comparison of data flow, communication costs, and privacy limitations.
 
+- [ ] **Meters or centimeters? A hands-on guide to scaling neural network inputs** Follow a two-input toy model to see how changing measurement units affects its calculations. Adjust a weight to preserve the prediction, then practice scaling a small table of inputs and learn why scaling rules should come from training data only. Reader prompt: If you changed an input from meters to centimeters, how would you adjust its weight to keep the prediction unchanged? Follow-up to [this published article](https://medium.com/@mansiuniyal130101/what-happens-inside-a-neural-network-1d6b21a5b83e). <!-- idea: followup-d6b68ad5400e5882 -->
+
 ### Stories and experiments
 
 - [ ] **One dataset, three models, and the mistakes that mattered.** Run a small comparison and tell the story through failure cases, not just scores.

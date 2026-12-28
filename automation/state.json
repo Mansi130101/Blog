@@ -37,7 +37,9 @@
             "detail": "2 x 0.6 - 1 x 0 - 0.4 = 0.8. Sigmoid(0.8) is approximately 0.69."
           }
         ]
-      }
+      },
+      "maintenance_status": "complete",
+      "follow_up_id": "followup-d6b68ad5400e5882"
     }
   }
 }
