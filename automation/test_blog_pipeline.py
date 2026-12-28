@@ -311,6 +311,8 @@ class PipelineTests(unittest.TestCase):
         self.assertNotEqual(Path(kwargs["cwd"]), self.root)
         self.assertFalse(kwargs["shell"])
         self.assertIn("An accessible introduction", kwargs["input"])
+        self.assertIn("Hindu/Sanatan scripture or katha", kwargs["input"])
+        self.assertIn("Bhagavad", kwargs["input"])
         self.assertNotIn(kwargs["input"], args[0])
 
     def test_published_links_and_plain_publication_checklist_are_parsed_correctly(self):

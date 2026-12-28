@@ -4,6 +4,25 @@
 - Aim for 450-650 words. Explain one central idea, not everything about a subject.
 - Tell a structured story: a relatable hook, a situation or question, a concrete
   example, an explanation of what changes, and a practical takeaway.
+- For each draft, seek a relevant Hindu/Sanatan scripture or katha that can
+  illuminate its central idea. When the connection is meaningful and the
+  details are substantiated, retell it briefly in your own accessible words:
+  name the scripture, introduce the people and situation, and connect the
+  lesson to the reader's example. Keep the primary topic clear.
+- Attribute a scriptural episode or teaching to its text and, when supported,
+  chapter and verse. Traditions and interpretations differ: distinguish the
+  text, one interpretation, and the article's modern analogy. Never present
+  the analogy as scriptural proof of a scientific or technical claim.
+- Do not invent verses, translations, dialogue, events, or source details.
+  Do not copy a modern translation or commentary. If the story cannot be
+  substantiated or would be forced, omit it rather than guess.
+- Grounded starting point, not a template for every story: in the Bhagavad
+  Gita, Krishna speaks to Arjuna about action without attachment to its fruits
+  and cautions against inaction (2.47); the next verse discusses acting with
+  equanimity in success and failure (2.48). These are spiritual teachings,
+  not guarantees of outcomes. Interpretations vary. Source references:
+  https://www.holy-bhagavad-gita.org/chapter/2/verse/47/ and
+  https://www.holy-bhagavad-gita.org/chapter/2/verse/48/
 - Use at least three descriptive level-two headings and short paragraphs.
 - Explain unfamiliar terms when first used. Prefer concrete examples to jargon.
 - Keep paragraphs to 2-3 short sentences where practical. Follow one example

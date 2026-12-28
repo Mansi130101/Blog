@@ -10,6 +10,7 @@ The connecting thread: make complex ideas approachable, explore inner growth tho
 - Replace its title with a link to the published article when checking it off.
 - Treat the titles as working titles, not commitments or claims about experiences.
 - Ground personal stories in real experiences. Label fictional examples clearly.
+- Where relevant and substantiated, connect a simple story to a named Hindu/Sanatan scripture or katha; distinguish the traditional teaching from the modern analogy.
 - Use the theme tags below as starting points; add narrower tags for each article.
 
 ## AI and machine learning
@@ -109,6 +110,7 @@ Theme tags: GRE Preparation, Vocabulary, Study Strategy.
 - [ ] State the reader's question and the useful takeaway.
 - [ ] Check existing posts so the article adds a new angle; link relevant earlier writing.
 - [ ] Include a concrete example, observation, or appropriately bounded experiment.
+- [ ] Consider a relevant, sourced Hindu/Sanatan katha; retell it accessibly and do not invent scriptural details or treat an analogy as scientific evidence.
 - [ ] Follow the [editorial guide](automation/EDITORIAL_GUIDE.md): a clear hook, structured story, and short, beginner-friendly explanations.
 - [ ] Include an original, relevant illustration with alt text and an AI-assisted caption; verify its labels and any numbers.
 - [ ] Include a short "Your turn" exercise and one useful reader question; never manufacture comments or engagement.

@@ -25,6 +25,11 @@ New posts use a concrete hook, clear sections, a worked example, an original
 illustration with alt text and a native caption, a short **Your turn** exercise
 and question, and 3-5 final **Summary notes** bullets. Eligible themes rotate.
 An existing ready draft takes precedence over selecting another topic.
+The generator also seeks a relevant Hindu/Sanatan katha or scriptural teaching
+to retell in accessible language, with a named source and a clear connection
+to the story. It must not invent details, treat interpretation as scientific
+proof, or force an irrelevant analogy. The guide provides a sourced starting
+point; automated checks cannot verify scriptural or interpretive accuracy.
 
 **Preview/end-note preference:** use the real opening as the preview description.
 Do not put AI-disclosure text in that description or at the article beginning.
