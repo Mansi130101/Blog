@@ -1,0 +1,76 @@
+"""Read-only loopback status service. No publishing or browser-control endpoints."""
+
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import html
+import json
+from pathlib import Path
+
+from blog_pipeline import ROOT, Pipeline, read_json
+from local_worker import runtime_directory
+
+
+def optional_json(path):
+    try:
+        return read_json(path)
+    except (OSError, ValueError):
+        return None
+
+
+def status(root=ROOT, runtime=None):
+    runtime = runtime or runtime_directory()
+    journal = optional_json(root / "automation" / "state.json") or {"posts": {}}
+    metrics = optional_json(runtime / "engagement.json")
+    try:
+        plan = Pipeline(root).plan()
+    except Exception as error:
+        plan = {"blocked": str(error)}
+    return {
+        "observed_at": datetime.now(timezone.utc).isoformat(),
+        "schedule": "09:00 and 18:00 India time daily; local Windows Task Scheduler",
+        "availability": "Host awake, owner logged in, clean synced main, and valid browser/Copilot/Git credentials required.",
+        "last_run": optional_json(runtime / "last-run.json"), "queue": plan,
+        "analytics": {"available": metrics is not None, "sampled_at": metrics.get("sampled_at") if metrics else None,
+                      "stories_measured": len(metrics.get("stories", [])) if metrics else None,
+                      "note": "Private metrics remain in local app data, not this endpoint or Git."},
+        "posts": [{"title": item["title"], "status": item["status"], "url": item.get("url"),
+                   "maintenance_status": item.get("maintenance_status")}
+                  for item in journal["posts"].values()],
+    }
+
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path not in {"/", "/health", "/status"}:
+            self.send_error(404)
+            return
+        if self.path == "/health":
+            data = {"ok": True, "service": "blog-automation-status"}
+        else:
+            data = status()
+        text = json.dumps(data, indent=2)
+        content_type = "application/json; charset=utf-8"
+        if self.path == "/":
+            text = ('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="60">'
+                    '<title>Blog automation status</title><h1>Blog automation</h1>'
+                    '<p>Read-only status. Refreshes every minute. '
+                    'Current task enabled/next-run state is available in Windows Task Scheduler.</p><pre>'
+                    + html.escape(text) + "</pre>")
+            content_type = "text/html; charset=utf-8"
+        encoded = text.encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(encoded)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
+        self.end_headers()
+        self.wfile.write(encoded)
+
+    def log_message(self, format, *args):
+        pass
+
+
+if __name__ == "__main__":
+    port = read_json(ROOT / "automation" / "config.json").get("status_port", 8765)
+    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()

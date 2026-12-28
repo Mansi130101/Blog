@@ -107,7 +107,8 @@ Theme tags: GRE Preparation, Vocabulary, Study Strategy.
 - [ ] Include a concrete example, observation, or appropriately bounded experiment.
 - [ ] Follow the [editorial guide](automation/EDITORIAL_GUIDE.md): a clear hook, structured story, and short, beginner-friendly explanations.
 - [ ] Include an original, relevant illustration with alt text and an AI-assisted caption; verify its labels and any numbers.
-- [ ] Finish with 3-5 crisp bullet-point summary notes and keep the AI disclosure/footer.
+- [ ] Include a short "Your turn" exercise and one useful reader question; never manufacture comments or engagement.
+- [ ] Finish with 3-5 crisp bullet-point summary notes and an understated AI end note; keep AI-disclosure text out of the preview description.
 - [ ] Verify factual claims against current, credible sources and distinguish evidence, opinion, and personal belief.
 - [ ] Avoid unsupported health claims, fabricated results, and identifying details about others without permission.
 - [ ] Edit for clarity and accessibility, choose relevant tags, and add the published link to this checklist.

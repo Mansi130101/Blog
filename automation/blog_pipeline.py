@@ -105,9 +105,6 @@ class Medium:
 
 
 def generate_with_copilot(idea, evidence, config):
-    executable = shutil.which("copilot")
-    if not executable:
-        raise Blocked("Copilot CLI is not installed.")
     prompt = (
         "Return only a JSON object with title, content (Markdown), tags "
         "(1-5 short strings), and illustration (an object with title, alt, caption, "
@@ -139,6 +136,13 @@ def generate_with_copilot(idea, evidence, config):
                       "author_evidence": evidence,
                       "reference_urls": config["reference_urls"]})
     )
+    return request_json_with_copilot(prompt, config["generation_timeout_seconds"])
+
+
+def request_json_with_copilot(prompt, timeout):
+    executable = shutil.which("copilot")
+    if not executable:
+        raise Blocked("Copilot CLI is not installed.")
     env = dict(os.environ)
     for key in list(env):
         if key in {"MEDIUM_TOKEN", "MEDIUM_INTEGRATION_TOKEN", "GITHUB_TOKEN",
@@ -150,7 +154,7 @@ def generate_with_copilot(idea, evidence, config):
                 [executable, "--available-tools", "--no-custom-instructions",
                  "--disable-builtin-mcps", "--no-ask-user", "--silent"],
                 cwd=work, env=env, capture_output=True, text=True, encoding="utf-8",
-                timeout=config["generation_timeout_seconds"], check=False,
+                timeout=timeout, check=False,
                 shell=False, input=prompt,
             )
         except (OSError, subprocess.TimeoutExpired) as error:
@@ -181,6 +185,10 @@ class Pipeline:
     def client(self):
         if self.medium is not None:
             return self.medium
+        if self.config.get("publisher") == "browser":
+            from browser_medium import BrowserMedium
+            self.medium = BrowserMedium(self.root, self.config)
+            return self.medium
         token = os.environ.get("MEDIUM_TOKEN")
         if not token:
             raise Blocked("MEDIUM_TOKEN is missing; do not put credentials in the repository.")
@@ -188,7 +196,10 @@ class Pipeline:
         return self.medium
 
     def publishing_preflight(self):
-        if not self.config["allow_unsupported_medium_api"]:
+        browser = self.config.get("publisher") == "browser"
+        if browser and not self.config.get("allow_browser_publication"):
+            raise Blocked("Browser publication is disabled in automation/config.json.")
+        if not browser and not self.config["allow_unsupported_medium_api"]:
             raise Blocked("Medium's API is unsupported; explicit legacy-API opt-in is disabled.")
         if not self.config["allow_unreviewed_ai_publication"]:
             raise Blocked("Unreviewed AI publication is disabled in automation/config.json.")
@@ -205,14 +216,27 @@ class Pipeline:
         for record in self.state["posts"].values():
             if record["status"] in UNCERTAIN:
                 raise Blocked("An uncertain publication needs reconciliation before another run.")
+        eligible = []
         for idea in self.ideas:
             record = self.state["posts"].get(idea["id"])
             if idea["done"] or (record and record["status"] == "published"):
                 continue
             if idea["needs_evidence"] and not self.evidence(idea):
                 continue
-            return idea
-        return None
+            if record and record["status"] == "ready":
+                return idea
+            eligible.append(idea)
+        if not eligible:
+            return None
+        if not self.config.get("rotate_themes"):
+            return eligible[0]
+        themes = {idea["id"]: idea["theme"] for idea in self.ideas}
+        recent = [record.get("theme", themes.get(key, ""))
+                  for key, record in self.state["posts"].items() if record["status"] == "published"][-5:]
+        def priority(idea):
+            theme = idea["theme"]
+            return recent.count(theme), max((i for i, value in enumerate(recent) if value == theme), default=-1)
+        return min(eligible, key=priority)
 
     def plan(self):
         selected = self.select()
@@ -221,7 +245,9 @@ class Pipeline:
             "selected": None if selected is None else selected["id"],
             "evidence_blocked": [i["id"] for i in self.ideas
                                  if not i["done"] and i["needs_evidence"] and not self.evidence(i)],
-            "live_publishing_enabled": bool(self.config["allow_unsupported_medium_api"]
+            "live_publishing_enabled": bool(
+                (self.config.get("allow_browser_publication") if self.config.get("publisher") == "browser"
+                 else self.config["allow_unsupported_medium_api"])
                                              and self.config["allow_unreviewed_ai_publication"]),
         }
 
@@ -235,6 +261,8 @@ class Pipeline:
             raise Blocked("Draft title is invalid.")
         if not isinstance(content, str) or not isinstance(tags, list):
             raise Blocked("Draft needs Markdown content and tags.")
+        if self.config["disclosure"] in content or self.config["footer"] in content:
+            raise Blocked("The AI-generated note belongs only in the pipeline-added end footer.")
         if not 1 <= len(tags) <= 5 or any(not isinstance(t, str) or not 1 <= len(t) <= 25 for t in tags):
             raise Blocked("Medium requires 1-5 tags of 1-25 characters.")
         words = len(content.split())
@@ -248,6 +276,10 @@ class Pipeline:
             raise Blocked("Draft contains an unapproved reference URL.")
         if len(re.findall(r"^## .+", content, re.M)) < 3:
             raise Blocked("Draft needs a structured story with at least three section headings.")
+        if self.config.get("require_interaction"):
+            interaction = re.search(r"^## Your turn\s*\n([\s\S]*?)(?=^## |\Z)", content, re.M)
+            if not interaction or "?" not in interaction[1] or len(interaction[1].split()) > 100:
+                raise Blocked("Draft needs a short Your turn exercise and reader question.")
         summary = re.search(r"^## Summary notes\s*\n([\s\S]*)\Z", content, re.M)
         if not summary or not 3 <= len(re.findall(r"^- .+", summary[1], re.M)) <= 5:
             raise Blocked("Draft needs 3-5 bullet-point summary notes at the end.")
@@ -259,8 +291,7 @@ class Pipeline:
                 raise Blocked("Draft must include its original illustration with alt text.")
         elif content.count("<!-- illustration -->") != 1 or "![" in content:
             raise Blocked("Draft needs exactly one illustration placeholder, not generated image links.")
-        content = (f"*{self.config['disclosure']}*\n\n{content.strip()}"
-                   f"\n\n---\n\n*{self.config['footer']}*\n")
+        content = f"{content.strip()}\n\n---\n\n*{self.config['footer']}*\n"
         return title, content, tags
 
     def generate(self):
@@ -273,7 +304,11 @@ class Pipeline:
                 raise Blocked("Unrecognized publication state.")
             self.validate_ready(idea["id"], existing)
             return {"status": "ready", "id": idea["id"], "reused": True}
+        backlog = self.root / "BLOG_IDEAS.md"
+        original_queue, original_state = backlog.read_bytes(), self.state_path.read_bytes()
         draft = self.generator(idea, self.evidence(idea), self.config)
+        if backlog.read_bytes() != original_queue or self.state_path.read_bytes() != original_state:
+            raise Blocked("Backlog or journal changed during generation; concurrent work was preserved.")
         self.prepare_content(draft, idea)
         illustration = draft.get("illustration")
         try:
@@ -290,7 +325,7 @@ class Pipeline:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
         self.state["posts"][idea["id"]] = {
-            "status": "ready", "title": title, "tags": tags, "illustration": illustration,
+            "status": "ready", "title": title, "tags": tags, "illustration": illustration, "theme": idea["theme"],
         }
         backlog = self.root / "BLOG_IDEAS.md"
         if not MARKER.search(idea["line"]):
@@ -314,7 +349,8 @@ class Pipeline:
         if not record or record["status"] != "ready":
             raise Blocked("Generate and persist a draft before claiming publication.")
         self.validate_ready(idea["id"], record)
-        record.update(status="publishing", attempt=attempt, medium_user_id=user_id)
+        record.update(status="publishing", attempt=attempt, medium_user_id=user_id,
+                      publishing_method=self.config.get("publisher", "legacy-api"))
         self.save()
         return {"status": "publishing", "id": idea["id"]}
 
@@ -331,22 +367,37 @@ class Pipeline:
         checkpoint()
         # The remote journal is already 'publishing'. An ambiguous response is never retried.
         try:
-            published = self.client().publish(user_id, {
+            payload = {
                 "title": record["title"], "contentFormat": "markdown",
                 "content": content, "tags": record["tags"], "publishStatus": "public",
                 "notifyFollowers": False,
-            })
+            }
+            if self.config.get("publisher") == "browser":
+                payload.update(idea_id=idea_id, attempt=attempt,
+                               imagePath=str(self.illustration_path(idea_id)),
+                               imageUrl=f"{ILLUSTRATION_BASE}/{idea_id}.png",
+                               illustration=record["illustration"], footer=self.config["footer"])
+            published = self.client().publish(user_id, payload)
             url = published.get("url", "")
             parsed = urllib.parse.urlparse(url)
             if not published.get("id") or parsed.scheme != "https" or parsed.netloc != "medium.com":
                 raise Blocked("Medium returned an unrecognized publication result.")
             if published.get("publishStatus") != "public":
                 raise Blocked("Medium did not confirm public publication.")
-        except Exception:
+        except Exception as error:
             record["status"] = "needs_reconciliation"
+            for source, destination in (("draft_url", "medium_draft_url"),
+                                        ("candidate_url", "publication_candidate_url")):
+                candidate = getattr(error, source, None)
+                if candidate and candidate.startswith("https://medium.com/"):
+                    record[destination] = candidate
             self.save()
             raise
         record.update(status="published", medium_id=published["id"], url=url)
+        if self.config.get("maintain_ideas"):
+            record["maintenance_status"] = "pending"
+        if published.get("medium_draft_url"):
+            record["medium_draft_url"] = published["medium_draft_url"]
         self.save()
         backlog = self.root / "BLOG_IDEAS.md"
         lines = backlog.read_text(encoding="utf-8").splitlines()
@@ -383,12 +434,9 @@ class Pipeline:
         if not self.draft_path(idea_id).is_file():
             raise Blocked("Journal refers to a missing draft.")
         content = self.draft_path(idea_id).read_text(encoding="utf-8")
-        if not content.startswith(f"*{self.config['disclosure']}*\n\n"):
-            raise Blocked("Early AI disclosure is missing.")
         if not content.endswith(f"*{self.config['footer']}*\n"):
             raise Blocked("AI footer is missing.")
-        body = content.removeprefix(f"*{self.config['disclosure']}*\n\n")
-        body = body.removesuffix(f"\n\n---\n\n*{self.config['footer']}*\n")
+        body = content.removesuffix(f"\n\n---\n\n*{self.config['footer']}*\n")
         self.prepare_content({"title": record["title"], "tags": record["tags"], "content": body},
                              image_url=f"{ILLUSTRATION_BASE}/{idea_id}.png")
         if self.illustration_markdown(idea_id, record["illustration"]) not in body:

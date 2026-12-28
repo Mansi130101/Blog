@@ -1,5 +1,3 @@
-*This article was generated with AI assistance.*
-
 You pick up a banana. It looks yellow, but feels firm. Is it ready to eat?
 
 A neural network can turn observations into a prediction. To see how, follow

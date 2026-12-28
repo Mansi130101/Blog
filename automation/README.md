@@ -1,267 +1,146 @@
 # Blog automation
 
-One eligible idea per run, in backlog order. The workflow can generate and publish
-without per-post approval **after initial account setup**, but live publication is
-disabled by default. Medium's API is unsupported; credentials cannot be provisioned
-by this repository, and working legacy API access is not guaranteed.
+Medium is the destination, not GitHub Pages. A bounded Windows worker uses the
+owner-authorized Edge profile, Copilot CLI, and Playwright. It can prepare and
+publish at most one illustrated article per run without a per-post prompt.
 
-## Structure and behavior
+The first live browser publication was verified anonymously:
+[What happens inside a neural network?](https://medium.com/@mansiuniyal130101/what-happens-inside-a-neural-network-1d6b21a5b83e).
+Do not overwrite its subsequent manual improvements or publish it again as a test.
 
-- `BLOG_IDEAS.md` is the canonical queue. Generation adds an identifier comment;
-  preserve it when editing a title. Only confirmed publication checks an item off.
-- `automation/config.json` holds non-secret editorial settings and publishing opt-ins.
-- `automation/state.json` is the durable publication journal. Never delete or reset it
-  to retry a post.
-- `posts/drafts/<idea-id>.md` is the canonical generated article. The journal stores
-  its title, tags, and illustration specification; generation revalidates and reuses
-  an existing ready draft.
-- `automation/EDITORIAL_GUIDE.md` is the shared writing specification, loaded into
-  every generator prompt.
-- `posts/illustrations/<idea-id>.png` is the rendered diagram for the article.
-  The structured specification in the journal is its editable source. Both the
-  draft and its PNG are committed before a publication attempt.
-- `automation/evidence/<idea-id>.md`, when supplied, contains actual author notes or
-  experiment results. All 15 story/experiment prompts wait for this evidence.
-  Do not commit private information. Notes are not automatic proof of correctness.
-- `.github/workflows/blog-automation.yml` tests on relevant pushes and offers manual
-  `plan`, `check-generator`, `generate`, and `publish` modes.
+## Canonical files
 
-Every generated article has a short italic AI footer. It also has a brief disclosure
-at the beginning: Medium asks for disclosure within the first two paragraphs, so a
-footer alone is insufficient. Neither Markdown nor Medium's legacy API guarantees
-a smaller font size; italics provide understated formatting.
+- `BLOG_IDEAS.md`: the queue. Preserve `<!-- idea: ID -->` markers when editing.
+  Only confirmed publication checks an item off and adds its public link.
+- `config.json`: non-secret publishing opt-ins and editorial settings.
+- `state.json`: durable publication claims, outcomes, and follow-up maintenance.
+  Never reset it to retry a potentially completed publication.
+- `EDITORIAL_GUIDE.md`: prompt-loaded writing requirements.
+- `posts/drafts/<id>.md` and `posts/illustrations/<id>.png`: canonical article
+  and original diagram, committed and pushed before publication.
+- `evidence/<id>.md`: actual author evidence for personal stories and experiments.
+  Never invent experiences or results, or commit private author notes.
 
-The generator is Copilot CLI, run outside the checkout with no model tools and
-without publishing or repository-write tokens in its environment. Generated links
-must come from the configured reference list, apart from the exact pipeline-created
-illustration URL for that article. Prompts are passed over standard input
-to avoid Windows command-wrapper quoting problems; off-topic titles are rejected.
-These are mechanical checks, **not**
-a guarantee of factual correctness, originality, or compliance. No LLM reviewer can
-certify those properties. The publishing opt-in explicitly acknowledges that risk.
+New posts use a concrete hook, clear sections, a worked example, an original
+illustration with alt text and a native caption, a short **Your turn** exercise
+and question, and 3-5 final **Summary notes** bullets. Eligible themes rotate.
+An existing ready draft takes precedence over selecting another topic.
 
-## Local checks
+**Preview/end-note preference:** use the real opening as the preview description.
+Do not put AI-disclosure text in that description or at the article beginning.
+Add `*AI-generated content.*` only at the end. Italics are understated; Medium
+does not guarantee a smaller body font. The diagram retains its separate
+AI-assisted attribution. Medium's guidance asks for early disclosure, so this
+explicit owner-selected end-only placement may not meet its guidance.
 
-Use a project virtual environment for dependencies rather than changing a shared
-Python installation:
+Mechanical tests cannot guarantee factual correctness, originality, policy
+compliance, or that unreviewed AI prose is ready for publication.
+
+## Independent local schedule and status
+
+The cadence is **09:00 and 18:00 India time daily**. The canonical UTC cron is
+`30 3,12 * * *` in `.github/workflows/blog-automation.yml`; the Windows installer
+derives its daily triggers from that value. Do not enable a second hosted
+publisher. The GitHub workflow tests pushes and allows manual generation;
+hosted browser publication is explicitly rejected.
+
+With the existing local Python/Pillow, Node.js 22+, installed Edge, and authorized
+Copilot/Git credentials:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r automation\requirements.txt
 python -m unittest discover -s automation -p "test_*.py" -v
-python automation\blog_pipeline.py plan
+Push-Location automation
+npm test
+Pop-Location
+python automation\local_worker.py check
+.\automation\install-local.ps1
 ```
 
-With an authenticated Copilot CLI, `python automation\blog_pipeline.py generate`
-generates one draft but never publishes. Pillow renders the diagrams; CI installs
-the same dependency manifest before running the pipeline or its tests.
+For a fresh checkout, install `automation\requirements.txt` in a project virtual
+environment and run `npm ci --ignore-scripts` from `automation` first.
+The installer records the selected Python executable and PATH outside Git.
+Run it from the intended environment. No global identity or credentials change.
 
-## Draft quality and illustrations
+Two limited, current-user Windows tasks belong to this setup:
+`Blog-Medium-Autopublish` and `Blog-Automation-Status`. The first starts only at
+future scheduled slots, not on installation or after missed slots. The second
+starts the read-only status service now and at owner logon, with bounded restart.
+Overlapping task starts are ignored. The worker has a 25-minute limit and no
+automatic publication retry.
 
-Every new article follows a hook, concrete situation, worked example, and takeaway,
-with at least three descriptive sections. The target is 450-650 words, with an
-800-word hard ceiling, and the final section is `## Summary notes` with 3-5 bullets.
+Status: **http://127.0.0.1:8765/**, `/health`, and `/status`. There are no HTTP
+publishing, editing, or browser-control endpoints. The dashboard shows last-run
+errors, journal outcomes, queue readiness, and analytics freshness, not private
+engagement counts. Check Windows Task Scheduler for current enabled/next-run state.
 
-Generation requires a topic-specific diagram: a title, alt text, caption, and 3-6
-short labeled steps. This can illustrate a process, concept, timeline, or worked
-example without inventing measurements. Pillow renders an original PNG, with
-AI-assisted labeling in the image and the article caption. A missing, invalid, or
-unrenderable diagram blocks generation. Missing assets or an edited draft that no
-longer meets the requirements also block reuse and publication.
+This is not a cloud deployment or a Windows system service: the host must remain
+awake and the owner logged in. Browser windows may appear during a run. Headless
+access failed during setup; normal Edge is used rather than attempting to bypass
+platform controls. Network access, a clean synchronized `main`, and valid Medium,
+Copilot, and Git credentials remain necessary. No always-on availability is promised.
 
-Markdown uses a public `raw.githubusercontent.com` URL for the committed PNG,
-**not GitHub Pages**. That URL only becomes accessible after pushing the image.
-The legacy Medium API receives this Markdown URL; its actual image ingestion has
-not been verified. A browser publisher must upload the local PNG into Medium's
-editor, preserve the caption and alt text where supported, and check the rendered
-article rather than paste Markdown and assume it becomes a Medium image.
+## One bounded editorial cycle
 
-These are original diagram visualizations, not generated photos. Structured
-storytelling and correctness still need qualitative inspection; heading and
-bullet checks alone do not prove good writing.
+`python automation\local_worker.py run` performs one real publication cycle;
+do not use it as a harmless connectivity check. It locks this checkout, safely
+fast-forwards clean `main`, checks the exact Medium account, attempts a read-only
+engagement sample, finishes pending follow-up maintenance, generates/reuses one
+eligible article, pushes the draft and unique claim, publishes once, and pushes
+the outcome. After success it adds one novel, interactive follow-up to the queue.
 
-## Medium browser publishing: proposed, not connected
+`python automation\local_worker.py maintain` only maintains a previously
+published article's backlog. Maintenance has its own durable completion marker;
+failure or restart must not republish a completed article or add duplicate ideas.
 
-Medium remains the destination. Playwright MCP can control an authorized browser
-session through the editor, without needing a Medium integration token. It is not
-currently configured or connected by this repository, and this route has not been
-tested against the live Medium editor. No browser-publishing worker is installed
-or scheduled. The existing `publish` mode remains the legacy API path.
+Engagement collection reads the authenticated Stats table: lifetime presentations,
+views, and reads for up to ten recent rows, with timestamp and scope. Missing
+values remain `null`. Counts are not age-normalized; new posts and small samples
+do not prove popularity. Follow-up generation uses an observational signal only
+when at least 100 views are measured. Otherwise it selects a useful evergreen
+angle without claiming readers requested it. No fake comments or engagement.
 
-For a future local setup, prefer a dedicated browser profile outside the checkout.
-With Node.js 20+ and Microsoft Edge installed, the documented Copilot CLI and
-Playwright MCP configuration can be combined as follows:
+Private metrics, browser credentials, screenshots and runtime reports remain
+under `%LOCALAPPDATA%\BlogAutomation` or `%LOCALAPPDATA%\BlogMediumBrowser`,
+never in Git. Stats access encountered a real Cloudflare block during native
+driver testing. Analytics failure is recorded as unavailable and does not invent
+counts or alone block an otherwise safe publication.
+
+## Ownership, pause and recovery
+
+The pinned destination is `@mansiuniyal130101`; another account stops the run.
+The worker uploads the local PNG, preserves alt text/caption and summary bullets,
+sets a topic-only preview, selects exact existing topics, disables subscriber
+email, and verifies free public access anonymously. It neither purchases tools
+nor enables a paywall.
+
+Pause future owned tasks without terminating an in-progress publication:
 
 ```powershell
-copilot mcp add medium-browser -- npx -y @playwright/mcp@latest --browser msedge --user-data-dir "$env:LOCALAPPDATA\BlogMediumBrowser"
-copilot mcp list --json
+.\automation\install-local.ps1 -Pause
 ```
 
-This is a user-level MCP configuration command, not something the workflow runs.
-It is a setup example, not a command executed during this implementation.
-After adding it, `/mcp reload` inside Copilot reloads the configured MCP servers.
-Treat the profile as a credential store: keep it local and restrict access to its
-Windows account. Do not copy cookies, profile files, or authentication state into
-Git or Actions artifacts. Do not attach to unrelated existing tabs or profiles.
-Only one browser instance should use this profile at a time.
+Re-run the installer to enable future slots again. It refuses to overwrite tasks
+with different ownership metadata. No catch-up posting burst is enabled.
 
-The owner would sign in interactively once in that dedicated profile. An authorized
-publisher could then verify `@mansiuniyal130101`, create the article, upload its PNG,
-check formatting, disclosures, tags, and free-public access, publish, and verify
-the public URL before marking the idea complete. Login, MFA, CAPTCHA, expired
-sessions, account restrictions, or unexpected editor changes must stop the run;
-do not bypass them or retry an uncertain Publish click. Use the same durable
-claim/reconciliation discipline as the existing pipeline.
+For expired login or a human challenge, use `.\automation\open-browser.ps1`,
+complete it yourself in the dedicated profile, verify the correct account, then
+close that browser before a worker run. Do not share that profile with unrelated
+automation, copy cookies, expose a debugging port, or bypass a CAPTCHA.
 
-A fresh GitHub-hosted runner cannot use a browser profile on this Windows machine.
-Generation can remain in Actions, but this design needs a separately implemented,
-authorized local browser worker on a machine that stays available. It cannot
-guarantee permanently unattended publishing. Browser automation must also comply
-with Medium's current terms and publishing rules; it is not permission to evade
-platform controls or disguise AI-generated content as human-written.
+Before the final click, the journal claim must be committed, pushed, clean and
+still synchronized with live `origin/main`. An exclusive, flushed local click
+marker prevents repeating the same submission. A timeout or crash after claiming
+leaves `publishing` or `needs_reconciliation`; subsequent runs stop. Inspect
+Medium and local run artifacts and record the actual post ID/URL. Reset to ready
+only after independently confirming no public article was created.
 
-The name "Jedi" has not been identified as an available browser tool here; no
-integration or capability is assumed.
+If Git push fails, preserve the local commit/journal and resolve synchronization;
+do not discard it to make the worker run. A stale Git-directory
+`blog-automation.lock` must be checked against actual running work and journal
+state before removing that exact file. Age alone is not disposal authorization.
 
-References: [Playwright MCP profiles and setup](https://github.com/microsoft/playwright-mcp#user-profile)
-and [Medium API/importing guidance](https://help.medium.com/hc/en-us/articles/213480228-API-Importing).
-
-## Credentials and one-time activation
-
-1. **GitHub account:** use the account that owns or administers this repository.
-   Verify `.permissions.admin` with the command below. A different signed-in
-   account may read the public repo without access to Actions settings or secrets;
-   Git push can use a separate credential.
-   Switching `gh` accounts is an explicit account change, not something the
-   automation does silently.
-
-   ```powershell
-   gh auth status --hostname github.com
-   gh auth switch --hostname github.com --user Mansi130101
-   gh api repos/Mansi130101/Blog --jq ".permissions"
-   ```
-
-   If the owner account is not signed in, use `gh auth login --hostname github.com`
-   and complete GitHub's authorization. Adding workflows through Git over HTTPS
-   may require the OAuth `workflow` scope:
-   `gh auth refresh --hostname github.com --scopes repo,workflow`.
-   Additional scopes do not give a different account ownership of this repository.
-   Do not log out, replace Git credentials, or change global Git identity.
-
-2. **Generator:** create a dedicated credential supported by Copilot CLI with
-   Copilot access and, for a fine-grained PAT, the **Copilot Requests** permission.
-   Store it as the Actions secret `BLOG_COPILOT_TOKEN`. Classic PATs are not
-   supported by Copilot CLI. The workflow's ordinary `GITHUB_TOKEN` is not assumed
-   to provide Copilot access. Existing local CLI login does not authenticate a
-   fresh GitHub-hosted runner.
-
-3. **Medium:** if this account already has an integration token, store it as the
-   Actions secret `MEDIUM_TOKEN`. Check Medium account settings for legacy
-   Integration Tokens. The archived documentation does not establish that new
-   tokens are still available to this account. If the option is absent and no
-   usable token exists, ask Medium support whether account access is possible;
-   there is no verified, supported new-integration path here. Do not copy browser
-   cookies, bypass login challenges, or paste tokens into chat, files, or commands.
-
-   Secret entry prompts hide input:
-
-   ```powershell
-   gh secret set BLOG_COPILOT_TOKEN --repo Mansi130101/Blog
-   gh secret set MEDIUM_TOKEN --repo Mansi130101/Blog
-   ```
-
-4. **Dry run:** allow GitHub Actions in repository settings, then dispatch `plan`,
-   `check-generator`, and `generate`. The generator check makes one small real
-   model request on a fresh runner without modifying drafts, the journal, or
-   Medium. Merely reusing an existing draft does not validate the token.
-   Ensure the workflow can commit with `contents: write` and the
-   branch's rules allow that push.
-
-   ```powershell
-   gh workflow run blog-automation.yml --repo Mansi130101/Blog -f mode=plan
-   gh workflow run blog-automation.yml --repo Mansi130101/Blog -f mode=check-generator
-   gh workflow run blog-automation.yml --repo Mansi130101/Blog -f mode=generate
-   gh run list --repo Mansi130101/Blog --workflow blog-automation.yml --limit 5
-   ```
-
-5. **Publication:** only if legacy access actually works, set both
-   `allow_unsupported_medium_api` and `allow_unreviewed_ai_publication` to `true`
-   in `automation/config.json` and commit. The non-writing `preflight` command
-   checks `GET /v1/me` against the pinned Medium username before generation or
-   publication. The workflow does not configure a paywall; fully AI-generated
-   articles must remain outside Medium's Partner Program paywall. Confirm account
-   behavior separately: the unsupported API does not provide a verified paywall
-   eligibility control.
-
-6. **Schedule:** the committed cron is Mondays at **09:00 India time / 03:30 UTC**,
-   one article per run, not a bulk drain of all ideas. It is dormant until:
-
-   ```powershell
-   gh variable set BLOG_AUTOMATION_MODE --repo Mansi130101/Blog --body generate
-   gh variable set BLOG_AUTOMATION_ENABLED --repo Mansi130101/Blog --body true
-   ```
-
-   Change `BLOG_AUTOMATION_MODE` to `publish` only after the prerequisites above.
-   Set `BLOG_AUTOMATION_ENABLED` to `false` to pause scheduled generation/publication.
-   A scheduled run may be delayed by GitHub; public-repository schedules can also
-   be disabled after prolonged inactivity. This is not a precise delivery SLA.
-
-## Duplicate prevention and recovery
-
-The job serializes runs. It commits the draft, then commits and pushes a
-`publishing` claim **before** the Medium POST. Immediately before posting, it
-requires a clean checkout whose HEAD matches `origin/main`. Failed Git pushes stop
-publication. The HTTP client never automatically retries a POST or follows a
-redirect carrying the token.
-
-A timeout, malformed result, or crash leaves `publishing` or
-`needs_reconciliation`. Further runs stop rather than risk a duplicate. Compare
-the journal and Medium's actual account state, then record the existing post's ID
-and URL if it was created. Only reset a claim to `ready` after independently
-confirming no article was created. A public post cannot be fully undone.
-
-Keep the journal and drafts in version control. Do not run independent publishers
-against copies of this repo; the GitHub concurrency group only coordinates this
-workflow, not unrelated systems. A local exclusive lock also prevents overlapping
-commands in the same checkout. If a process crashes and leaves its Git-directory
-`blog-automation.lock`, inspect the process and journal before removing that exact
-lock file; never treat an old timestamp alone as permission to remove it.
-
-## What has and has not been tested
-
-The test suite exercises the complete flow with a fake publisher, missing evidence,
-wrong identity, invalid content, remote-checkpoint failure, and a lost response
-after a simulated creation. It does not publish to Medium.
-
-A separate local smoke test successfully generated a 573-word JSON/Markdown draft
-with Copilot CLI, and an unauthenticated Medium `/v1/me` probe returned HTTP 401.
-The repository's generation adapter was then run against the first real backlog
-idea; the generated draft is committed under `posts/drafts`. Testing caught an
-off-topic response while prompts were passed as command arguments. Prompts now use
-standard input, and mismatched titles are rejected before persistence. Rerunning
-generation reuses the saved draft. Recheck the adapter when changing CLI versions.
-No authenticated Medium publication or scheduled cloud run is claimed by these tests.
-
-The [initial GitHub Actions push run](https://github.com/Mansi130101/Blog/actions/runs/52252188210)
-also passed the tests and offline plan on a hosted runner. The publishing job was
-not enabled by that push. A manual `plan` dispatch with the initially active local
-`gh` account returned HTTP 403, as did attempts to inspect Actions settings and
-secrets. Use the authorized owner account for activation; Git push already works
-and does not need its credential replaced.
-
-After switching to the authorized owner account, a
-[live publishing test](https://github.com/Mansi130101/Blog/actions/runs/52254887726)
-successfully dispatched and passed all 18 tests. It stopped at publishing
-preflight because `MEDIUM_TOKEN` was empty or unavailable to the job. No Medium
-POST was made; the first draft remains `ready` and its checklist item is unchecked.
-Secret names appearing in `gh secret list` do not establish that their values are
-valid or nonempty. The generator secret was not exercised by this run because
-preflight stopped first. Publishing opt-ins were restored to `false` after the
-test, and the recurring schedule remains disabled.
-
-Sources:
-
-- [Medium API: unsupported; no new OAuth integrations](https://github.com/Medium/medium-api-docs)
-- [Medium AI policy: disclosure, factuality, and paywall restrictions](https://help.medium.com/hc/en-us/articles/22576852947223-Artificial-Intelligence-AI-content-policy)
-- [Medium rules: duplicate content and spam](https://policy.medium.com/medium-rules-30e5502c4eb4)
+Copilot runs outside this checkout with no model tools and without publishing
+tokens in its environment. Local runs use current-user CLI authentication.
+Hosted generation uses the dedicated `BLOG_COPILOT_TOKEN` Actions secret;
+secret values cannot be retrieved from GitHub after saving. `MEDIUM_TOKEN` is
+unnecessary for browser publication; legacy API opt-in remains disabled.

@@ -23,9 +23,16 @@
 - Finish the body with `## Summary notes` and 3-5 concise bullet points, not a
   second essay or a repeated introduction. Nothing may follow the final bullet
   inside `content`, including disclaimers or footers.
+- Before the summary, add `## Your turn`: a brief, practical reader exercise
+  and one genuine question inviting reflection or comments. Do not solicit
+  artificial views, claps, follows, or engagement exchanges.
 - Keep personal stories truthful and label hypothetical examples. Do not invent
   experiments, results, quotations, sources, or claims of human review.
 - Distinguish belief, opinion, and evidence. Avoid unsupported health claims.
-- AI disclosure belongs near the beginning, in the illustration caption, and in
-  the understated italic footer. The pipeline adds these labels; do not put them
-  in the generated content. Supply the illustration caption only as metadata.
+- Start with the actual story, not an AI-disclosure sentence. The Medium preview
+  description must be topic-focused and must never use the AI note as its subtitle.
+- Keep the generated-content note only at the article end, as a short italic
+  footer. Do not put that note in the title, opening, or preview description.
+  The pipeline adds it; do not put it in generated content.
+- Supply the illustration caption only as metadata. Diagrams retain their separate
+  AI-assisted attribution.

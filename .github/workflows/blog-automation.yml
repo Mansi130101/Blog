@@ -14,8 +14,9 @@ on:
         options: [plan, check-generator, generate, publish]
         default: plan
   schedule:
-    # Mondays at 09:00 India time. Scheduled execution is opt-in below.
-    - cron: "30 3 * * 1"
+    # Daily at 09:00 and 18:00 India time. Hosted execution remains opt-in.
+    # The local Windows task installer uses this same canonical cadence.
+    - cron: "30 3,12 * * *"
 
 permissions:
   contents: read
@@ -36,6 +37,15 @@ jobs:
           python-version: "3.11"
       - run: python -m pip install -r automation/requirements.txt
       - run: python -m unittest discover -s automation -p "test_*.py" -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --ignore-scripts
+        working-directory: automation
+      - run: npx playwright install --with-deps chromium
+        working-directory: automation
+      - run: npm test
+        working-directory: automation
       - run: python automation/blog_pipeline.py plan
 
   run:
@@ -68,6 +78,10 @@ jobs:
       - name: Validate mode
         run: |
           case "$MODE" in plan|check-generator|generate|publish) ;; *) echo "Invalid mode"; exit 1 ;; esac
+          if test "$MODE" = publish; then
+            echo "Browser publishing runs only on the signed-in Windows host. Hosted publishing is disabled."
+            exit 1
+          fi
       - name: Plan
         run: python automation/blog_pipeline.py plan
       - name: Publishing preflight

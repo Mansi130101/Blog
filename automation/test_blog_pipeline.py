@@ -95,7 +95,7 @@ class PipelineTests(unittest.TestCase):
         payload = self.client.calls[0][1]
         self.assertEqual(payload["publishStatus"], "public")
         self.assertFalse(payload["notifyFollowers"])
-        self.assertTrue(payload["content"].startswith("*" + self.config["disclosure"]))
+        self.assertNotIn(self.config["disclosure"], payload["content"])
         self.assertTrue(payload["content"].endswith("*AI-generated content.*\n"))
         self.assertIn("![Question, example, and takeaway", payload["content"])
         self.assertIn("*AI-assisted illustration:", payload["content"])
@@ -240,14 +240,28 @@ class PipelineTests(unittest.TestCase):
                 with self.assertRaises(Blocked):
                     self.pipeline.generate()
 
-    def test_removed_disclosure_prevents_post(self):
+    def test_removed_footer_prevents_post(self):
         generated = self.pipeline.generate()
         self.pipeline.claim("run-1")
         path = self.pipeline.draft_path(generated["id"])
-        path.write_text(path.read_text().replace(self.config["disclosure"], ""))
+        path.write_text(path.read_text().replace(self.config["footer"], ""))
         with self.assertRaises(Blocked):
             self.pipeline.publish("run-1", lambda: None)
         self.assertEqual(self.client.calls, [])
+
+    def test_ai_note_cannot_be_added_to_the_opening_or_twice(self):
+        for note in (self.config["disclosure"], self.config["footer"]):
+            with self.subTest(note=note):
+                with self.assertRaises(Blocked):
+                    self.pipeline.prepare_content({**self.draft, "content": note + "\n\n" + self.draft["content"]})
+
+    def test_browser_opt_in_does_not_enable_unsupported_api(self):
+        self.pipeline.config.update(publisher="browser", allow_browser_publication=True,
+                                    allow_unsupported_medium_api=False)
+        self.assertEqual(self.pipeline.publishing_preflight(), "test-user")
+        self.pipeline.config["allow_browser_publication"] = False
+        with self.assertRaises(Blocked):
+            self.pipeline.publishing_preflight()
 
     def test_edited_ready_draft_is_revalidated_before_publication(self):
         generated = self.pipeline.generate()
