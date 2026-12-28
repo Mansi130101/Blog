@@ -18,7 +18,7 @@ by this repository, and working legacy API access is not guaranteed.
   experiment results. All 15 story/experiment prompts wait for this evidence.
   Do not commit private information. Notes are not automatic proof of correctness.
 - `.github/workflows/blog-automation.yml` tests on relevant pushes and offers manual
-  `plan`, `generate`, and `publish` modes.
+  `plan`, `check-generator`, `generate`, and `publish` modes.
 
 Every generated article has a short italic AI footer. It also has a brief disclosure
 at the beginning: Medium asks for disclosure within the first two paragraphs, so a
@@ -87,12 +87,16 @@ generates one draft but never publishes. No Python packages are needed.
    gh secret set MEDIUM_TOKEN --repo Mansi130101/Blog
    ```
 
-4. **Dry run:** allow GitHub Actions in repository settings, then dispatch `plan`
-   and `generate`. Ensure the workflow can commit with `contents: write` and the
+4. **Dry run:** allow GitHub Actions in repository settings, then dispatch `plan`,
+   `check-generator`, and `generate`. The generator check makes one small real
+   model request on a fresh runner without modifying drafts, the journal, or
+   Medium. Merely reusing an existing draft does not validate the token.
+   Ensure the workflow can commit with `contents: write` and the
    branch's rules allow that push.
 
    ```powershell
    gh workflow run blog-automation.yml --repo Mansi130101/Blog -f mode=plan
+   gh workflow run blog-automation.yml --repo Mansi130101/Blog -f mode=check-generator
    gh workflow run blog-automation.yml --repo Mansi130101/Blog -f mode=generate
    gh run list --repo Mansi130101/Blog --workflow blog-automation.yml --limit 5
    ```
