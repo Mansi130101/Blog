@@ -46,8 +46,9 @@ generates one draft but never publishes. No Python packages are needed.
 ## Credentials and one-time activation
 
 1. **GitHub account:** use the account that owns or administers this repository.
-   The observed active `gh` account can read the public repo but cannot manage its
-   Actions settings or secrets; Git push uses a separate, working credential.
+   Verify `.permissions.admin` with the command below. A different signed-in
+   account may read the public repo without access to Actions settings or secrets;
+   Git push can use a separate credential.
    Switching `gh` accounts is an explicit account change, not something the
    automation does silently.
 
@@ -156,10 +157,20 @@ No authenticated Medium publication or scheduled cloud run is claimed by these t
 
 The [initial GitHub Actions push run](https://github.com/Mansi130101/Blog/actions/runs/52252188210)
 also passed the tests and offline plan on a hosted runner. The publishing job was
-not enabled by that push. A manual `plan` dispatch with the currently active local
+not enabled by that push. A manual `plan` dispatch with the initially active local
 `gh` account returned HTTP 403, as did attempts to inspect Actions settings and
 secrets. Use the authorized owner account for activation; Git push already works
 and does not need its credential replaced.
+
+After switching to the authorized owner account, a
+[live publishing test](https://github.com/Mansi130101/Blog/actions/runs/52254887726)
+successfully dispatched and passed all 18 tests. It stopped at publishing
+preflight because `MEDIUM_TOKEN` was empty or unavailable to the job. No Medium
+POST was made; the first draft remains `ready` and its checklist item is unchecked.
+Secret names appearing in `gh secret list` do not establish that their values are
+valid or nonempty. The generator secret was not exercised by this run because
+preflight stopped first. Publishing opt-ins were restored to `false` after the
+test, and the recurring schedule remains disabled.
 
 Sources:
 

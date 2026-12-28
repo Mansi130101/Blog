@@ -1,7 +1,7 @@
 {
   "medium_username": "mansiuniyal130101",
-  "allow_unsupported_medium_api": true,
-  "allow_unreviewed_ai_publication": true,
+  "allow_unsupported_medium_api": false,
+  "allow_unreviewed_ai_publication": false,
   "minimum_words": 450,
   "maximum_words": 1200,
   "generation_timeout_seconds": 240,
