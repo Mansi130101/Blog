@@ -45,6 +45,8 @@ Theme tags: Spirituality, Meditation, Self-Discovery, Gratitude, Faith & Surrend
 - [ ] **Devotion, discipline, and the need to be perfect.** Consider whether consistency has to mean an unbroken streak.
 - [ ] **Reading a spiritual text through one difficult question.** Choose a passage, provide context, and distinguish interpretation from established fact.
 
+- [ ] **Acceptance is not agreement: a beginner’s guide to setting a boundary** Explore how spiritual acceptance can coexist with saying no. Work through a repeated last-minute favor: name what you can accept, identify what you cannot offer, and draft a boundary that does not depend on the other person agreeing. Reader prompt: How would you say no to a last-minute favor while accepting that the other person might be disappointed? Follow-up to [this published article](https://medium.com/@mansiuniyal130101/surrender-without-giving-up-responsibility-1f3d9161cf95). <!-- idea: followup-305a21baa468f5bc -->
+
 ### Stories and observations
 
 - [ ] **Returning to a practice after losing the habit.** Use a real lapse and restart to explore patience rather than an idealized transformation.
