@@ -2,7 +2,9 @@
   "version": 1,
   "posts": {
     "what-happens-inside-a-neural-network": {
-      "status": "publishing",
+      "status": "published",
+      "medium_id": "1d6b21a5b83e",
+      "url": "https://medium.com/@mansiuniyal130101/what-happens-inside-a-neural-network-1d6b21a5b83e",
       "attempt": "browser-20261228-neural-network-01",
       "publishing_method": "browser",
       "medium_user_id": "mansiuniyal130101",
