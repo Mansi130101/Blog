@@ -18,7 +18,7 @@ Theme tags: AI & Machine Learning, Deep Learning, Computer Vision, Generative AI
 
 ### Topics and explainers
 
-- [ ] **What happens inside a neural network?** Follow one prediction from input to output using a small, visual example.
+- [ ] **What happens inside a neural network?** Follow one prediction from input to output using a small, visual example. <!-- idea: what-happens-inside-a-neural-network -->
 - [ ] **Transfer learning in practice: freeze, fine-tune, or start fresh?** Build on the existing introduction with a decision guide and a small experiment.
 - [ ] **How do we know a computer vision model is any good?** Explain precision, recall, and intersection over union using concrete mistakes.
 - [ ] **RAG, fine-tuning, or a better prompt?** Compare the problems each approach addresses, including their limitations.

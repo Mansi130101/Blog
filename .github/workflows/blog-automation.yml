@@ -1,0 +1,141 @@
+name: Blog automation
+
+on:
+  push:
+    paths:
+      - "automation/**"
+      - ".github/workflows/blog-automation.yml"
+      - "BLOG_IDEAS.md"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "plan, generate a draft, or generate and publish one article"
+        type: choice
+        options: [plan, generate, publish]
+        default: plan
+  schedule:
+    # Mondays at 09:00 India time. Scheduled execution is opt-in below.
+    - cron: "30 3 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blog-automation
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m unittest discover -s automation -p "test_*.py" -v
+      - run: python automation/blog_pipeline.py plan
+
+  run:
+    needs: test
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'schedule' && vars.BLOG_AUTOMATION_ENABLED == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      MODE: ${{ inputs.mode || vars.BLOG_AUTOMATION_MODE || 'generate' }}
+      ATTEMPT: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        if: env.MODE != 'plan'
+        with:
+          node-version: "22"
+      - name: Validate mode
+        run: |
+          case "$MODE" in plan|generate|publish) ;; *) echo "Invalid mode"; exit 1 ;; esac
+      - name: Plan
+        run: python automation/blog_pipeline.py plan
+      - name: Publishing preflight
+        if: env.MODE == 'publish'
+        env:
+          MEDIUM_TOKEN: ${{ secrets.MEDIUM_TOKEN }}
+        run: python automation/blog_pipeline.py preflight
+      - name: Check generation credential
+        if: env.MODE != 'plan'
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.BLOG_COPILOT_TOKEN }}
+        run: test -n "$COPILOT_GITHUB_TOKEN" || { echo "Missing BLOG_COPILOT_TOKEN"; exit 1; }
+      - name: Install pinned generator CLI
+        if: env.MODE != 'plan'
+        run: npm install --global @github/copilot@1.0.129
+      - name: Generate or resume one draft
+        if: env.MODE != 'plan'
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.BLOG_COPILOT_TOKEN }}
+        run: python automation/blog_pipeline.py generate
+      - name: Configure CI commits
+        if: env.MODE != 'plan'
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --local credential.helper '!gh auth git-credential'
+      - name: Persist draft before publication
+        if: env.MODE != 'plan'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- BLOG_IDEAS.md automation/state.json
+          if test -d posts/drafts; then git add -- posts/drafts; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Save automated blog draft" \
+              -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>" \
+              -m "Copilot-Session: 4558041a-f943-440e-a92e-a4d98c8d482e"
+            git push origin HEAD:main
+          fi
+      - name: Claim one publication attempt
+        id: claim
+        if: env.MODE == 'publish'
+        env:
+          MEDIUM_TOKEN: ${{ secrets.MEDIUM_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python automation/blog_pipeline.py claim --attempt "$ATTEMPT" > "$RUNNER_TEMP/claim.json"
+          cat "$RUNNER_TEMP/claim.json"
+          if grep -q '"status": "publishing"' "$RUNNER_TEMP/claim.json"; then
+            git add -- automation/state.json
+            git commit -m "Journal publication attempt before sending to Medium" \
+              -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>" \
+              -m "Copilot-Session: 4558041a-f943-440e-a92e-a4d98c8d482e"
+            git push origin HEAD:main
+            echo "claimed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish once
+        if: steps.claim.outputs.claimed == 'true'
+        env:
+          MEDIUM_TOKEN: ${{ secrets.MEDIUM_TOKEN }}
+        run: python automation/blog_pipeline.py publish --attempt "$ATTEMPT"
+      - name: Persist publication result even after an uncertain response
+        if: always() && steps.claim.outputs.claimed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- BLOG_IDEAS.md automation/state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record blog publication outcome" \
+              -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>" \
+              -m "Copilot-Session: 4558041a-f943-440e-a92e-a4d98c8d482e"
+            git push origin HEAD:main
+          fi
