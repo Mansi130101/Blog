@@ -154,6 +154,13 @@ standard input, and mismatched titles are rejected before persistence. Rerunning
 generation reuses the saved draft. Recheck the adapter when changing CLI versions.
 No authenticated Medium publication or scheduled cloud run is claimed by these tests.
 
+The [initial GitHub Actions push run](https://github.com/Mansi130101/Blog/actions/runs/52252188210)
+also passed the tests and offline plan on a hosted runner. The publishing job was
+not enabled by that push. A manual `plan` dispatch with the currently active local
+`gh` account returned HTTP 403, as did attempts to inspect Actions settings and
+secrets. Use the authorized owner account for activation; Git push already works
+and does not need its credential replaced.
+
 Sources:
 
 - [Medium API: unsupported; no new OAuth integrations](https://github.com/Medium/medium-api-docs)
