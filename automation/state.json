@@ -2,7 +2,10 @@
   "version": 1,
   "posts": {
     "what-happens-inside-a-neural-network": {
-      "status": "ready",
+      "status": "publishing",
+      "attempt": "browser-20261228-neural-network-01",
+      "publishing_method": "browser",
+      "medium_user_id": "mansiuniyal130101",
       "title": "What happens inside a neural network?",
       "tags": [
         "neural networks",
