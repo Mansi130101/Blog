@@ -11,6 +11,8 @@ Set-Location -LiteralPath $settings.root
 if ($Mode -eq 'server') {
     & $settings.python (Join-Path $PSScriptRoot 'status_server.py')
 } else {
-    & $settings.python (Join-Path $PSScriptRoot 'local_worker.py') $Mode
+    $logs = Join-Path $runtime 'logs'
+    $null = New-Item -ItemType Directory -Path $logs -Force
+    & $settings.python (Join-Path $PSScriptRoot 'local_worker.py') $Mode *>> (Join-Path $logs "$(Get-Date -Format yyyy-MM-dd).log")
 }
 exit $LASTEXITCODE

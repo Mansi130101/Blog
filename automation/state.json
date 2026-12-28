@@ -40,6 +40,44 @@
       },
       "maintenance_status": "complete",
       "follow_up_id": "followup-d6b68ad5400e5882"
+    },
+    "surrender-without-giving-up-responsibility": {
+      "status": "ready",
+      "title": "Surrender without giving up responsibility.",
+      "tags": [
+        "Spirituality",
+        "Acceptance",
+        "Responsibility",
+        "Self-discovery"
+      ],
+      "illustration": {
+        "title": "Accept the Rain, Keep the Commitment",
+        "alt": "Five-step flow for a hypothetical community meal: acknowledge rain, preserve the purpose, confirm the backup room, inform guests, and release guarantees.",
+        "caption": "Acceptance and responsibility can coexist. Arrows show the order of reflection and action, not proof of causality or a guaranteed outcome.",
+        "steps": [
+          {
+            "label": "Acknowledge the rain",
+            "detail": "It is raining on the morning of the garden meal. Disappointment does not have to disappear."
+          },
+          {
+            "label": "Name the commitment",
+            "detail": "The purpose is to bring people together over food, not to preserve the garden plan at any cost."
+          },
+          {
+            "label": "Confirm the backup room",
+            "detail": "Check the indoor room already reserved for the gathering before announcing the move."
+          },
+          {
+            "label": "Inform the guests",
+            "detail": "Send the indoor location and check that guests can access the room."
+          },
+          {
+            "label": "Release the guarantee",
+            "detail": "Carry out your responsibilities while accepting that attendance and reactions remain uncertain."
+          }
+        ]
+      },
+      "theme": "Spirituality and self-discovery"
     }
   }
 }

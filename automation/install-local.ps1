@@ -7,9 +7,18 @@ $script = Join-Path $PSScriptRoot 'run-local.ps1'
 $owner = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 foreach ($name in $names) {
     $existing = Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue
+    $existingOwner = $null
+    if ($existing) {
+        try {
+            $existingOwner = ([System.Security.Principal.NTAccount]$existing.Principal.UserId).Translate(
+                [System.Security.Principal.SecurityIdentifier]).Value
+        } catch {
+            $existingOwner = $existing.Principal.UserId
+        }
+    }
     if ($existing -and ($existing.Description -ne $description -or
         $existing.Actions.Arguments -notlike "*$script*" -or
-        $existing.Principal.UserId -notin @($owner, [System.Security.Principal.WindowsIdentity]::GetCurrent().Name))) {
+        $existingOwner -ne $owner)) {
         throw "Task $name is not owned by this setup. No task was changed."
     }
 }
@@ -61,6 +70,18 @@ Register-ScheduledTask -TaskName $names[1] -Description $description -Principal 
     -Settings $serverSettings -Force | Out-Null
 # No StartWhenAvailable: sleeping through a slot must not cause a catch-up publication burst.
 Start-ScheduledTask -TaskName $names[1]
+$healthy = $false
+for ($attempt = 0; $attempt -lt 12; $attempt++) {
+    try {
+        $health = Invoke-RestMethod -Uri "http://127.0.0.1:$port/health" -TimeoutSec 5
+        if ($health.service -eq 'blog-automation-status' -and $health.ok) {
+            $healthy = $true
+            break
+        }
+    } catch {}
+    Start-Sleep -Seconds 5
+}
+if (-not $healthy) { throw 'Tasks installed, but the status service did not become responsive.' }
 foreach ($name in $names) {
     $task = Get-ScheduledTask -TaskName $name
     $info = Get-ScheduledTaskInfo -TaskName $name
