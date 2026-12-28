@@ -39,7 +39,7 @@ Theme tags: Spirituality, Meditation, Self-Discovery, Gratitude, Faith & Surrend
 
 ### Topics and reflections
 
-- [ ] **Surrender without giving up responsibility.** Explore how acceptance and practical action can coexist. <!-- idea: surrender-without-giving-up-responsibility -->
+- [x] **[Surrender without giving up responsibility.](https://medium.com/@mansiuniyal130101/surrender-without-giving-up-responsibility-1f3d9161cf95)** Explore how acceptance and practical action can coexist. <!-- idea: surrender-without-giving-up-responsibility -->
 - [ ] **Meditation when the mind will not sit still.** Reflect on expectations, distraction, and returning attention without judging the practice.
 - [ ] **Gratitude beyond a daily list.** Explore how appreciation can become a concrete act of care or service.
 - [ ] **Devotion, discipline, and the need to be perfect.** Consider whether consistency has to mean an unbroken streak.

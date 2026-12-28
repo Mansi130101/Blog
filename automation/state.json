@@ -42,7 +42,7 @@
       "follow_up_id": "followup-d6b68ad5400e5882"
     },
     "surrender-without-giving-up-responsibility": {
-      "status": "publishing",
+      "status": "published",
       "title": "Surrender without giving up responsibility.",
       "tags": [
         "Spirituality",
@@ -82,7 +82,10 @@
       "attempt": "browser-manual-20261228-surrender-01",
       "medium_user_id": "mansiuniyal130101",
       "publishing_method": "browser",
-      "medium_draft_url": "https://medium.com/p/1f3d9161cf95/edit"
+      "medium_draft_url": "https://medium.com/p/1f3d9161cf95/edit",
+      "medium_id": "1f3d9161cf95",
+      "url": "https://medium.com/@mansiuniyal130101/surrender-without-giving-up-responsibility-1f3d9161cf95",
+      "maintenance_status": "pending"
     }
   }
 }
