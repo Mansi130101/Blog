@@ -360,11 +360,19 @@ class Pipeline:
         if len(candidates) != 1:
             raise Blocked("No unique, fresh publication claim for this attempt; do not retry.")
         idea_id, record = candidates[0]
-        user_id = self.publishing_preflight()
-        if user_id != record["medium_user_id"]:
-            raise Blocked("Medium identity changed after the publication claim.")
-        content = self.validate_ready(idea_id, record)
-        checkpoint()
+        try:
+            user_id = self.publishing_preflight()
+            if user_id != record["medium_user_id"]:
+                raise Blocked("Medium identity changed after the publication claim.")
+            content = self.validate_ready(idea_id, record)
+            checkpoint()
+        except Exception:
+            # Nothing capable of publishing has been called yet.
+            record.update(status="ready", last_prepublication_failure=attempt)
+            for key in ("attempt", "medium_user_id", "publishing_method"):
+                record.pop(key, None)
+            self.save()
+            raise
         # The remote journal is already 'publishing'. An ambiguous response is never retried.
         try:
             payload = {

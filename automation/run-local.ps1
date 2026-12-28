@@ -10,6 +10,10 @@ $env:PYTHONUTF8 = '1'
 Set-Location -LiteralPath $settings.root
 if ($Mode -eq 'server') {
     & $settings.python (Join-Path $PSScriptRoot 'status_server.py')
+} elseif ($Mode -eq 'run') {
+    $logs = Join-Path $runtime 'logs'
+    $null = New-Item -ItemType Directory -Path $logs -Force
+    & $settings.python (Join-Path $PSScriptRoot 'scheduled_runner.py') *>> (Join-Path $logs "$(Get-Date -Format yyyy-MM-dd).log")
 } else {
     $logs = Join-Path $runtime 'logs'
     $null = New-Item -ItemType Directory -Path $logs -Force

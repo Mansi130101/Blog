@@ -15,8 +15,36 @@ from blog_pipeline import (
     ROOT, Blocked, Pipeline, execution_lock, load_ideas, read_json,
     remote_checkpoint, request_json_with_copilot, write_json,
 )
+from browser_medium import BrowserFailure
 
 TRACKED = ["BLOG_IDEAS.md", "automation/state.json", "posts/drafts", "posts/illustrations"]
+
+
+class TransientFetchFailure(Blocked):
+    pass
+
+
+def retryable_before_publication(error, root):
+    if isinstance(error, TransientFetchFailure):
+        return True
+    if not isinstance(error, BrowserFailure):
+        return False
+    message = str(error).lower()
+    if any(value in message for value in ("cloudflare", "captcha", "challenge", "attention required")):
+        return False
+    if not any(value in message for value in (
+        "net::err_internet_disconnected", "net::err_name_not_resolved",
+        "net::err_connection_timed_out", "net::err_connection_reset",
+        "net::err_network_changed",
+    )):
+        return False
+    try:
+        state = read_json(root / "automation" / "state.json")
+        return (all(record["status"] not in {"publishing", "needs_reconciliation"}
+                    for record in state["posts"].values())
+                and not git(root, "status", "--porcelain", "--untracked-files=all"))
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+        return False
 
 
 def runtime_directory():
@@ -38,7 +66,18 @@ def sync_checkout(root):
     if git(root, "status", "--porcelain", "--untracked-files=all"):
         raise Blocked("Worktree has changes; the worker will not overwrite or publish them.")
     before = git(root, "rev-parse", "HEAD")
-    git(root, "fetch", "origin", "main")
+    try:
+        git(root, "fetch", "origin", "main")
+    except subprocess.CalledProcessError as error:
+        message = (error.stderr or "").lower()
+        if any(text in message for text in (
+            "could not resolve host", "failed to connect", "connection timed out",
+            "connection reset", "network is unreachable", "couldn't connect to server",
+        )):
+            raise TransientFetchFailure("Temporary Git network failure before publication.") from error
+        raise
+    except subprocess.TimeoutExpired as error:
+        raise TransientFetchFailure("Git fetch timed out before publication.") from error
     git(root, "merge", "--ff-only", "origin/main")
     remote_checkpoint(root)
     return before != git(root, "rev-parse", "HEAD")
@@ -207,6 +246,8 @@ def main():
                 report["status"] = "success"
     except Exception as error:
         report.update(status="blocked", error=str(error))
+        if args.command == "run" and retryable_before_publication(error, ROOT):
+            report["retryable_prepublication"] = True
     finally:
         report["finished_at"] = datetime.now(timezone.utc).isoformat()
         write_json(runtime / "runs" / (attempt + ".json"), report)

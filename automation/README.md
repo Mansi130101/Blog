@@ -66,7 +66,12 @@ Two limited, current-user Windows tasks belong to this setup:
 future scheduled slots, not on installation or after missed slots. The second
 starts the read-only status service now and at owner logon, with bounded restart.
 Overlapping task starts are ignored. The worker has a 25-minute limit and no
-automatic publication retry.
+automatic publication retry after a claim or ambiguous result. For a confirmed
+temporary Git fetch or browser network failure proven to be before publication,
+each scheduled run retries up to three times, five minutes apart. Later scheduled slots try again. A
+Cloudflare challenge, authentication problem, changed account, unknown error, or
+uncertain publication stops immediately rather than repeatedly contacting or
+trying to bypass the protection.
 
 Status: **http://127.0.0.1:8765/**, `/health`, and `/status`. There are no HTTP
 publishing, editing, or browser-control endpoints. The dashboard shows last-run
@@ -126,6 +131,7 @@ For expired login or a human challenge, use `.\automation\open-browser.ps1`,
 complete it yourself in the dedicated profile, verify the correct account, then
 close that browser before a worker run. Do not share that profile with unrelated
 automation, copy cookies, expose a debugging port, or bypass a CAPTCHA.
+An ordinary manual login does not guarantee that Cloudflare accepts automation.
 
 Before the final click, the journal claim must be committed, pushed, clean and
 still synchronized with live `origin/main`. An exclusive, flushed local click

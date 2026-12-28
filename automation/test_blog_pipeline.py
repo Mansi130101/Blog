@@ -144,6 +144,21 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaises(Blocked):
             self.pipeline.publish("run-1", lambda: None)
         self.assertEqual(self.client.calls, [])
+        record = self.reload().state["posts"]["an-accessible-introduction"]
+        self.assertEqual(record["status"], "ready")
+        self.assertEqual(record["last_prepublication_failure"], "run-1")
+
+    def test_prepublication_failure_returns_to_ready_without_a_publish_call(self):
+        self.pipeline.generate()
+        self.pipeline.claim("run-1")
+        with patch.object(self.pipeline, "publishing_preflight",
+                          side_effect=ValueError("Cloudflare challenge")):
+            with self.assertRaises(ValueError):
+                self.pipeline.publish("run-1", lambda: None)
+        record = self.reload().state["posts"]["an-accessible-introduction"]
+        self.assertEqual(record["status"], "ready")
+        self.assertEqual(record["last_prepublication_failure"], "run-1")
+        self.assertEqual(self.client.calls, [])
 
     def test_opt_ins_are_required(self):
         for field in ("allow_unsupported_medium_api", "allow_unreviewed_ai_publication"):
