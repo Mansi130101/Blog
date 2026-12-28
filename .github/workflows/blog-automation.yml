@@ -34,6 +34,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - run: python -m pip install -r automation/requirements.txt
       - run: python -m unittest discover -s automation -p "test_*.py" -v
       - run: python automation/blog_pipeline.py plan
 
@@ -59,6 +60,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - run: python -m pip install -r automation/requirements.txt
       - uses: actions/setup-node@v4
         if: env.MODE != 'plan'
         with:
@@ -116,6 +118,7 @@ jobs:
         run: |
           git add -- BLOG_IDEAS.md automation/state.json
           if test -d posts/drafts; then git add -- posts/drafts; fi
+          if test -d posts/illustrations; then git add -- posts/illustrations; fi
           if ! git diff --cached --quiet; then
             git commit -m "Save automated blog draft" \
               -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>" \

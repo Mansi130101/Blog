@@ -8,7 +8,30 @@
         "neural networks",
         "machine learning",
         "AI basics"
-      ]
+      ],
+      "illustration": {
+        "title": "Follow one banana through a tiny neural network",
+        "alt": "Four stages: input features, hidden weighted sums, ReLU, and an output score of about 0.69",
+        "caption": "Illustrative weights, not a trained banana classifier. A score is not a verified probability.",
+        "steps": [
+          {
+            "label": "Input features",
+            "detail": "Yellowness = 0.8; softness = 0.3. Measurements are hypothetical."
+          },
+          {
+            "label": "Hidden weighted sums",
+            "detail": "A = 0.8 - 0.3 + 0.1 = 0.6; B = -0.5 x 0.8 + 0.3 = -0.1."
+          },
+          {
+            "label": "ReLU activation",
+            "detail": "Keep positive values and replace negative values with zero: A = 0.6; B = 0."
+          },
+          {
+            "label": "Output score",
+            "detail": "2 x 0.6 - 1 x 0 - 0.4 = 0.8. Sigmoid(0.8) is approximately 0.69."
+          }
+        ]
+      }
     }
   }
 }

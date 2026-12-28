@@ -13,7 +13,13 @@ by this repository, and working legacy API access is not guaranteed.
 - `automation/state.json` is the durable publication journal. Never delete or reset it
   to retry a post.
 - `posts/drafts/<idea-id>.md` is the canonical generated article. The journal stores
-  its title and tags; generation reuses an existing ready draft.
+  its title, tags, and illustration specification; generation revalidates and reuses
+  an existing ready draft.
+- `automation/EDITORIAL_GUIDE.md` is the shared writing specification, loaded into
+  every generator prompt.
+- `posts/illustrations/<idea-id>.png` is the rendered diagram for the article.
+  The structured specification in the journal is its editable source. Both the
+  draft and its PNG are committed before a publication attempt.
 - `automation/evidence/<idea-id>.md`, when supplied, contains actual author notes or
   experiment results. All 15 story/experiment prompts wait for this evidence.
   Do not commit private information. Notes are not automatic proof of correctness.
@@ -27,7 +33,8 @@ a smaller font size; italics provide understated formatting.
 
 The generator is Copilot CLI, run outside the checkout with no model tools and
 without publishing or repository-write tokens in its environment. Generated links
-must come from the configured reference list. Prompts are passed over standard input
+must come from the configured reference list, apart from the exact pipeline-created
+illustration URL for that article. Prompts are passed over standard input
 to avoid Windows command-wrapper quoting problems; off-topic titles are rejected.
 These are mechanical checks, **not**
 a guarantee of factual correctness, originality, or compliance. No LLM reviewer can
@@ -35,13 +42,90 @@ certify those properties. The publishing opt-in explicitly acknowledges that ris
 
 ## Local checks
 
+Use a project virtual environment for dependencies rather than changing a shared
+Python installation:
+
 ```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r automation\requirements.txt
 python -m unittest discover -s automation -p "test_*.py" -v
 python automation\blog_pipeline.py plan
 ```
 
 With an authenticated Copilot CLI, `python automation\blog_pipeline.py generate`
-generates one draft but never publishes. No Python packages are needed.
+generates one draft but never publishes. Pillow renders the diagrams; CI installs
+the same dependency manifest before running the pipeline or its tests.
+
+## Draft quality and illustrations
+
+Every new article follows a hook, concrete situation, worked example, and takeaway,
+with at least three descriptive sections. The target is 450-650 words, with an
+800-word hard ceiling, and the final section is `## Summary notes` with 3-5 bullets.
+
+Generation requires a topic-specific diagram: a title, alt text, caption, and 3-6
+short labeled steps. This can illustrate a process, concept, timeline, or worked
+example without inventing measurements. Pillow renders an original PNG, with
+AI-assisted labeling in the image and the article caption. A missing, invalid, or
+unrenderable diagram blocks generation. Missing assets or an edited draft that no
+longer meets the requirements also block reuse and publication.
+
+Markdown uses a public `raw.githubusercontent.com` URL for the committed PNG,
+**not GitHub Pages**. That URL only becomes accessible after pushing the image.
+The legacy Medium API receives this Markdown URL; its actual image ingestion has
+not been verified. A browser publisher must upload the local PNG into Medium's
+editor, preserve the caption and alt text where supported, and check the rendered
+article rather than paste Markdown and assume it becomes a Medium image.
+
+These are original diagram visualizations, not generated photos. Structured
+storytelling and correctness still need qualitative inspection; heading and
+bullet checks alone do not prove good writing.
+
+## Medium browser publishing: proposed, not connected
+
+Medium remains the destination. Playwright MCP can control an authorized browser
+session through the editor, without needing a Medium integration token. It is not
+currently configured or connected by this repository, and this route has not been
+tested against the live Medium editor. No browser-publishing worker is installed
+or scheduled. The existing `publish` mode remains the legacy API path.
+
+For a future local setup, prefer a dedicated browser profile outside the checkout.
+With Node.js 20+ and Microsoft Edge installed, the documented Copilot CLI and
+Playwright MCP configuration can be combined as follows:
+
+```powershell
+copilot mcp add medium-browser -- npx -y @playwright/mcp@latest --browser msedge --user-data-dir "$env:LOCALAPPDATA\BlogMediumBrowser"
+copilot mcp list --json
+```
+
+This is a user-level MCP configuration command, not something the workflow runs.
+It is a setup example, not a command executed during this implementation.
+After adding it, `/mcp reload` inside Copilot reloads the configured MCP servers.
+Treat the profile as a credential store: keep it local and restrict access to its
+Windows account. Do not copy cookies, profile files, or authentication state into
+Git or Actions artifacts. Do not attach to unrelated existing tabs or profiles.
+Only one browser instance should use this profile at a time.
+
+The owner would sign in interactively once in that dedicated profile. An authorized
+publisher could then verify `@mansiuniyal130101`, create the article, upload its PNG,
+check formatting, disclosures, tags, and free-public access, publish, and verify
+the public URL before marking the idea complete. Login, MFA, CAPTCHA, expired
+sessions, account restrictions, or unexpected editor changes must stop the run;
+do not bypass them or retry an uncertain Publish click. Use the same durable
+claim/reconciliation discipline as the existing pipeline.
+
+A fresh GitHub-hosted runner cannot use a browser profile on this Windows machine.
+Generation can remain in Actions, but this design needs a separately implemented,
+authorized local browser worker on a machine that stays available. It cannot
+guarantee permanently unattended publishing. Browser automation must also comply
+with Medium's current terms and publishing rules; it is not permission to evade
+platform controls or disguise AI-generated content as human-written.
+
+The name "Jedi" has not been identified as an available browser tool here; no
+integration or capability is assumed.
+
+References: [Playwright MCP profiles and setup](https://github.com/microsoft/playwright-mcp#user-profile)
+and [Medium API/importing guidance](https://help.medium.com/hc/en-us/articles/213480228-API-Importing).
 
 ## Credentials and one-time activation
 

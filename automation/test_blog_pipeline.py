@@ -50,8 +50,22 @@ class PipelineTests(unittest.TestCase):
         write_json(self.root / "automation" / "config.json", self.config)
         write_json(self.root / "automation" / "state.json", {"version": 1, "posts": {}})
         self.draft = {"title": "An accessible introduction",
-                      "content": "## A clear example\n\n" + "An illustrative example has useful limitations. " * 8,
-                      "tags": ["Learning"]}
+                      "content": ("## The situation\n\nAn ordinary question needs a clear explanation.\n\n"
+                                  "<!-- illustration -->\n\n## A clear example\n\n"
+                                  + "An illustrative example has useful limitations. " * 8
+                                  + "\n\n## Summary notes\n\n- Start with a question.\n"
+                                  "- Follow one example.\n- Recognize its limitations.\n"),
+                      "tags": ["Learning"],
+                      "illustration": {
+                          "title": "A useful explanation",
+                          "alt": "Question, example, and takeaway connected in sequence",
+                          "caption": "An illustrative route from question to takeaway.",
+                          "steps": [
+                              {"label": "Question", "detail": "Identify what needs explaining."},
+                              {"label": "Example", "detail": "Follow a concrete situation."},
+                              {"label": "Takeaway", "detail": "Understand the result and limitations."},
+                          ],
+                      }}
         self.client = FakeMedium()
         self.generated = []
 
@@ -83,6 +97,9 @@ class PipelineTests(unittest.TestCase):
         self.assertFalse(payload["notifyFollowers"])
         self.assertTrue(payload["content"].startswith("*" + self.config["disclosure"]))
         self.assertTrue(payload["content"].endswith("*AI-generated content.*\n"))
+        self.assertIn("![Question, example, and takeaway", payload["content"])
+        self.assertIn("*AI-assisted illustration:", payload["content"])
+        self.assertTrue(self.pipeline.illustration_path(prepared["id"]).is_file())
         self.assertIn("- [x] **[An accessible introduction]", (self.root / "BLOG_IDEAS.md").read_text())
         self.assertEqual(self.reload().generate()["status"], "nothing_eligible")
         self.assertEqual(self.generated, [prepared["id"]])
@@ -181,6 +198,47 @@ class PipelineTests(unittest.TestCase):
             self.pipeline.generate()
         self.assertEqual(self.reload().state["posts"], {})
         self.assertFalse((self.root / "posts").exists())
+
+    def test_missing_visual_or_summary_is_rejected(self):
+        for content in (
+            self.draft["content"].replace("<!-- illustration -->", ""),
+            self.draft["content"].replace("## Summary notes", "## Conclusion"),
+            self.draft["content"].replace("- Follow one example.\n", ""),
+        ):
+            with self.subTest(content=content):
+                with self.assertRaises(Blocked):
+                    self.pipeline.prepare_content({**self.draft, "content": content})
+
+    def test_missing_or_unrenderable_visual_spec_does_not_save_a_draft(self):
+        for spec in (None, {**self.draft["illustration"], "steps": []},
+                     {**self.draft["illustration"], "title": "W" * 70}):
+            with self.subTest(spec=spec):
+                self.pipeline.generator = lambda *args: {**self.draft, "illustration": spec}
+                with self.assertRaises(Blocked):
+                    self.pipeline.generate()
+                self.assertEqual(self.reload().state["posts"], {})
+                self.assertFalse(self.pipeline.draft_path("an-accessible-introduction").exists())
+
+    def test_missing_illustration_file_blocks_claim_before_publication(self):
+        generated = self.pipeline.generate()
+        self.pipeline.illustration_path(generated["id"]).unlink()
+        with self.assertRaises(Blocked):
+            self.pipeline.claim("run-1")
+        self.assertEqual(self.reload().state["posts"][generated["id"]]["status"], "ready")
+        self.assertEqual(self.client.calls, [])
+
+    def test_cached_draft_must_still_have_summary_notes_and_only_its_own_image(self):
+        generated = self.pipeline.generate()
+        path = self.pipeline.draft_path(generated["id"])
+        original = path.read_text(encoding="utf-8")
+        for content in (
+            original.replace("## Summary notes", "## Conclusion"),
+            original.replace("## Summary notes", "![extra](https://example.com)\n\n## Summary notes"),
+        ):
+            with self.subTest(content=content):
+                path.write_text(content, encoding="utf-8")
+                with self.assertRaises(Blocked):
+                    self.pipeline.generate()
 
     def test_removed_disclosure_prevents_post(self):
         generated = self.pipeline.generate()

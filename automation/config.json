@@ -3,7 +3,7 @@
   "allow_unsupported_medium_api": false,
   "allow_unreviewed_ai_publication": false,
   "minimum_words": 450,
-  "maximum_words": 1200,
+  "maximum_words": 800,
   "generation_timeout_seconds": 240,
   "disclosure": "This article was generated with AI assistance.",
   "footer": "AI-generated content.",
