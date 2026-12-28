@@ -1,0 +1,110 @@
+# Blog ideas checklist
+
+Continue the mix established in [my published Medium posts](https://medium.com/@mansiuniyal130101): AI and machine learning, spirituality, personal growth, blogging, and GRE preparation.
+
+The connecting thread: make complex ideas approachable, explore inner growth thoughtfully, and give readers something practical to try.
+
+## How to use
+
+- Leave an idea unchecked until its article is published.
+- Replace its title with a link to the published article when checking it off.
+- Treat the titles as working titles, not commitments or claims about experiences.
+- Ground personal stories in real experiences. Label fictional examples clearly.
+- Use the theme tags below as starting points; add narrower tags for each article.
+
+## AI and machine learning
+
+Theme tags: AI & Machine Learning, Deep Learning, Computer Vision, Generative AI, Research.
+
+### Topics and explainers
+
+- [ ] **What happens inside a neural network?** Follow one prediction from input to output using a small, visual example.
+- [ ] **Transfer learning in practice: freeze, fine-tune, or start fresh?** Build on the existing introduction with a decision guide and a small experiment.
+- [ ] **How do we know a computer vision model is any good?** Explain precision, recall, and intersection over union using concrete mistakes.
+- [ ] **RAG, fine-tuning, or a better prompt?** Compare the problems each approach addresses, including their limitations.
+- [ ] **Why language models give confident wrong answers.** Explain uncertainty, grounding, and practical verification.
+- [ ] **Split learning vs. federated learning.** Follow up on the SGLR posts with a comparison of data flow, communication costs, and privacy limitations.
+
+### Stories and experiments
+
+- [ ] **One dataset, three models, and the mistakes that mattered.** Run a small comparison and tell the story through failure cases, not just scores.
+- [ ] **I tried to reproduce one result from a research paper.** Document the setup, confusing assumptions, observed results, and remaining gaps.
+- [ ] **A week of using an AI assistant for one bounded task.** Record where it helped, where it failed, and how much verification it required.
+
+## Spirituality and self-discovery
+
+Theme tags: Spirituality, Meditation, Self-Discovery, Gratitude, Faith & Surrender.
+
+### Topics and reflections
+
+- [ ] **Surrender without giving up responsibility.** Explore how acceptance and practical action can coexist.
+- [ ] **Meditation when the mind will not sit still.** Reflect on expectations, distraction, and returning attention without judging the practice.
+- [ ] **Gratitude beyond a daily list.** Explore how appreciation can become a concrete act of care or service.
+- [ ] **Devotion, discipline, and the need to be perfect.** Consider whether consistency has to mean an unbroken streak.
+- [ ] **Reading a spiritual text through one difficult question.** Choose a passage, provide context, and distinguish interpretation from established fact.
+
+### Stories and observations
+
+- [ ] **Returning to a practice after losing the habit.** Use a real lapse and restart to explore patience rather than an idealized transformation.
+- [ ] **A moment when letting go changed my response.** Describe the situation, action, and observable outcome without assuming a supernatural cause.
+- [ ] **Revisiting my earlier spiritual journey.** Reflect on what has changed since the published posts and which questions remain open.
+
+## Personal growth and everyday confidence
+
+Theme tags: Personal Growth, Confidence, Habits & Routines, Productivity, Resilience.
+
+### Topics and practical guides
+
+- [ ] **Goals vs. systems: what does balance look like on a normal Tuesday?** Extend the earlier goal-versus-routine post into a workable weekly plan.
+- [ ] **Confidence through small responsibilities.** Build on the confidence article with age-appropriate examples that avoid gender stereotypes.
+- [ ] **A minimum routine for a difficult week.** Separate essentials from optional habits and explain how to restart gently.
+- [ ] **Feedback without turning it into an identity.** Offer a process for extracting useful information from criticism.
+
+### Stories and experiments
+
+- [ ] **One small promise kept for two weeks.** Track a realistic habit and report missed days as honestly as successful ones.
+- [ ] **A mistake that changed how I ask for help.** Tell a real story while protecting other people's privacy.
+- [ ] **What happened when the plan stopped working.** Describe a specific adjustment rather than presenting a universal formula for success.
+
+## Blogging and reader-first communication
+
+Theme tags: Blogging, Content Creation, Reader Experience, Accessibility.
+
+### Topics and practical guides
+
+- [ ] **From a scattered idea to a useful outline.** Demonstrate the process with one concrete blog idea.
+- [ ] **Editing a technical paragraph for a beginner.** Show an original before-and-after example and explain the tradeoffs.
+- [ ] **An accessibility checklist for a Medium article.** Cover headings, descriptive links, alt text, contrast, and understandable diagrams.
+- [ ] **Using AI to edit without losing your voice.** Define what to delegate, what to verify, and what should remain personal.
+
+### Stories and experiments
+
+- [ ] **Revisiting an early blog with fresh eyes.** Pick one published post and explain what you would clarify or restructure now.
+- [ ] **One topic, two audiences.** Write short versions for a beginner and a practitioner, then compare what changed.
+- [ ] **The idea I nearly abandoned.** Trace a real idea from its first rough note to a publishable angle.
+
+## GRE preparation and learning strategies
+
+Theme tags: GRE Preparation, Vocabulary, Study Strategy.
+
+### Topics and practical guides
+
+- [ ] **Remembering vocabulary through context, not isolated lists.** Compare example sentences, word families, and spaced review.
+- [ ] **How to review a wrong verbal answer.** Use original practice examples to separate vocabulary, reasoning, and timing mistakes.
+- [ ] **Reading comprehension: finding the argument before the answer.** Walk through an original short passage and its structure.
+- [ ] **A GRE study plan that changes with your diagnostic results.** Follow up on the earlier preparation guide; verify the current official test format.
+
+### Stories and experiments
+
+- [ ] **Two vocabulary methods, one small learning experiment.** Set a baseline, use comparable word sets, and report retention with limitations.
+- [ ] **What an error log revealed about a study routine.** Use real or clearly labeled illustrative data without inventing score improvements.
+- [ ] **A study week that did not go to plan.** Explore prioritization and recovery without framing rest as failure.
+
+## Before publishing each article
+
+- [ ] State the reader's question and the useful takeaway.
+- [ ] Check existing posts so the article adds a new angle; link relevant earlier writing.
+- [ ] Include a concrete example, observation, or appropriately bounded experiment.
+- [ ] Verify factual claims against current, credible sources and distinguish evidence, opinion, and personal belief.
+- [ ] Avoid unsupported health claims, fabricated results, and identifying details about others without permission.
+- [ ] Edit for clarity and accessibility, choose relevant tags, and add the published link to this checklist.
