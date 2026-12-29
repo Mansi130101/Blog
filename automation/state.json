@@ -135,7 +135,7 @@
       "follow_up_id": "followup-5e6898d611290bc6"
     },
     "from-a-scattered-idea-to-a-useful-outline": {
-      "status": "ready",
+      "status": "publishing",
       "title": "From a scattered idea to a useful outline.",
       "tags": [
         "Blogging",
@@ -170,7 +170,10 @@
           }
         ]
       },
-      "theme": "Blogging and reader-first communication"
+      "theme": "Blogging and reader-first communication",
+      "attempt": "local-20261229T123005Z-e84c4eb7",
+      "medium_user_id": "mansiuniyal130101",
+      "publishing_method": "browser"
     }
   }
 }
