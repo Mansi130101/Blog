@@ -79,7 +79,7 @@ Theme tags: Blogging, Content Creation, Reader Experience, Accessibility.
 
 ### Topics and practical guides
 
-- [ ] **From a scattered idea to a useful outline.** Demonstrate the process with one concrete blog idea.
+- [ ] **From a scattered idea to a useful outline.** Demonstrate the process with one concrete blog idea. <!-- idea: from-a-scattered-idea-to-a-useful-outline -->
 - [ ] **Editing a technical paragraph for a beginner.** Show an original before-and-after example and explain the tradeoffs.
 - [ ] **An accessibility checklist for a Medium article.** Cover headings, descriptive links, alt text, contrast, and understandable diagrams.
 - [ ] **Using AI to edit without losing your voice.** Define what to delegate, what to verify, and what should remain personal.

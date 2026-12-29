@@ -133,6 +133,44 @@
       "url": "https://medium.com/@mansiuniyal130101/goals-vs-systems-what-does-balance-look-like-on-a-normal-tuesday-57b22b020672",
       "maintenance_status": "complete",
       "follow_up_id": "followup-5e6898d611290bc6"
+    },
+    "from-a-scattered-idea-to-a-useful-outline": {
+      "status": "ready",
+      "title": "From a scattered idea to a useful outline.",
+      "tags": [
+        "Blogging",
+        "Outlining",
+        "Writing",
+        "Reader-first"
+      ],
+      "illustration": {
+        "title": "From scattered bag-packing notes to a useful outline",
+        "alt": "Five steps organize a hypothetical work-bag blog: collect notes, choose a reader, state a promise, order headings, and check relevance.",
+        "caption": "A hypothetical outlining example. Arrows show explanation order, not proof of effectiveness; the example requires a laptop, notebook, and keys.",
+        "steps": [
+          {
+            "label": "Collect the scattered notes",
+            "detail": "List packing habits, tomorrow\u2019s plans, laptop, notebook, keys, and backpack styling."
+          },
+          {
+            "label": "Choose the reader\u2019s question",
+            "detail": "Assume an office-day reader asking: How can I pack what I need for tomorrow?"
+          },
+          {
+            "label": "State a concrete promise",
+            "detail": "Help the reader create a packing checklist for their next office day."
+          },
+          {
+            "label": "Order the working headings",
+            "detail": "Check tomorrow\u2019s needs; pack against the list; handle anything left unpacked."
+          },
+          {
+            "label": "Check scope and sequence",
+            "detail": "Keep steps that support the checklist. Set backpack styling aside for another article."
+          }
+        ]
+      },
+      "theme": "Blogging and reader-first communication"
     }
   }
 }
