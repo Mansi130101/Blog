@@ -113,6 +113,9 @@ values remain `null`. Counts are not age-normalized; new posts and small samples
 do not prove popularity. Follow-up generation uses an observational signal only
 when at least 100 views are measured. Otherwise it selects a useful evergreen
 angle without claiming readers requested it. No fake comments or engagement.
+Analytics are currently paused with `collect_engagement: false` in `config.json`:
+worker runs skip Stats entirely, and maintenance ignores previously cached metrics.
+The manual browser helper opens only `https://medium.com/new-story`.
 
 Private metrics, browser credentials, screenshots and runtime reports remain
 under `%LOCALAPPDATA%\BlogAutomation` or `%LOCALAPPDATA%\BlogMediumBrowser`,

@@ -3,6 +3,7 @@
   "publisher": "browser",
   "allow_browser_publication": true,
   "browser_headless": false,
+  "collect_engagement": false,
   "rotate_themes": true,
   "require_interaction": true,
   "maintain_ideas": true,

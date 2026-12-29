@@ -176,6 +176,8 @@ def maintain_backlog(pipeline, metrics, generator=generate_followup):
 
 
 def collect_metrics(pipeline, runtime):
+    if not pipeline.config.get("collect_engagement", True):
+        return {"stories": [], "scope": "Analytics disabled by configuration"}
     try:
         metrics = pipeline.client().stats()
         write_json(runtime / "engagement.json", metrics)
@@ -226,7 +228,10 @@ def main():
                 pipeline = Pipeline()
                 if args.command == "maintain":
                     cached = runtime / "engagement.json"
-                    metrics = read_json(cached) if cached.is_file() else {"stories": [], "scope": "Unavailable"}
+                    enabled = pipeline.config.get("collect_engagement", True)
+                    metrics = (read_json(cached) if enabled and cached.is_file()
+                               else {"stories": [], "scope": "Unavailable" if enabled else
+                                     "Analytics disabled by configuration"})
                 else:
                     pipeline.publishing_preflight()
                     metrics = collect_metrics(pipeline, runtime)

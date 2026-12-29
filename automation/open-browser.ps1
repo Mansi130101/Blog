@@ -7,4 +7,4 @@ $edge = $paths | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -Fir
 if (-not $edge) { throw 'Microsoft Edge was not found.' }
 $profile = Join-Path $env:LOCALAPPDATA 'BlogMediumBrowser'
 Write-Output 'Use only @mansiuniyal130101. Close this dedicated browser before the next worker run.'
-Start-Process -FilePath $edge -ArgumentList @("--user-data-dir=`"$profile`"", 'https://medium.com/me/stats')
+Start-Process -FilePath $edge -ArgumentList @("--user-data-dir=`"$profile`"", 'https://medium.com/new-story')

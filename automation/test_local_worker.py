@@ -5,12 +5,25 @@ from pathlib import Path
 from unittest.mock import Mock
 
 from blog_pipeline import Blocked, Pipeline
-from local_worker import engagement_summary, maintain_backlog, run_cycle
+from local_worker import collect_metrics, engagement_summary, maintain_backlog, run_cycle
 from status_server import status
 import test_blog_pipeline as fixtures
 
 
 class EditorialLoopTests(unittest.TestCase):
+    def test_disabled_analytics_never_opens_browser_or_reads_old_metrics(self):
+        pipeline = Mock(config={"collect_engagement": False})
+        with tempfile.TemporaryDirectory() as work:
+            runtime = Path(work)
+            cached = runtime / "engagement.json"
+            original = '{"stories": [{"title": "Old data", "views": 200, "reads": 100}]}'
+            cached.write_text(original)
+            result = collect_metrics(pipeline, runtime)
+            pipeline.client.assert_not_called()
+            self.assertEqual(result["stories"], [])
+            self.assertNotIn("sampled_at", result)
+            self.assertEqual(cached.read_text(), original)
+
     def setUp(self):
         self.fixture = fixtures.PipelineTests("test_complete_mock_flow_and_no_duplicate_on_rerun")
         self.fixture.setUp()
