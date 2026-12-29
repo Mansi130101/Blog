@@ -60,7 +60,7 @@ Theme tags: Personal Growth, Confidence, Habits & Routines, Productivity, Resili
 
 ### Topics and practical guides
 
-- [ ] **Goals vs. systems: what does balance look like on a normal Tuesday?** Extend the earlier goal-versus-routine post into a workable weekly plan.
+- [ ] **Goals vs. systems: what does balance look like on a normal Tuesday?** Extend the earlier goal-versus-routine post into a workable weekly plan. <!-- idea: goals-vs-systems-what-does-balance-look-like-on-a-normal-tuesday -->
 - [ ] **Confidence through small responsibilities.** Build on the confidence article with age-appropriate examples that avoid gender stereotypes.
 - [ ] **A minimum routine for a difficult week.** Separate essentials from optional habits and explain how to restart gently.
 - [ ] **Feedback without turning it into an identity.** Offer a process for extracting useful information from criticism.

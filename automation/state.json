@@ -87,6 +87,44 @@
       "url": "https://medium.com/@mansiuniyal130101/surrender-without-giving-up-responsibility-1f3d9161cf95",
       "maintenance_status": "complete",
       "follow_up_id": "followup-305a21baa468f5bc"
+    },
+    "goals-vs-systems-what-does-balance-look-like-on-a-normal-tuesday": {
+      "status": "ready",
+      "title": "Goals vs. systems: what does balance look like on a normal Tuesday?",
+      "tags": [
+        "Personal growth",
+        "Goals",
+        "Habits",
+        "Weekly planning"
+      ],
+      "illustration": {
+        "title": "Maya\u2019s ordinary-week writing system",
+        "alt": "Five-step weekly plan: choose an opening-scene milestone, write Tuesday, continue Thursday, develop Saturday, and review Sunday.",
+        "caption": "Maya\u2019s hypothetical week includes 70 minutes of writing and a 10-minute review. Tuesday\u2019s five-minute fallback replaces its normal session. Arrows show explanation order, not guaranteed progress.",
+        "steps": [
+          {
+            "label": "Choose the weekly milestone",
+            "detail": "Four-week goal: finish an essay draft. This week: draft the opening scene."
+          },
+          {
+            "label": "Tuesday: start the scene",
+            "detail": "Write for 20 minutes. If needed, substitute five minutes; if neither fits, resume Thursday."
+          },
+          {
+            "label": "Thursday: continue the scene",
+            "detail": "Write for 20 minutes without polishing every sentence."
+          },
+          {
+            "label": "Saturday: develop the scene",
+            "detail": "Write for 30 minutes and identify what should come next."
+          },
+          {
+            "label": "Sunday: review and adjust",
+            "detail": "Spend 10 minutes reviewing the draft and choosing the next milestone; revise scope or timing if needed."
+          }
+        ]
+      },
+      "theme": "Personal growth and everyday confidence"
     }
   }
 }
