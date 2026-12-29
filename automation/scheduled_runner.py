@@ -7,7 +7,7 @@ import sys
 import time
 
 
-def run(run_once, sleep=time.sleep, max_retries=3, delay_seconds=120, max_delay_seconds=480):
+def run(run_once, sleep=time.sleep, max_retries=3, delay_seconds=180, max_delay_seconds=480):
     for attempt in range(max_retries + 1):
         code, output = run_once()
         print(output, flush=True)

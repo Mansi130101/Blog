@@ -28,7 +28,7 @@ class ScheduledRetryTests(unittest.TestCase):
         self.assertEqual(run(worker, sleep, max_retries=3), 1)
         self.assertEqual(worker.call_count, 4)
         self.assertEqual(sleep.call_count, 3)
-        self.assertEqual(sleep.call_args_list, [call(120), call(240), call(480)])
+        self.assertEqual(sleep.call_args_list, [call(180), call(360), call(480)])
 
     def test_backoff_respects_maximum_delay(self):
         worker = Mock(return_value=(1, '{"retryable_prepublication": true}'))
