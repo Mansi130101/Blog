@@ -89,7 +89,7 @@
       "follow_up_id": "followup-305a21baa468f5bc"
     },
     "goals-vs-systems-what-does-balance-look-like-on-a-normal-tuesday": {
-      "status": "publishing",
+      "status": "published",
       "title": "Goals vs. systems: what does balance look like on a normal Tuesday?",
       "tags": [
         "Personal growth",
@@ -128,7 +128,10 @@
       "attempt": "browser-manual-20261229-goals-01",
       "medium_user_id": "mansiuniyal130101",
       "publishing_method": "browser",
-      "medium_draft_url": "https://medium.com/p/57b22b020672/edit"
+      "medium_draft_url": "https://medium.com/p/57b22b020672/edit",
+      "medium_id": "57b22b020672",
+      "url": "https://medium.com/@mansiuniyal130101/goals-vs-systems-what-does-balance-look-like-on-a-normal-tuesday-57b22b020672",
+      "maintenance_status": "pending"
     }
   }
 }
