@@ -73,7 +73,8 @@ starts the read-only status service now and at owner logon, with bounded restart
 Overlapping task starts are ignored. The worker has a 25-minute limit and no
 automatic publication retry after a claim or ambiguous result. For a confirmed
 temporary Git fetch or browser network failure proven to be before publication,
-each scheduled run retries up to three times, five minutes apart. Later scheduled slots try again. A
+each scheduled run retries up to three times, after 2, 4, and 8 minutes
+(subject to the 25-minute task limit). Later scheduled slots try again. A
 Cloudflare challenge, authentication problem, changed account, unknown error, or
 uncertain publication stops immediately rather than repeatedly contacting or
 trying to bypass the protection.

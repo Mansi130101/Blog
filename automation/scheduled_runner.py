@@ -7,7 +7,7 @@ import sys
 import time
 
 
-def run(run_once, sleep=time.sleep, max_retries=3, delay_seconds=300):
+def run(run_once, sleep=time.sleep, max_retries=3, delay_seconds=120, max_delay_seconds=480):
     for attempt in range(max_retries + 1):
         code, output = run_once()
         print(output, flush=True)
@@ -19,9 +19,10 @@ def run(run_once, sleep=time.sleep, max_retries=3, delay_seconds=300):
             return 0
         if report.get("retryable_prepublication") is not True or attempt == max_retries:
             return code
+        wait = min(delay_seconds * (2 ** attempt), max_delay_seconds)
         print(f"Transient pre-publication network error; retry {attempt + 1}/{max_retries} "
-              f"in {delay_seconds} seconds.", flush=True)
-        sleep(delay_seconds)
+              f"in {wait} seconds.", flush=True)
+        sleep(wait)
     return 1
 
 

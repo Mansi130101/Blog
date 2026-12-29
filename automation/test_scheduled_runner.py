@@ -3,7 +3,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 
 from blog_pipeline import Blocked
 from browser_medium import BrowserFailure
@@ -17,10 +17,10 @@ class ScheduledRetryTests(unittest.TestCase):
         success = json.dumps({"status": "success", "result": {"status": "published"}})
         worker = Mock(side_effect=[(1, retry), (1, retry), (0, success)])
         sleep = Mock()
-        self.assertEqual(run(worker, sleep, delay_seconds=300), 0)
+        self.assertEqual(run(worker, sleep, delay_seconds=120), 0)
         self.assertEqual(worker.call_count, 3)
         self.assertEqual(sleep.call_count, 2)
-        sleep.assert_called_with(300)
+        self.assertEqual(sleep.call_args_list, [call(120), call(240)])
 
     def test_retries_are_bounded(self):
         worker = Mock(return_value=(1, '{"retryable_prepublication": true}'))
@@ -28,6 +28,13 @@ class ScheduledRetryTests(unittest.TestCase):
         self.assertEqual(run(worker, sleep, max_retries=3), 1)
         self.assertEqual(worker.call_count, 4)
         self.assertEqual(sleep.call_count, 3)
+        self.assertEqual(sleep.call_args_list, [call(120), call(240), call(480)])
+
+    def test_backoff_respects_maximum_delay(self):
+        worker = Mock(return_value=(1, '{"retryable_prepublication": true}'))
+        sleep = Mock()
+        self.assertEqual(run(worker, sleep, max_retries=4, delay_seconds=120, max_delay_seconds=300), 1)
+        self.assertEqual(sleep.call_args_list, [call(120), call(240), call(300), call(300)])
 
     def test_challenge_uncertain_result_and_bad_output_never_retry(self):
         for output in ('{"status":"blocked","error":"Attention Required! | Cloudflare"}',
