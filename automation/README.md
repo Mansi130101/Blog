@@ -25,6 +25,10 @@ New posts use a concrete hook, clear sections, a worked example, an original
 illustration with alt text and a native caption, a short **Your turn** exercise
 and question, and 3-5 final **Summary notes** bullets. Eligible themes rotate.
 An existing ready draft takes precedence over selecting another topic.
+Illustrations use numbered flows, alternating reading paths, or panel grids with
+four palettes. New drafts never repeat the preceding illustration's layout or
+palette. Existing published images are preserved; legacy specifications remain
+readable. Numbers indicate explanation order, not measured time or causality.
 The generator also seeks a relevant Hindu/Sanatan katha or scriptural teaching
 to retell in accessible language, with a named source and a clear connection
 to the story. It must not invent details, treat interpretation as scientific

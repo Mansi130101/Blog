@@ -16,7 +16,7 @@ import urllib.request
 
 from PIL import Image
 
-from illustrations import render_illustration, validate_illustration
+from illustrations import choose_style, render_illustration, validate_illustration
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -108,7 +108,11 @@ def generate_with_copilot(idea, evidence, config):
     prompt = (
         "Return only a JSON object with title, content (Markdown), tags "
         "(1-5 short strings), and illustration (an object with title, alt, caption, "
-        "and steps: 3-6 objects containing label and detail strings). Diagram limits: "
+        "layout (flow, path, or cards), palette (sage, indigo, terracotta, or ocean), "
+        "and steps: 3-6 objects containing label and detail strings). "
+        "Choose a topic-appropriate composition, not always a flowchart. "
+        "Describe the numbered explanation accurately in alt and caption without "
+        "depending on arrows, colors, or a particular arrangement. Diagram limits: "
         "title 70 characters, alt 180, caption 220, each label 45, each detail 130. "
         "Do not use tools, delegate, access accounts, or publish. "
         "Write an original beginner-friendly article of 450-650 words about exactly "
@@ -312,7 +316,9 @@ class Pipeline:
         self.prepare_content(draft, idea)
         illustration = draft.get("illustration")
         try:
-            validate_illustration(illustration)
+            previous = next((record.get("illustration", {}) for record in
+                             reversed(list(self.state["posts"].values()))), {})
+            illustration = choose_style(illustration, previous)
             body = draft["content"].replace("<!-- illustration -->",
                                             self.illustration_markdown(idea["id"], illustration))
             title, content, tags = self.prepare_content(

@@ -32,7 +32,7 @@ The order matters: identify what is needed before explaining how to check it. Ba
 
 ![Five steps organize a hypothetical work-bag blog: collect notes, choose a reader, state a promise, order headings, and check relevance.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/from-a-scattered-idea-to-a-useful-outline.png)
 
-*AI-assisted illustration: A hypothetical outlining example. Arrows show explanation order, not proof of effectiveness; the example requires a laptop, notebook, and keys.*
+*AI-assisted illustration: A hypothetical outlining example. Numbered panels show explanation order, not proof of effectiveness; the example requires a laptop, notebook, and keys.*
 
 ## Focus on the work, not its reception
 

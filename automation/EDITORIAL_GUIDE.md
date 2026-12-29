@@ -30,12 +30,15 @@
 - Check that the example and diagram agree: inputs, units, labels, and arithmetic
   must stay consistent. Do not rely on information the example never supplied.
 - Include one original, topic-specific illustration or visualization in every
-  article. Choose a useful process, timeline, concept map, or worked-example flow;
-  never invent measurements to make a chart.
+  article. Choose a useful numbered flow (`flow`), alternating reading path
+  (`path`), or editorial panel grid (`cards`). Vary composition as well as color;
+  never invent measurements to make a chart. Choose a palette: `sage`, `indigo`,
+  `terracotta`, or `ocean`. The pipeline avoids repeating the previous style.
 - Supply a diagram title, descriptive alt text, a caption, and 3-6 steps. Each
   step needs a short label and one concise detail. Keep labels consistent with
-  the article. Arrows show explanation order, not a connection graph or proof of
-  causality; group parallel work in the same step where practical. The pipeline
+  the article. Numbers show explanation order, not elapsed time, a connection
+  graph or proof of causality. Do not describe arrows or layout in alt text or
+  captions, since composition can change. The pipeline
   renders the diagram as a PNG for Medium upload.
 - Put exactly one `<!-- illustration -->` placeholder in the article where the
   diagram helps the story. Do not generate image URLs or Markdown image links.

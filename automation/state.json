@@ -144,9 +144,11 @@
         "Reader-first"
       ],
       "illustration": {
+        "layout": "cards",
+        "palette": "ocean",
         "title": "From scattered bag-packing notes to a useful outline",
         "alt": "Five steps organize a hypothetical work-bag blog: collect notes, choose a reader, state a promise, order headings, and check relevance.",
-        "caption": "A hypothetical outlining example. Arrows show explanation order, not proof of effectiveness; the example requires a laptop, notebook, and keys.",
+        "caption": "A hypothetical outlining example. Numbered panels show explanation order, not proof of effectiveness; the example requires a laptop, notebook, and keys.",
         "steps": [
           {
             "label": "Collect the scattered notes",
