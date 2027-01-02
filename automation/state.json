@@ -647,6 +647,48 @@
       "theme": "AI and machine learning",
       "scheduled_at": "2027-01-09T09:00:00+05:30",
       "batch_start": "2027-01-03"
+    },
+    "devotion-discipline-and-the-need-to-be-perfect": {
+      "status": "ready",
+      "title": "Devotion, discipline, and the need to be perfect.",
+      "tags": [
+        "Devotion",
+        "Discipline",
+        "Spirituality",
+        "Perfectionism"
+      ],
+      "illustration": {
+        "title": "Returning without requiring perfection",
+        "alt": "Five numbered reflections for Meera: notice a missed prayer, name its meaning, resume, adjust practical support, and release the demand for a flawless record.",
+        "caption": "1. Notice the interruption. 2. Name what matters. 3. Return to prayer. 4. Adjust practical support if needed. 5. Release perfection. Numbers indicate explanation order, not elapsed time.",
+        "layout": "flow",
+        "palette": "indigo",
+        "steps": [
+          {
+            "label": "Notice the interruption",
+            "detail": "Meera acknowledges the missed morning prayer without turning it into a verdict about herself."
+          },
+          {
+            "label": "Name what matters",
+            "detail": "She remembers that prayer expresses devotion; an unbroken record is not its only meaning."
+          },
+          {
+            "label": "Return to the practice",
+            "detail": "She resumes her usual prayer the next morning rather than waiting for a perfect starting point."
+          },
+          {
+            "label": "Adjust practical support",
+            "detail": "If interruptions recur, she reconsiders the timing or scope of her commitment."
+          },
+          {
+            "label": "Release the flawless record",
+            "detail": "She takes responsibility for today's action without demanding that yesterday be different."
+          }
+        ]
+      },
+      "theme": "Spirituality and self-discovery",
+      "scheduled_at": "2027-01-09T18:00:00+05:30",
+      "batch_start": "2027-01-03"
     }
   },
   "weekly_batches": {
@@ -664,7 +706,8 @@
         "2027-01-07T18:00:00+05:30": "a-minimum-routine-for-a-difficult-week",
         "2027-01-08T09:00:00+05:30": "an-accessibility-checklist-for-a-medium-article",
         "2027-01-08T18:00:00+05:30": "reading-comprehension-finding-the-argument-before-the-answer",
-        "2027-01-09T09:00:00+05:30": "rag-fine-tuning-or-a-better-prompt"
+        "2027-01-09T09:00:00+05:30": "rag-fine-tuning-or-a-better-prompt",
+        "2027-01-09T18:00:00+05:30": "devotion-discipline-and-the-need-to-be-perfect"
       },
       "created_at": "2027-01-02T17:48:01.234921+05:30"
     }
