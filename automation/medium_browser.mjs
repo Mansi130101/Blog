@@ -42,6 +42,16 @@ export function canonical(value) {
     .replace(/\s+/g, ' ').trim();
 }
 
+export async function waitForHumanEditor(page, seconds = 0) {
+  if (!Number.isInteger(seconds) || seconds < 0 || seconds > 600) {
+    throw new Error('Human verification wait must be between 0 and 600 seconds.');
+  }
+  if (!seconds) return;
+  await page.bringToFront();
+  // Only wait for the editor. Login and challenge controls are left entirely to the human.
+  await page.getByTestId('editorTitleParagraph').waitFor({ state: 'visible', timeout: seconds * 1000 });
+}
+
 export async function assertIdentity(page, username) {
   const text = await page.locator('body').innerText();
   if (/attention required|verify you are human|cloudflare.*(?:challenge|blocked)|captcha/i.test(text)

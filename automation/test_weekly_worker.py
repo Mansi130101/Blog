@@ -120,7 +120,7 @@ class WeeklyBatchTests(unittest.TestCase):
 
     def test_browser_reply_proof_controls_safe_ready_vs_ambiguous_recovery(self):
         self.prepare()
-        browser = BrowserMedium(self.root, self.pipeline.config)
+        browser = BrowserMedium(self.root, self.pipeline.config, human_wait_seconds=600)
         process = Mock(returncode=1)
         self.client.schedule.side_effect = browser.schedule
         with patch("browser_medium.sys.platform", "win32"), \
@@ -136,6 +136,10 @@ class WeeklyBatchTests(unittest.TestCase):
                     schedule_batch(self.pipeline, self.start, self.save, Mock(), self.now)
                 self.assertEqual(next(iter(self.pipeline.state["posts"].values()))["status"], expected)
         self.assertEqual(self.client.schedule.call_count, 2)
+        self.assertEqual(process.communicate.call_args.kwargs["timeout"], 900)
+        payload = json.loads(process.communicate.call_args.args[0])
+        self.assertEqual(payload["human_wait_seconds"], 600)
+        self.assertFalse(payload["headless"])
 
     def test_wrong_schedule_confirmation_requires_reconciliation(self):
         self.prepare()

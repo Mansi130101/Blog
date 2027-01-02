@@ -17,8 +17,11 @@ class BrowserFailure(ValueError):
 
 
 class BrowserMedium:
-    def __init__(self, root, config):
+    def __init__(self, root, config, human_wait_seconds=0):
         self.root, self.config = Path(root), config
+        if type(human_wait_seconds) is not int or not 0 <= human_wait_seconds <= 600:
+            raise BrowserFailure("Human verification wait must be between 0 and 600 seconds.")
+        self.human_wait_seconds = human_wait_seconds
 
     def request(self, action, **data):
         if sys.platform != "win32" or not os.environ.get("LOCALAPPDATA"):
@@ -30,14 +33,15 @@ class BrowserMedium:
         local = Path(os.environ["LOCALAPPDATA"])
         payload = {"action": action, "username": self.config["medium_username"],
                    "profile": str(local / "BlogMediumBrowser"), "root": str(self.root),
-                   "headless": self.config.get("browser_headless", True),
+                   "headless": False if self.human_wait_seconds else self.config.get("browser_headless", True),
+                   "human_wait_seconds": self.human_wait_seconds,
                    "output": str(local / "BlogAutomation" / "runs"), **data}
         try:
             process = subprocess.Popen(
                 [node, str(script)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE, encoding="utf-8",
             )
-            stdout, _ = process.communicate(json.dumps(payload), timeout=300)
+            stdout, _ = process.communicate(json.dumps(payload), timeout=300 + self.human_wait_seconds)
         except subprocess.TimeoutExpired:
             if process.poll() is None:
                 subprocess.run(["taskkill.exe", "/PID", str(process.pid), "/T", "/F"],

@@ -214,8 +214,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["prepare", "schedule", "run", "verify", "plan"])
     parser.add_argument("--start", help="First publication date (YYYY-MM-DD); defaults to tomorrow.")
+    parser.add_argument("--human-wait-seconds", type=int, default=0,
+                        help="Manual run only: keep Edge visible up to 600 seconds for human login/verification.")
     parser.add_argument("--reloaded", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if (not 0 <= args.human_wait_seconds <= 600
+            or (args.human_wait_seconds and args.command not in {"schedule", "run"})):
+        parser.error("Human wait is supported only for schedule/run, between 0 and 600 seconds.")
     if args.command == "plan":
         print(json.dumps(weekly_status(read_json(ROOT / "automation" / "state.json")), indent=2))
         return 0
@@ -234,6 +239,11 @@ def main():
                     raise Blocked("Checkout changed twice; wait for the next weekly run.")
             else:
                 pipeline = Pipeline()
+                if args.human_wait_seconds:
+                    from browser_medium import BrowserMedium
+                    if pipeline.config.get("publisher") != "browser":
+                        raise Blocked("Human verification wait requires the browser publisher.")
+                    pipeline.medium = BrowserMedium(ROOT, pipeline.config, args.human_wait_seconds)
                 save = lambda message: persist(ROOT, message)
                 start = args.start or (now_ist().date() + timedelta(days=1)).isoformat()
                 if args.command in {"prepare", "run"}:

@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
 import {
   assertIdentity, collectEngagement, configureSchedule, configureSubmission, prepareEditor,
-  publishPrepared, renderArticle, schedulePrepared, verifyEditor, verifyPublished,
+  publishPrepared, renderArticle, schedulePrepared, verifyEditor, verifyPublished, waitForHumanEditor,
 } from './medium_browser.mjs';
 
 let input, context, browser, page, draftUrl, candidateUrl;
@@ -45,6 +45,7 @@ try {
     });
     page = context.pages()[0] ?? await context.newPage();
     await page.goto('https://medium.com/new-story', { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await waitForHumanEditor(page, input.human_wait_seconds ?? 0);
     const identity = await assertIdentity(page, input.username);
     if (input.action === 'me') {
       console.log(JSON.stringify({ ok: true, result: identity }));

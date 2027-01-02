@@ -120,6 +120,9 @@ completed drafts; resuming the same batch does not regenerate or reassign them.
 # Use the same explicit start date when resuming a partially completed week.
 python automation\weekly_worker.py prepare --start 2027-01-03
 python automation\weekly_worker.py schedule --start 2027-01-03
+# Human-assisted attempt: leave the opened Edge window open and resolve any
+# login/verification yourself. No challenge interaction is automated.
+python automation\weekly_worker.py schedule --start 2027-01-03 --human-wait-seconds 600
 # Or perform both phases; the default publication start is tomorrow.
 python automation\weekly_worker.py run --start 2027-01-03
 # No publishing or scheduling side effects:
@@ -128,6 +131,8 @@ python automation\weekly_worker.py plan
 ```
 
 The batch spans seven full days, not the remaining days of the calendar week.
+Human waiting is an explicit manual-run option only; unattended tasks still stop
+on challenges. Waiting does not bypass a block or guarantee access.
 All 14 assignments must be prepared before scheduling starts. Expired slots are
 not moved or published in a catch-up burst. Scheduling uses the web-only
 [Medium native scheduler](https://help.medium.com/hc/en-us/articles/216650227-Schedule-to-publish),

@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 import {
   IMAGE_ANCHOR, assertIdentity, collectEngagement, configureSchedule, configureSubmission, metricValue,
   prepareEditor, previewDescription, publishPrepared, renderArticle, scheduleParts, schedulePrepared,
-  verifyPublished, verifyScheduled,
+  verifyPublished, verifyScheduled, waitForHumanEditor,
 } from './medium_browser.mjs';
 
 const imageUrl = 'https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/example.png';
@@ -255,4 +255,14 @@ test('a human challenge is identified without waiting for the missing editor', a
   await page.goto('https://medium.com/new-story');
   await page.setContent('<title>Attention Required! | Cloudflare</title><body>Attention Required</body>');
   await assert.rejects(assertIdentity(page, article.username), /human login or Cloudflare/);
+});
+
+test('manual verification waits for a human-provided editor without touching the challenge', async t => {
+  const { page } = await fixture(t);
+  await page.goto('https://medium.com/new-story');
+  await page.setContent('<title>Cloudflare challenge</title><button>Verify you are human</button>');
+  const waiting = waitForHumanEditor(page, 3);
+  await page.setContent('<h3 data-testid="editorTitleParagraph">Title</h3>');
+  await waiting;
+  await assert.rejects(waitForHumanEditor(page, 601), /between 0 and 600/);
 });
