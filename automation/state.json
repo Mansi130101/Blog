@@ -260,6 +260,44 @@
       "theme": "AI and machine learning",
       "scheduled_at": "2027-01-04T09:00:00+05:30",
       "batch_start": "2027-01-03"
+    },
+    "meditation-when-the-mind-will-not-sit-still": {
+      "status": "ready",
+      "title": "Meditation when the mind will not sit still.",
+      "tags": [
+        "Meditation",
+        "Self-discovery",
+        "Attention",
+        "Bhagavad Gita"
+      ],
+      "illustration": {
+        "title": "A wandering moment without a verdict",
+        "alt": "Four numbered explanations of Mira's practice: 1 choose the breath, 2 notice email planning, 3 describe it without judgment, 4 return to the breath.",
+        "caption": "Mira's hypothetical example: 1 choose a focus, 2 recognize distraction, 3 describe it neutrally, and 4 return. The numbers explain the practice, not its timing or guaranteed effects.",
+        "layout": "path",
+        "palette": "terracotta",
+        "steps": [
+          {
+            "label": "Choose the breath",
+            "detail": "Mira attends to the feeling of air at her nostrils without deliberately changing her breathing."
+          },
+          {
+            "label": "Notice email planning",
+            "detail": "She recognizes that her attention has moved to an unfinished email."
+          },
+          {
+            "label": "Describe without judgment",
+            "detail": "She optionally names it \u201cPlanning,\u201d rather than treating distraction as failure."
+          },
+          {
+            "label": "Return to the breath",
+            "detail": "She brings attention back to the same sensation without requiring the thought to disappear."
+          }
+        ]
+      },
+      "theme": "Spirituality and self-discovery",
+      "scheduled_at": "2027-01-04T18:00:00+05:30",
+      "batch_start": "2027-01-03"
     }
   },
   "weekly_batches": {
@@ -267,7 +305,8 @@
       "slots": {
         "2027-01-03T09:00:00+05:30": "from-a-scattered-idea-to-a-useful-outline",
         "2027-01-03T18:00:00+05:30": "remembering-vocabulary-through-context-not-isolated-lists",
-        "2027-01-04T09:00:00+05:30": "transfer-learning-in-practice-freeze-fine-tune-or-start-fresh"
+        "2027-01-04T09:00:00+05:30": "transfer-learning-in-practice-freeze-fine-tune-or-start-fresh",
+        "2027-01-04T18:00:00+05:30": "meditation-when-the-mind-will-not-sit-still"
       },
       "created_at": "2027-01-02T17:48:01.234921+05:30"
     }
