@@ -178,7 +178,8 @@
       "batch_start": "2027-01-03",
       "last_scheduling_failure": "weekly-35c2e90e3aa646ceb75a45c5868f5607",
       "last_scheduling_error": "Medium requires a human login or Cloudflare challenge; no automatic retry. Page: Attention Required! | Cloudflare https://medium.com/new-story",
-      "reconciliation_note": "Failure was in the initial editor/account check, before preparing a Medium draft. No prepared-draft artifact or submission marker was created."
+      "reconciliation_note": "Failure was in the initial editor/account check, before preparing a Medium draft. No prepared-draft artifact or submission marker was created.",
+      "medium_draft_url": "https://medium.com/p/52f69f1fb18b/edit"
     },
     "remembering-vocabulary-through-context-not-isolated-lists": {
       "status": "ready",
