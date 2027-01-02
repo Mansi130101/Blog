@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import {
-  IMAGE_ANCHOR, assertIdentity, collectEngagement, configureSchedule, configureSubmission, metricValue,
+  IMAGE_ANCHOR, assertIdentity, canonical, collectEngagement, configureSchedule, configureSubmission, metricValue,
   prepareEditor, previewDescription, publishPrepared, renderArticle, scheduleParts, schedulePrepared,
   verifyEditor, verifyPublished, verifyScheduled, waitForHumanEditor,
 } from './medium_browser.mjs';
@@ -47,6 +47,7 @@ test('preserves Unicode punctuation and rejects corrupted source or preview text
   assert.equal(previewDescription(opening), opening.replaceAll('“', '"').replaceAll('”', '"').replaceAll('’', "'"));
   const rendered = renderArticle(`${opening}\n\n![Alt](${imageUrl})`, imageUrl);
   assert.match(rendered.html, /Your notes say “better mornings,”/);
+  assert.equal(canonical('promising\u200a\u2014\u200auntil'), canonical('promising\u2014until'));
   for (const broken of ['Your notes say \uFFFDbetter mornings.', 'A reader\u00e2\u0080\u0099s question.']) {
     assert.throws(() => previewDescription(broken), /corrupted Unicode/);
     assert.throws(() => renderArticle(`${broken}\n\n![Alt](${imageUrl})`, imageUrl), /corrupted Unicode/);

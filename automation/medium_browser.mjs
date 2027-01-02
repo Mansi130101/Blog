@@ -52,6 +52,7 @@ export function renderArticle(content, imageUrl) {
 
 export function canonical(value) {
   return value.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"')
+    .replace(/\s*([\u2013\u2014])\s*/g, '$1')
     .replace(/\s+/g, ' ').trim();
 }
 
