@@ -187,7 +187,7 @@
       "schedule_confirmed_at": "2027-01-02T19:57:56.245111+05:30"
     },
     "remembering-vocabulary-through-context-not-isolated-lists": {
-      "status": "scheduling",
+      "status": "scheduled",
       "title": "Remembering vocabulary through context, not isolated lists.",
       "tags": [
         "GRE",
@@ -231,7 +231,8 @@
       "medium_draft_url": "https://medium.com/p/7c596b7721ca/edit",
       "attempt": "native-748402eee8c44702a7fd7f2cb4b6a17f",
       "medium_user_id": "mansiuniyal130101",
-      "publishing_method": "native-browser-schedule"
+      "publishing_method": "native-browser-schedule",
+      "schedule_confirmed_at": "2027-01-02T20:13:23.802164+05:30"
     },
     "transfer-learning-in-practice-freeze-fine-tune-or-start-fresh": {
       "status": "ready",
