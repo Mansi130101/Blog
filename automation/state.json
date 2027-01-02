@@ -235,7 +235,7 @@
       "schedule_confirmed_at": "2027-01-02T20:13:23.802164+05:30"
     },
     "transfer-learning-in-practice-freeze-fine-tune-or-start-fresh": {
-      "status": "scheduling",
+      "status": "scheduled",
       "title": "Transfer learning in practice: freeze, fine-tune, or start fresh?",
       "tags": [
         "Machine Learning",
@@ -279,7 +279,8 @@
       "medium_draft_url": "https://medium.com/p/99ddd83cbe0d/edit",
       "attempt": "native-09473c921dce41ef8114091d94c8f776",
       "medium_user_id": "mansiuniyal130101",
-      "publishing_method": "native-browser-schedule"
+      "publishing_method": "native-browser-schedule",
+      "schedule_confirmed_at": "2027-01-02T20:32:40.297218+05:30"
     },
     "meditation-when-the-mind-will-not-sit-still": {
       "status": "ready",
