@@ -526,6 +526,48 @@
       "theme": "Personal growth and everyday confidence",
       "scheduled_at": "2027-01-07T18:00:00+05:30",
       "batch_start": "2027-01-03"
+    },
+    "an-accessibility-checklist-for-a-medium-article": {
+      "status": "ready",
+      "title": "An accessibility checklist for a Medium article.",
+      "tags": [
+        "Accessibility",
+        "Medium",
+        "Writing",
+        "Inclusive design"
+      ],
+      "illustration": {
+        "title": "Five checks for a reader-first Medium article",
+        "alt": "Five numbered checks: use descriptive headings, name link destinations, describe relevant image details, check graphic contrast, and explain diagrams in words.",
+        "caption": "Read checks 1\u20135 as an editorial review order: headings, links, image descriptions, graphic contrast, and diagram meaning. The numbers do not represent time or guarantee accessibility.",
+        "layout": "cards",
+        "palette": "ocean",
+        "steps": [
+          {
+            "label": "1. Descriptive headings",
+            "detail": "Use heading formatting for sections such as \u201cCheck the soil before watering,\u201d not bold paragraphs."
+          },
+          {
+            "label": "2. Meaningful links",
+            "detail": "Name the destination: \u201cbasil growing guide\u201d tells readers more than \u201cclick here.\u201d"
+          },
+          {
+            "label": "3. Accurate alt text",
+            "detail": "Describe relevant visible details in the basil photograph without guessing why they occurred."
+          },
+          {
+            "label": "4. Readable graphic contrast",
+            "detail": "Check text against its background and preview uploaded graphics at a typical phone reading size."
+          },
+          {
+            "label": "5. Understandable diagrams",
+            "detail": "Write observations and actions explicitly; explain essential meaning in prose, not through color alone."
+          }
+        ]
+      },
+      "theme": "Blogging and reader-first communication",
+      "scheduled_at": "2027-01-08T09:00:00+05:30",
+      "batch_start": "2027-01-03"
     }
   },
   "weekly_batches": {
@@ -540,7 +582,8 @@
         "2027-01-06T09:00:00+05:30": "how-to-review-a-wrong-verbal-answer",
         "2027-01-06T18:00:00+05:30": "how-do-we-know-a-computer-vision-model-is-any-good",
         "2027-01-07T09:00:00+05:30": "gratitude-beyond-a-daily-list",
-        "2027-01-07T18:00:00+05:30": "a-minimum-routine-for-a-difficult-week"
+        "2027-01-07T18:00:00+05:30": "a-minimum-routine-for-a-difficult-week",
+        "2027-01-08T09:00:00+05:30": "an-accessibility-checklist-for-a-medium-article"
       },
       "created_at": "2027-01-02T17:48:01.234921+05:30"
     }
