@@ -22,9 +22,9 @@ For the bill, the minimum is making the payment or contacting the provider about
 
 Notice the difference: the action becomes smaller, but its purpose remains intact. Necessary care, safety requirements, and firm obligations should not be reduced below what they actually require.
 
-![Four numbered explanations: identify essentials, pause optional habits, define adequate actions, and restart one habit without catching up.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/a-minimum-routine-for-a-difficult-week.png)
+![A meal, appointment note, bill, and work-update envelope form a small still life; an open journal is labeled as something that can wait.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/a-minimum-routine-for-a-difficult-week.png)
 
-*AI-assisted illustration: 1. Protect necessary obligations. 2. Let optional habits wait. 3. Choose smaller actions that meet real needs. 4. Resume one habit without repaying missed days.*
+*AI-assisted illustration: Meera's hypothetical difficult week protects necessary obligations while optional journaling waits. Adequate actions depend on real needs; the picture is not a universal minimum.*
 
 ## Let effort matter without promising results
 

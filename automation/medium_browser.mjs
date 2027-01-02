@@ -2,21 +2,34 @@ import { Marked, Renderer } from 'marked';
 
 export const IMAGE_ANCHOR = 'BLOG_ILLUSTRATION_ANCHOR';
 
-export function previewDescription(content) {
+function assertTextEncoding(content) {
+  if (/\uFFFD|\u00c3[\u0080-\u00bf]|\u00e2[\u0080-\u00bf]/u.test(content)) {
+    throw new Error('Article text contains corrupted Unicode; restore it from the UTF-8 draft.');
+  }
+}
+
+function openingParagraph(content) {
   const plain = tokens => tokens.map(token => token.type === 'image' ? ''
     : token.tokens ? plain(token.tokens) : token.text ?? '').join('');
   for (const token of new Marked().lexer(content)) {
     if (token.type !== 'paragraph') continue;
     const text = canonical(plain(token.tokens));
     if (!text || /^(?:AI-generated content|AI-assisted illustration|This article was generated)/i.test(text)) continue;
-    if (text.length <= 140) return text;
-    const shortened = text.slice(0, 137);
-    return shortened.slice(0, shortened.lastIndexOf(' ')) + '...';
+    return text;
   }
   throw new Error('Article needs a topic-focused preview description.');
 }
 
+export function previewDescription(content) {
+  assertTextEncoding(content);
+  const text = openingParagraph(content);
+  if (text.length <= 140) return text;
+  const shortened = text.slice(0, 137);
+  return shortened.slice(0, shortened.lastIndexOf(' ')) + '...';
+}
+
 export function renderArticle(content, imageUrl) {
+  assertTextEncoding(content);
   if (content.includes(IMAGE_ANCHOR)) throw new Error('Article contains a reserved image marker.');
   const renderer = new Renderer();
   let images = 0;
@@ -140,6 +153,10 @@ export async function verifyEditor(page, article) {
     throw new Error('The saved Medium title differs from the article.');
   }
   const text = await editor.innerText();
+  assertTextEncoding(text);
+  if (!canonical(text).includes(openingParagraph(article.content ?? article.text))) {
+    throw new Error('The opening paragraph was not preserved in the saved Medium draft.');
+  }
   for (const required of [article.footer, 'Summary notes']) {
     if (!canonical(text).includes(canonical(required))) throw new Error(`Missing article section: ${required}`);
   }

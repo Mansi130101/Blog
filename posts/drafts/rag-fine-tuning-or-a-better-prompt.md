@@ -24,9 +24,9 @@ For the headphone question, the system would retrieve relevant returns passages 
 
 RAG still has weak points: retrieval can miss the right passage, documents can conflict, and the model can misread what it receives. A citation helps someone inspect an answer; it does not automatically make that answer correct.
 
-![Numbered explanation: 1 identify the shop's failure, 2 clarify instructions, 3 retrieve policy, 4 consider behavior training, 5 evaluate replies.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/rag-fine-tuning-or-a-better-prompt.png)
+![An instruction bubble and current-policy book feed a support laptop, while behavior examples remain a separate training resource.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/rag-fine-tuning-or-a-better-prompt.png)
 
-*AI-assisted illustration: The hypothetical shop separates unclear instructions, missing policy information, and inconsistent behavior before choosing an intervention and checking its replies.*
+*AI-assisted illustration: The hypothetical shop separates clearer instructions, retrieved policy facts, and learned behavior. The picture compares tools rather than prescribing every tool for every failure.*
 
 ## Fine-tuning teaches recurring patterns
 

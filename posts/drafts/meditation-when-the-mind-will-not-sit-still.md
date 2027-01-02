@@ -20,9 +20,9 @@ That label is optional; it is a simple description, not a command to stop thinki
 
 What changes is her response to wandering, not necessarily how often her mind wanders. She does not need to approve of the distraction, argue with it, or make it disappear before returning.
 
-![Four numbered explanations of Mira's practice: 1 choose the breath, 2 notice email planning, 3 describe it without judgment, 4 return to the breath.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/meditation-when-the-mind-will-not-sit-still.png)
+![A seated figure beside a rippling lake and mountains notices an email thought; notes describe returning to the breath without judgment.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/meditation-when-the-mind-will-not-sit-still.png)
 
-*AI-assisted illustration: Mira's hypothetical example: 1 choose a focus, 2 recognize distraction, 3 describe it neutrally, and 4 return. The numbers explain the practice, not its timing or guaranteed effects.*
+*AI-assisted illustration: A symbolic scene for Mira's hypothetical practice: notice email planning and return to the same breathing sensation. It does not promise calm, stillness, or health benefits.*
 
 In this approach, noticing and returning belong to the practice. That does not mean every distraction is useful, or that every session will feel satisfying; it means a wandering moment need not become a judgment of the whole session.
 

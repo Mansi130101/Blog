@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 import {
   IMAGE_ANCHOR, assertIdentity, collectEngagement, configureSchedule, configureSubmission, metricValue,
   prepareEditor, previewDescription, publishPrepared, renderArticle, scheduleParts, schedulePrepared,
-  verifyPublished, verifyScheduled, waitForHumanEditor,
+  verifyEditor, verifyPublished, verifyScheduled, waitForHumanEditor,
 } from './medium_browser.mjs';
 
 const imageUrl = 'https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/example.png';
@@ -40,6 +40,17 @@ test('preview uses the actual story rather than opening AI labels or the end not
     'A concrete example explains a difficult idea.');
   assert.ok(previewDescription('A useful explanation '.repeat(20)).length <= 140);
   assert.throws(() => previewDescription('*AI-generated content.*'));
+});
+
+test('preserves Unicode punctuation and rejects corrupted source or preview text', () => {
+  const opening = 'Your notes say “better mornings,” and a reader’s question gives them focus.';
+  assert.equal(previewDescription(opening), opening.replaceAll('“', '"').replaceAll('”', '"').replaceAll('’', "'"));
+  const rendered = renderArticle(`${opening}\n\n![Alt](${imageUrl})`, imageUrl);
+  assert.match(rendered.html, /Your notes say “better mornings,”/);
+  for (const broken of ['Your notes say \uFFFDbetter mornings.', 'A reader\u00e2\u0080\u0099s question.']) {
+    assert.throws(() => previewDescription(broken), /corrupted Unicode/);
+    assert.throws(() => renderArticle(`${broken}\n\n![Alt](${imageUrl})`, imageUrl), /corrupted Unicode/);
+  }
 });
 
 const article = {
@@ -151,6 +162,13 @@ test('real browser fixture preserves the editor, upload, alt text, native captio
   await page.goto('https://medium.com/new-story');
   await assertIdentity(page, article.username);
   await prepareEditor(page, article);
+  const opening = page.locator('article p.graf--p').first();
+  const original = await opening.innerText();
+  await opening.evaluate(element => { element.textContent = element.textContent.slice(1); });
+  await assert.rejects(verifyEditor(page, article), /opening paragraph/);
+  await opening.evaluate(element => { element.textContent = '\uFFFD corrupted punctuation'; });
+  await assert.rejects(verifyEditor(page, article), /corrupted Unicode/);
+  await opening.evaluate((element, text) => { element.textContent = text; }, original);
   await configureSubmission(page, article);
   assert.equal(await page.getByRole('textbox', { name: 'Story preview subtitle' }).inputValue(), article.preview);
   assert.equal(await page.getByRole('checkbox').isChecked(), false);
@@ -224,6 +242,7 @@ test('native scheduling persists the exact slot and a failed guard never clicks'
     contentType: 'text/html', body: `
       <p>Scheduled to publish <time datetime="${target}">January 6, 2030 at 9:00 AM</time></p>
       <article><div role="textbox"><h3 data-testid="editorTitleParagraph">${article.title}</h3>
+      <p>A small example makes an idea useful.</p>
       <figure><img src="https://miro.medium.com/fixture.png" alt="${article.illustration.alt}">
       <figcaption>${article.caption}</figcaption></figure><h2>Summary notes</h2>
       <ul><li>Ask.</li><li>Explain.</li><li>Check.</li></ul><p>${article.footer}</p></div></article>`,

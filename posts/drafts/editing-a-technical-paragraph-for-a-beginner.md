@@ -22,9 +22,9 @@ This paragraph names the mechanism before giving the reader a familiar action. �
 
 The revision keeps the original tradeoff: reusing a copy can avoid repeated database checks, but that copy may become outdated. It does not add a price, a waiting period, or a claim about how much faster the app becomes.
 
-![Numbered editing checks: 1 identify the price question, 2 explain the cached copy, 3 preserve the old-price risk, 4 acknowledge omitted terminology and scope.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/editing-a-technical-paragraph-for-a-beginner.png)
+![A technical draft and a reader-focused revision sit beside a clock; the revision asks why an app shows an old price and keeps its limitation.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/editing-a-technical-paragraph-for-a-beginner.png)
 
-*AI-assisted illustration: Checks 1–4 explain the revision: begin with the reader's question, define the cached copy, retain its freshness limitation, and identify what the paragraph leaves out.*
+*AI-assisted illustration: An illustrative editing desk. The clock represents a cached copy's lifetime; supporting notes preserve the freshness limitation while postponing unfamiliar terminology.*
 
 ## What improves—and what you give up
 

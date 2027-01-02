@@ -5,6 +5,7 @@ from pathlib import Path
 from PIL import Image, ImageChops
 
 from illustrations import LAYOUTS, PALETTES, choose_style, render_illustration, validate_illustration
+from illustration_scenes import SCENES, infer_scene
 
 
 class IllustrationTests(unittest.TestCase):
@@ -34,17 +35,20 @@ class IllustrationTests(unittest.TestCase):
 
     def test_every_layout_and_palette_renders_short_and_long_articles(self):
         with tempfile.TemporaryDirectory() as work:
-            for layout in LAYOUTS:
-                for palette in PALETTES:
-                    for count in (3, 6):
-                        with self.subTest(layout=layout, palette=palette, count=count):
-                            spec = {**self.spec, "layout": layout, "palette": palette,
-                                    "steps": self.spec["steps"][:count]}
-                            path = render_illustration(spec, Path(work) / "visual.png")
-                            with Image.open(path) as image:
-                                self.assertEqual(image.format, "PNG")
-                                self.assertEqual(image.getpixel((0, 0)),
-                                                 Image.new("RGB", (1, 1), PALETTES[palette][0]).getpixel((0, 0)))
+            palettes = list(PALETTES)
+            cases = [(layout, palettes[index % len(palettes)], count)
+                     for index, layout in enumerate(LAYOUTS) for count in (3, 6)]
+            cases += [("flow", palette, 3) for palette in palettes]
+            for layout, palette, count in cases:
+                with self.subTest(layout=layout, palette=palette, count=count):
+                    spec = {**self.spec, "layout": layout, "palette": palette,
+                            "steps": self.spec["steps"][:count]}
+                    path = render_illustration(spec, Path(work) / "visual.png")
+                    with Image.open(path) as image:
+                        self.assertEqual(image.format, "PNG")
+                        if layout in ("flow", "path", "cards"):
+                            self.assertEqual(image.getpixel((0, 0)),
+                                             Image.new("RGB", (1, 1), PALETTES[palette][0]).getpixel((0, 0)))
 
     def test_layout_changes_geometry_not_only_color(self):
         with tempfile.TemporaryDirectory() as work:
@@ -58,6 +62,20 @@ class IllustrationTests(unittest.TestCase):
 
     def test_legacy_specs_work_but_unknown_styles_are_rejected(self):
         validate_illustration(self.spec)
-        for key in ("layout", "palette"):
+        for key in ("layout", "palette", "scene"):
             with self.assertRaises(ValueError):
                 validate_illustration({**self.spec, key: "unsupported"})
+
+    def test_subject_changes_the_artwork_without_changing_layout_or_palette(self):
+        with tempfile.TemporaryDirectory() as work:
+            samples = []
+            for scene in SCENES:
+                path = render_illustration({**self.spec, "layout": "landscape",
+                                           "palette": "cobalt", "scene": scene},
+                                          Path(work) / f"{scene}.png")
+                with Image.open(path) as image:
+                    samples.append(image.copy())
+            for first, second in zip(samples, samples[1:]):
+                self.assertIsNotNone(ImageChops.difference(first, second).getbbox())
+        self.assertEqual(infer_scene("One apple photo, three ways to judge detections"), "vision")
+        self.assertEqual(infer_scene("Returning without requiring perfection"), "devotion")

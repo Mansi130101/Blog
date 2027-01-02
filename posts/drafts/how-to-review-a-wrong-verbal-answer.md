@@ -24,9 +24,9 @@ The word *although* signals a contrast, while *later* separates the committee’
 
 In our hypothetical example, suppose the learner already knew all three definitions but focused only on “initially dismissed.” That supports a reasoning diagnosis: the learner anchored on the opening rather than interpreting the whole sentence.
 
-![Five numbered checks review the committee question: recall the choice, check vocabulary, explain the contrast, investigate timing, and select a repair.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/how-to-review-a-wrong-verbal-answer.png)
+![A magnifying glass examines a committee question with equivocal, compelling, and irrelevant choices; surrounding notes diagnose the reasoning.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/how-to-review-a-wrong-verbal-answer.png)
 
-*AI-assisted illustration: 1. Record why equivocal seemed right. 2. Check word meanings. 3. Explain why approval requires compelling evidence. 4. Investigate time pressure. 5. Match the repair to the diagnosis.*
+*AI-assisted illustration: An illustrative verbal-answer review. Compelling fits the stated contrast; the notes separate vocabulary, reasoning, timing clues, and a repair matched to the mistake.*
 
 ## Test timing without making it an excuse
 

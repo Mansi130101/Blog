@@ -22,9 +22,9 @@ The final sentence states the recommendation. Its cautious wording matters: test
 
 A compact argument map is therefore: **expressed interest, conflicting attendance evidence, uncertainty about the explanation, limited trial**. These are roles in the reasoning, not four equally important facts to memorize.
 
-![Numbered explanation: 1 survey interest, 2 attendance limits, 3 a limited trial recommendation, and 4 why answer B preserves the argument.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/reading-comprehension-finding-the-argument-before-the-answer.png)
+![Library books accompany separate notes for survey interest and an extra-evening trial; an answer B card preserves the qualified recommendation.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/reading-comprehension-finding-the-argument-before-the-answer.png)
 
-*AI-assisted illustration: Read the explanation in numbered order: distinguish expressed interest from attendance, preserve uncertainty, identify the trial recommendation, and match it to answer B.*
+*AI-assisted illustration: An illustrative library argument. Interest is not attendance; answer B retains a limited trial and uncertainty instead of claiming that a permanent change is already justified.*
 
 ## Predict before comparing answers
 

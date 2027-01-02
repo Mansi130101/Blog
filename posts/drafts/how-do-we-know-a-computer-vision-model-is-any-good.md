@@ -40,9 +40,9 @@ For one of our six correct detections, suppose both boxes have an area of **100 
 
 For this example, a detection counts as correct only if it identifies an apple and matches an unmatched reference apple with **IoU of at least 0.50**. All six correct detections meet that rule; each apple can be counted only once.
 
-![1: Count 10 apples and 8 predictions. 2: Precision is 6/8, or 75%. 3: Recall is 6/10, or 60%. 4: One matched box has IoU 80/120, about 0.67.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/how-do-we-know-a-computer-vision-model-is-any-good.png)
+![Ten apples show six detected hits and four misses; two boxed leaves are false alarms. Separate notes show precision 6/8 and recall 6/10.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/how-do-we-know-a-computer-vision-model-is-any-good.png)
 
-*AI-assisted illustration: 1 establishes the counts; 2 explains false alarms through precision; 3 explains misses through recall; 4 calculates overlap for one match. Matches require IoU of at least 0.50 and one detection per apple.*
+*AI-assisted illustration: Hypothetical detections: 10 apples, 8 predictions, 6 hits, 2 leaf false alarms, and 4 misses. The separate overlap sketch is illustrative, not drawn to the pixel areas in the worked calculation.*
 
 IoU measures box overlap, not whether the robot can successfully grasp the fruit. The matching threshold is an evaluation choice, not a universal definition of usefulness.
 

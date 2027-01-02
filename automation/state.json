@@ -144,11 +144,11 @@
         "Reader-first"
       ],
       "illustration": {
-        "layout": "cards",
-        "palette": "ocean",
+        "layout": "editorial",
+        "palette": "cobalt",
         "title": "From scattered bag-packing notes to a useful outline",
-        "alt": "Five steps organize a hypothetical work-bag blog: collect notes, choose a reader, state a promise, order headings, and check relevance.",
-        "caption": "A hypothetical outlining example. Numbered panels show explanation order, not proof of effectiveness; the example requires a laptop, notebook, and keys.",
+        "alt": "Loose idea notes beside a work bag, laptop, notebook, and keys; editorial notes connect the material to a reader-first outline.",
+        "caption": "A hypothetical work-bag example. Notes distinguish reader, promise, sequence, and scope; the pictured packing items are a laptop, notebook, and keys.",
         "steps": [
           {
             "label": "Collect the scattered notes",
@@ -170,7 +170,8 @@
             "label": "Check scope and sequence",
             "detail": "Keep steps that support the checklist. Set backpack styling aside for another article."
           }
-        ]
+        ],
+        "scene": "outline"
       },
       "theme": "Blogging and reader-first communication",
       "last_prepublication_failure": "local-20261229T123005Z-e84c4eb7",
@@ -192,10 +193,10 @@
       ],
       "illustration": {
         "title": "From recognizing laconic to using it",
-        "alt": "Five numbered explanations cover laconic's meaning, a brief reply, its adverb form, delayed recall, and checking a fresh sentence.",
-        "caption": "1. Check the meaning. 2. Read a revealing example. 3. Compare grammatical forms. 4. Recall after a gap. 5. Check a new sentence. Numbers indicate explanation order, not measured learning gains.",
-        "layout": "flow",
-        "palette": "indigo",
+        "alt": "Two speakers exchange a due-date question and the reply Tuesday; an open book and laconic word card connect vocabulary to a situation.",
+        "caption": "An illustrative conversation makes laconic concrete. Supporting notes distinguish meaning, grammatical forms, later recall, and checking a new sentence; no learning gains are measured.",
+        "layout": "storyboard",
+        "palette": "saffron",
         "steps": [
           {
             "label": "1. Check the meaning",
@@ -217,7 +218,8 @@
             "label": "5. Check a fresh sentence",
             "detail": "The candidate's laconic answers left questions unresolved. Check that laconic conveys spareness in speech."
           }
-        ]
+        ],
+        "scene": "vocabulary"
       },
       "theme": "GRE preparation and learning strategies",
       "scheduled_at": "2027-01-03T18:00:00+05:30",
@@ -234,10 +236,10 @@
       ],
       "illustration": {
         "title": "Three training choices, one controlled comparison",
-        "alt": "Numbered explanation: 1 split 600 photos; 2 freeze; 3 fine-tune; 4 start fresh; 5 compare validation results before testing the selected model.",
-        "caption": "The hypothetical comparison uses 420 training, 90 validation, and 90 test images. Steps 2\u20134 describe alternatives, each given ten epochs; step 5 explains selection.",
-        "layout": "cards",
-        "palette": "ocean",
+        "alt": "Shared photos branch into three separate neural-network alternatives: a locked frozen model, fine-tuning, and training from fresh weights.",
+        "caption": "The hypothetical comparison uses 420 training, 90 validation, and 90 test photos. Freeze, fine-tune, and start fresh are alternatives, not successive stages.",
+        "layout": "workbench",
+        "palette": "violet",
         "steps": [
           {
             "label": "1. Separate the data",
@@ -259,7 +261,8 @@
             "label": "5. Compare and select",
             "detail": "Compare validation accuracy, errors, and training time. Test the selected model only after choices are final."
           }
-        ]
+        ],
+        "scene": "transfer"
       },
       "theme": "AI and machine learning",
       "scheduled_at": "2027-01-04T09:00:00+05:30",
@@ -276,10 +279,10 @@
       ],
       "illustration": {
         "title": "A wandering moment without a verdict",
-        "alt": "Four numbered explanations of Mira's practice: 1 choose the breath, 2 notice email planning, 3 describe it without judgment, 4 return to the breath.",
-        "caption": "Mira's hypothetical example: 1 choose a focus, 2 recognize distraction, 3 describe it neutrally, and 4 return. The numbers explain the practice, not its timing or guaranteed effects.",
-        "layout": "path",
-        "palette": "terracotta",
+        "alt": "A seated figure beside a rippling lake and mountains notices an email thought; notes describe returning to the breath without judgment.",
+        "caption": "A symbolic scene for Mira's hypothetical practice: notice email planning and return to the same breathing sensation. It does not promise calm, stillness, or health benefits.",
+        "layout": "landscape",
+        "palette": "teal",
         "steps": [
           {
             "label": "Choose the breath",
@@ -297,7 +300,8 @@
             "label": "Return to the breath",
             "detail": "She brings attention back to the same sensation without requiring the thought to disappear."
           }
-        ]
+        ],
+        "scene": "meditation"
       },
       "theme": "Spirituality and self-discovery",
       "scheduled_at": "2027-01-04T18:00:00+05:30",
@@ -313,10 +317,10 @@
       ],
       "illustration": {
         "title": "Small responsibility, supported ownership",
-        "alt": "Four numbered explanations show Sam choosing a bag-packing task, checking three items, correcting an omission with support, and noticing a repeatable action.",
-        "caption": "Sam\u2019s hypothetical bag-packing example: 1. Agree on the task. 2. Check the three items. 3. Correct an omission. 4. Notice useful effort. Numbers indicate explanation order, not measured progress.",
-        "layout": "cards",
-        "palette": "sage",
+        "alt": "A child, a nearby adult, a packed bag, and a checked list depict supported ownership of a small responsibility.",
+        "caption": "Sam's hypothetical task is packing a folder, notebook, and pencil case. The adult stays available; checking and correction are useful actions, not measures of personal worth.",
+        "layout": "notebook",
+        "palette": "coral",
         "steps": [
           {
             "label": "Agree on the task",
@@ -334,7 +338,8 @@
             "label": "Notice useful effort",
             "detail": "Feedback names Sam\u2019s checking and correction, without treating success as a measure of personal worth."
           }
-        ]
+        ],
+        "scene": "responsibility"
       },
       "theme": "Personal growth and everyday confidence",
       "scheduled_at": "2027-01-05T09:00:00+05:30",
@@ -351,10 +356,10 @@
       ],
       "illustration": {
         "title": "Four checks for a beginner-focused edit",
-        "alt": "Numbered editing checks: 1 identify the price question, 2 explain the cached copy, 3 preserve the old-price risk, 4 acknowledge omitted terminology and scope.",
-        "caption": "Checks 1\u20134 explain the revision: begin with the reader's question, define the cached copy, retain its freshness limitation, and identify what the paragraph leaves out.",
-        "layout": "path",
-        "palette": "indigo",
+        "alt": "A technical draft and a reader-focused revision sit beside a clock; the revision asks why an app shows an old price and keeps its limitation.",
+        "caption": "An illustrative editing desk. The clock represents a cached copy's lifetime; supporting notes preserve the freshness limitation while postponing unfamiliar terminology.",
+        "layout": "poster",
+        "palette": "midnight",
         "steps": [
           {
             "label": "1. Identify the reader's question",
@@ -372,7 +377,8 @@
             "label": "4. State the editing tradeoff",
             "detail": "The revision uses more words, postpones TTL terminology, and does not explain every caching rule."
           }
-        ]
+        ],
+        "scene": "editing"
       },
       "theme": "Blogging and reader-first communication",
       "scheduled_at": "2027-01-05T18:00:00+05:30",
@@ -388,10 +394,10 @@
       ],
       "illustration": {
         "title": "Diagnose the mistake before choosing a repair",
-        "alt": "Five numbered checks review the committee question: recall the choice, check vocabulary, explain the contrast, investigate timing, and select a repair.",
-        "caption": "1. Record why equivocal seemed right. 2. Check word meanings. 3. Explain why approval requires compelling evidence. 4. Investigate time pressure. 5. Match the repair to the diagnosis.",
-        "layout": "cards",
-        "palette": "terracotta",
+        "alt": "A magnifying glass examines a committee question with equivocal, compelling, and irrelevant choices; surrounding notes diagnose the reasoning.",
+        "caption": "An illustrative verbal-answer review. Compelling fits the stated contrast; the notes separate vocabulary, reasoning, timing clues, and a repair matched to the mistake.",
+        "layout": "orbit",
+        "palette": "plum",
         "steps": [
           {
             "label": "1. Recall the decision",
@@ -413,7 +419,8 @@
             "label": "5. Choose a repair",
             "detail": "Practice word meanings, predict the blank, or preserve the reasoning step under a manageable time limit."
           }
-        ]
+        ],
+        "scene": "review"
       },
       "theme": "GRE preparation and learning strategies",
       "scheduled_at": "2027-01-06T09:00:00+05:30",
@@ -429,10 +436,10 @@
       ],
       "illustration": {
         "title": "One apple photo, three ways to judge detections",
-        "alt": "1: Count 10 apples and 8 predictions. 2: Precision is 6/8, or 75%. 3: Recall is 6/10, or 60%. 4: One matched box has IoU 80/120, about 0.67.",
-        "caption": "1 establishes the counts; 2 explains false alarms through precision; 3 explains misses through recall; 4 calculates overlap for one match. Matches require IoU of at least 0.50 and one detection per apple.",
-        "layout": "flow",
-        "palette": "indigo",
+        "alt": "Ten apples show six detected hits and four misses; two boxed leaves are false alarms. Separate notes show precision 6/8 and recall 6/10.",
+        "caption": "Hypothetical detections: 10 apples, 8 predictions, 6 hits, 2 leaf false alarms, and 4 misses. The separate overlap sketch is illustrative, not drawn to the pixel areas in the worked calculation.",
+        "layout": "storyboard",
+        "palette": "forest",
         "steps": [
           {
             "label": "Count the apples and predictions",
@@ -450,7 +457,8 @@
             "label": "IoU: check one matched box",
             "detail": "Box areas: 100 square pixels each. Intersection: 80; union: 120. IoU = 80/120, about 0.67; threshold: 0.50."
           }
-        ]
+        ],
+        "scene": "vision"
       },
       "theme": "AI and machine learning",
       "scheduled_at": "2027-01-06T18:00:00+05:30",
@@ -467,10 +475,10 @@
       ],
       "illustration": {
         "title": "Gratitude made practical",
-        "alt": "Four numbered explanations: 1 notice the neighbor\u2019s soup, 2 give specific thanks, 3 ask about groceries, and 4 deliver requested items without expecting praise.",
-        "caption": "A hypothetical example of appreciation becoming care: notice the contribution, thank the neighbor, ask what is useful, and fulfill the agreed grocery request.",
-        "layout": "cards",
-        "palette": "sage",
+        "alt": "Hands share a soup container beside bread and milk; supporting notes connect specific thanks with agreed, practical help.",
+        "caption": "A hypothetical neighborly exchange: acknowledge the soup, return the container, and deliver agreed groceries. The illustration does not imply that gratitude requires repayment.",
+        "layout": "editorial",
+        "palette": "ochre",
         "steps": [
           {
             "label": "1. Notice the contribution",
@@ -488,7 +496,8 @@
             "label": "4. Follow through without a reward",
             "detail": "Deliver the agreed items without requiring praise or a returned favor."
           }
-        ]
+        ],
+        "scene": "gratitude"
       },
       "theme": "Spirituality and self-discovery",
       "scheduled_at": "2027-01-07T09:00:00+05:30",
@@ -504,10 +513,10 @@
       ],
       "illustration": {
         "title": "A minimum routine that protects what matters",
-        "alt": "Four numbered explanations: identify essentials, pause optional habits, define adequate actions, and restart one habit without catching up.",
-        "caption": "1. Protect necessary obligations. 2. Let optional habits wait. 3. Choose smaller actions that meet real needs. 4. Resume one habit without repaying missed days.",
-        "layout": "flow",
-        "palette": "indigo",
+        "alt": "A meal, appointment note, bill, and work-update envelope form a small still life; an open journal is labeled as something that can wait.",
+        "caption": "Meera's hypothetical difficult week protects necessary obligations while optional journaling waits. Adequate actions depend on real needs; the picture is not a universal minimum.",
+        "layout": "notebook",
+        "palette": "ocean",
         "steps": [
           {
             "label": "Identify essentials",
@@ -525,7 +534,8 @@
             "label": "Restart one habit",
             "detail": "When pressure eases, write one new journal entry without trying to replace every missed entry."
           }
-        ]
+        ],
+        "scene": "routine"
       },
       "theme": "Personal growth and everyday confidence",
       "scheduled_at": "2027-01-07T18:00:00+05:30",
@@ -542,10 +552,10 @@
       ],
       "illustration": {
         "title": "Five checks for a reader-first Medium article",
-        "alt": "Five numbered checks: use descriptive headings, name link destinations, describe relevant image details, check graphic contrast, and explain diagrams in words.",
-        "caption": "Read checks 1\u20135 as an editorial review order: headings, links, image descriptions, graphic contrast, and diagram meaning. The numbers do not represent time or guarantee accessibility.",
-        "layout": "cards",
-        "palette": "ocean",
+        "alt": "An open article, readable Aa lettering, a link mark, and a basil plant accompany notes about headings, links, alt text, contrast, and meaning.",
+        "caption": "An illustrative article-review desk. The basil is a subject for an accurate description; headings, links, and written explanations support the image without relying on color alone.",
+        "layout": "workbench",
+        "palette": "indigo",
         "steps": [
           {
             "label": "1. Descriptive headings",
@@ -567,7 +577,8 @@
             "label": "5. Understandable diagrams",
             "detail": "Write observations and actions explicitly; explain essential meaning in prose, not through color alone."
           }
-        ]
+        ],
+        "scene": "accessibility"
       },
       "theme": "Blogging and reader-first communication",
       "scheduled_at": "2027-01-08T09:00:00+05:30",
@@ -583,10 +594,10 @@
       ],
       "illustration": {
         "title": "Four checks for finding the library argument",
-        "alt": "Numbered explanation: 1 survey interest, 2 attendance limits, 3 a limited trial recommendation, and 4 why answer B preserves the argument.",
-        "caption": "Read the explanation in numbered order: distinguish expressed interest from attendance, preserve uncertainty, identify the trial recommendation, and match it to answer B.",
-        "layout": "path",
-        "palette": "indigo",
+        "alt": "Library books accompany separate notes for survey interest and an extra-evening trial; an answer B card preserves the qualified recommendation.",
+        "caption": "An illustrative library argument. Interest is not attendance; answer B retains a limited trial and uncertainty instead of claiming that a permanent change is already justified.",
+        "layout": "orbit",
+        "palette": "terracotta",
         "steps": [
           {
             "label": "1. Survey signal",
@@ -604,7 +615,8 @@
             "label": "4. Match the main point",
             "detail": "Answer B preserves the limited trial. A and C claim more certainty than the passage supports."
           }
-        ]
+        ],
+        "scene": "comprehension"
       },
       "theme": "GRE preparation and learning strategies",
       "scheduled_at": "2027-01-08T18:00:00+05:30",
@@ -621,10 +633,10 @@
       ],
       "illustration": {
         "title": "Match the support failure to the intervention",
-        "alt": "Numbered explanation: 1 identify the shop's failure, 2 clarify instructions, 3 retrieve policy, 4 consider behavior training, 5 evaluate replies.",
-        "caption": "The hypothetical shop separates unclear instructions, missing policy information, and inconsistent behavior before choosing an intervention and checking its replies.",
-        "layout": "cards",
-        "palette": "sage",
+        "alt": "An instruction bubble and current-policy book feed a support laptop, while behavior examples remain a separate training resource.",
+        "caption": "The hypothetical shop separates clearer instructions, retrieved policy facts, and learned behavior. The picture compares tools rather than prescribing every tool for every failure.",
+        "layout": "landscape",
+        "palette": "berry",
         "steps": [
           {
             "label": "1. Identify the failure",
@@ -646,7 +658,8 @@
             "label": "5. Evaluate the replies",
             "detail": "Compare answers with the actual policy and required format; combine methods only when justified."
           }
-        ]
+        ],
+        "scene": "rag"
       },
       "theme": "AI and machine learning",
       "scheduled_at": "2027-01-09T09:00:00+05:30",
@@ -663,10 +676,10 @@
       ],
       "illustration": {
         "title": "Returning without requiring perfection",
-        "alt": "Five numbered reflections for Meera: notice a missed prayer, name its meaning, resume, adjust practical support, and release the demand for a flawless record.",
-        "caption": "1. Notice the interruption. 2. Name what matters. 3. Return to prayer. 4. Adjust practical support if needed. 5. Release perfection. Numbers indicate explanation order, not elapsed time.",
-        "layout": "flow",
-        "palette": "indigo",
+        "alt": "An oil lamp, a sunrise, open hands, and an intentionally incomplete circle symbolize returning to devotion without demanding a perfect record.",
+        "caption": "A symbolic illustration of Meera returning to prayer after an interruption. The incomplete circle represents a non-perfect record, not a spiritual outcome or evidence of effectiveness.",
+        "layout": "poster",
+        "palette": "sage",
         "steps": [
           {
             "label": "Notice the interruption",
@@ -688,7 +701,8 @@
             "label": "Release the flawless record",
             "detail": "She takes responsibility for today's action without demanding that yesterday be different."
           }
-        ]
+        ],
+        "scene": "devotion"
       },
       "theme": "Spirituality and self-discovery",
       "scheduled_at": "2027-01-09T18:00:00+05:30",

@@ -20,9 +20,9 @@ If the notebook is missing, the next move is not a lecture about being careless.
 
 This separates responsibility from perfection. Ownership includes noticing a problem and repairing it; it does not require never making a mistake.
 
-![Four numbered explanations show Sam choosing a bag-packing task, checking three items, correcting an omission with support, and noticing a repeatable action.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/confidence-through-small-responsibilities.png)
+![A child, a nearby adult, a packed bag, and a checked list depict supported ownership of a small responsibility.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/confidence-through-small-responsibilities.png)
 
-*AI-assisted illustration: Sam’s hypothetical bag-packing example: 1. Agree on the task. 2. Check the three items. 3. Correct an omission. 4. Notice useful effort. Numbers indicate explanation order, not measured progress.*
+*AI-assisted illustration: Sam's hypothetical task is packing a folder, notebook, and pencil case. The adult stays available; checking and correction are useful actions, not measures of personal worth.*
 
 ## Match the task to the person
 

@@ -24,9 +24,9 @@ For the hypothetical basil photograph, useful alt text might be: “Basil in a p
 
 Explain essential conclusions in the body too. Alt text should not become the only place readers can find an important instruction.
 
-![Five numbered checks: use descriptive headings, name link destinations, describe relevant image details, check graphic contrast, and explain diagrams in words.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/an-accessibility-checklist-for-a-medium-article.png)
+![An open article, readable Aa lettering, a link mark, and a basil plant accompany notes about headings, links, alt text, contrast, and meaning.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/an-accessibility-checklist-for-a-medium-article.png)
 
-*AI-assisted illustration: Read checks 1–5 as an editorial review order: headings, links, image descriptions, graphic contrast, and diagram meaning. The numbers do not represent time or guarantee accessibility.*
+*AI-assisted illustration: An illustrative article-review desk. The basil is a subject for an accurate description; headings, links, and written explanations support the image without relying on color alone.*
 
 ## Check contrast and diagram meaning
 

@@ -30,9 +30,9 @@ A workable outline is:
 
 The order matters: identify what is needed before explaining how to check it. Backpack styling can remain in your notes for another article.
 
-![Five steps organize a hypothetical work-bag blog: collect notes, choose a reader, state a promise, order headings, and check relevance.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/from-a-scattered-idea-to-a-useful-outline.png)
+![Loose idea notes beside a work bag, laptop, notebook, and keys; editorial notes connect the material to a reader-first outline.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/from-a-scattered-idea-to-a-useful-outline.png)
 
-*AI-assisted illustration: A hypothetical outlining example. Numbered panels show explanation order, not proof of effectiveness; the example requires a laptop, notebook, and keys.*
+*AI-assisted illustration: A hypothetical work-bag example. Notes distinguish reader, promise, sequence, and scope; the pictured packing items are a laptop, notebook, and keys.*
 
 ## Focus on the work, not its reception
 

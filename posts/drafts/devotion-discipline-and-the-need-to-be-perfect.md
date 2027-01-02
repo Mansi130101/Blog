@@ -32,9 +32,9 @@ The verses do not prescribe a habit-tracking method or establish a scientific cl
 
 Meera's response can be described in five parts: notice the interruption, name what matters, return to the practice, adjust its support if needed, and release the demand for a flawless record.
 
-![Five numbered reflections for Meera: notice a missed prayer, name its meaning, resume, adjust practical support, and release the demand for a flawless record.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/devotion-discipline-and-the-need-to-be-perfect.png)
+![An oil lamp, a sunrise, open hands, and an intentionally incomplete circle symbolize returning to devotion without demanding a perfect record.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/devotion-discipline-and-the-need-to-be-perfect.png)
 
-*AI-assisted illustration: 1. Notice the interruption. 2. Name what matters. 3. Return to prayer. 4. Adjust practical support if needed. 5. Release perfection. Numbers indicate explanation order, not elapsed time.*
+*AI-assisted illustration: A symbolic illustration of Meera returning to prayer after an interruption. The incomplete circle represents a non-perfect record, not a spiritual outcome or evidence of effectiveness.*
 
 These are points for reflection, not a rigid recovery ritual. A missed observance may have specific significance within a particular tradition; this example does not replace that tradition's guidance.
 

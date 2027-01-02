@@ -18,9 +18,9 @@ She rewrites the same example: “The manager answered laconically: ‘Tuesday.�
 
 This comparison gives Maya more than another item to memorize. It helps her notice where each form belongs. However, related forms are not always equally common or interchangeable, so collecting every possible relative can create unnecessary work.
 
-![Five numbered explanations cover laconic's meaning, a brief reply, its adverb form, delayed recall, and checking a fresh sentence.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/remembering-vocabulary-through-context-not-isolated-lists.png)
+![Two speakers exchange a due-date question and the reply Tuesday; an open book and laconic word card connect vocabulary to a situation.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/remembering-vocabulary-through-context-not-isolated-lists.png)
 
-*AI-assisted illustration: 1. Check the meaning. 2. Read a revealing example. 3. Compare grammatical forms. 4. Recall after a gap. 5. Check a new sentence. Numbers indicate explanation order, not measured learning gains.*
+*AI-assisted illustration: An illustrative conversation makes laconic concrete. Supporting notes distinguish meaning, grammatical forms, later recall, and checking a new sentence; no learning gains are measured.*
 
 ## Space the review, but require an answer
 

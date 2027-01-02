@@ -26,9 +26,9 @@ For freezing, train the head for all ten epochs. For fine-tuning, train only the
 
 Select each run's checkpoint using validation performance. Record training time and validation accuracy—the number of correct predictions divided by 90—and inspect which categories are confused.
 
-![Numbered explanation: 1 split 600 photos; 2 freeze; 3 fine-tune; 4 start fresh; 5 compare validation results before testing the selected model.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/transfer-learning-in-practice-freeze-fine-tune-or-start-fresh.png)
+![Shared photos branch into three separate neural-network alternatives: a locked frozen model, fine-tuning, and training from fresh weights.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/transfer-learning-in-practice-freeze-fine-tune-or-start-fresh.png)
 
-*AI-assisted illustration: The hypothetical comparison uses 420 training, 90 validation, and 90 test images. Steps 2–4 describe alternatives, each given ten epochs; step 5 explains selection.*
+*AI-assisted illustration: The hypothetical comparison uses 420 training, 90 validation, and 90 test photos. Freeze, fine-tune, and start fresh are alternatives, not successive stages.*
 
 These are proposed procedures, not reported experiment results. A ten-epoch comparison favors quick adaptation and may disadvantage training from scratch; it cannot establish which approach would win with a larger budget.
 

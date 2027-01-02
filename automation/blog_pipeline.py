@@ -16,7 +16,8 @@ import urllib.request
 
 from PIL import Image
 
-from illustrations import choose_style, render_illustration, validate_illustration
+from illustrations import CREATIVE_LAYOUTS, PALETTES, choose_style, render_illustration, validate_illustration
+from illustration_scenes import SCENES
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -108,11 +109,13 @@ def generate_with_copilot(idea, evidence, config):
     prompt = (
         "Return only a JSON object with title, content (Markdown), tags "
         "(1-5 short strings), and illustration (an object with title, alt, caption, "
-        "layout (flow, path, or cards), palette (sage, indigo, terracotta, or ocean), "
+        f"layout (one of {', '.join(CREATIVE_LAYOUTS)}), palette (one of {', '.join(PALETTES)}), "
+        f"scene (one of {', '.join(SCENES)}), "
         "and steps: 3-6 objects containing label and detail strings). "
-        "Choose a topic-appropriate composition, not always a flowchart. "
-        "Describe the numbered explanation accurately in alt and caption without "
-        "depending on arrows, colors, or a particular arrangement. Diagram limits: "
+        "Choose a topic-appropriate illustrated scene and composition, not a generic numbered workflow. "
+        "The scene depicts the article's concrete example; steps become supporting editorial notes. "
+        "Describe the scene and notes accurately in alt and caption without "
+        "depending on arrows, colors, numbering, or a particular arrangement. Diagram limits: "
         "title 70 characters, alt 180, caption 220, each label 45, each detail 130. "
         "Do not use tools, delegate, access accounts, or publish. "
         "Write an original beginner-friendly article of 450-650 words about exactly "

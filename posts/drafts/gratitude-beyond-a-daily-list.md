@@ -22,9 +22,9 @@ Nor does receiving soup create a debt that must be settled through service. Appr
 
 In this example, the grocery errand fits something you were already doing. That makes the offer manageable, but convenience alone does not make it helpful: the neighbor’s request supplies the missing information.
 
-![Four numbered explanations: 1 notice the neighbor’s soup, 2 give specific thanks, 3 ask about groceries, and 4 deliver requested items without expecting praise.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/gratitude-beyond-a-daily-list.png)
+![Hands share a soup container beside bread and milk; supporting notes connect specific thanks with agreed, practical help.](https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/gratitude-beyond-a-daily-list.png)
 
-*AI-assisted illustration: A hypothetical example of appreciation becoming care: notice the contribution, thank the neighbor, ask what is useful, and fulfill the agreed grocery request.*
+*AI-assisted illustration: A hypothetical neighborly exchange: acknowledge the soup, return the container, and deliver agreed groceries. The illustration does not imply that gratitude requires repayment.*
 
 ## A spiritual lens on the outcome
 
