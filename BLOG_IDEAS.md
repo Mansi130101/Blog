@@ -21,7 +21,7 @@ Theme tags: AI & Machine Learning, Deep Learning, Computer Vision, Generative AI
 
 - [x] **[What happens inside a neural network?](https://medium.com/@mansiuniyal130101/what-happens-inside-a-neural-network-1d6b21a5b83e)** Follow one prediction from input to output using a small, visual example. <!-- idea: what-happens-inside-a-neural-network -->
 - [ ] **Transfer learning in practice: freeze, fine-tune, or start fresh?** Build on the existing introduction with a decision guide and a small experiment. <!-- idea: transfer-learning-in-practice-freeze-fine-tune-or-start-fresh -->
-- [ ] **How do we know a computer vision model is any good?** Explain precision, recall, and intersection over union using concrete mistakes.
+- [ ] **How do we know a computer vision model is any good?** Explain precision, recall, and intersection over union using concrete mistakes. <!-- idea: how-do-we-know-a-computer-vision-model-is-any-good -->
 - [ ] **RAG, fine-tuning, or a better prompt?** Compare the problems each approach addresses, including their limitations.
 - [ ] **Why language models give confident wrong answers.** Explain uncertainty, grounding, and practical verification.
 - [ ] **Split learning vs. federated learning.** Follow up on the SGLR posts with a comparison of data flow, communication costs, and privacy limitations.

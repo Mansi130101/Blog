@@ -414,6 +414,43 @@
       "theme": "GRE preparation and learning strategies",
       "scheduled_at": "2027-01-06T09:00:00+05:30",
       "batch_start": "2027-01-03"
+    },
+    "how-do-we-know-a-computer-vision-model-is-any-good": {
+      "status": "ready",
+      "title": "How do we know a computer vision model is any good?",
+      "tags": [
+        "Computer Vision",
+        "Machine Learning",
+        "Model Evaluation"
+      ],
+      "illustration": {
+        "title": "One apple photo, three ways to judge detections",
+        "alt": "1: Count 10 apples and 8 predictions. 2: Precision is 6/8, or 75%. 3: Recall is 6/10, or 60%. 4: One matched box has IoU 80/120, about 0.67.",
+        "caption": "1 establishes the counts; 2 explains false alarms through precision; 3 explains misses through recall; 4 calculates overlap for one match. Matches require IoU of at least 0.50 and one detection per apple.",
+        "layout": "flow",
+        "palette": "indigo",
+        "steps": [
+          {
+            "label": "Count the apples and predictions",
+            "detail": "10 actual apples; 8 predicted boxes: 6 correct detections, 2 leaf false alarms, and 4 missed apples."
+          },
+          {
+            "label": "Precision: trust in detections",
+            "detail": "6 correct detections / 8 predictions = 75%. The 2 leaf detections are false alarms."
+          },
+          {
+            "label": "Recall: share of apples found",
+            "detail": "6 detected apples / 10 actual apples = 60%. The other 4 apples were missed."
+          },
+          {
+            "label": "IoU: check one matched box",
+            "detail": "Box areas: 100 square pixels each. Intersection: 80; union: 120. IoU = 80/120, about 0.67; threshold: 0.50."
+          }
+        ]
+      },
+      "theme": "AI and machine learning",
+      "scheduled_at": "2027-01-06T18:00:00+05:30",
+      "batch_start": "2027-01-03"
     }
   },
   "weekly_batches": {
@@ -425,7 +462,8 @@
         "2027-01-04T18:00:00+05:30": "meditation-when-the-mind-will-not-sit-still",
         "2027-01-05T09:00:00+05:30": "confidence-through-small-responsibilities",
         "2027-01-05T18:00:00+05:30": "editing-a-technical-paragraph-for-a-beginner",
-        "2027-01-06T09:00:00+05:30": "how-to-review-a-wrong-verbal-answer"
+        "2027-01-06T09:00:00+05:30": "how-to-review-a-wrong-verbal-answer",
+        "2027-01-06T18:00:00+05:30": "how-do-we-know-a-computer-vision-model-is-any-good"
       },
       "created_at": "2027-01-02T17:48:01.234921+05:30"
     }
