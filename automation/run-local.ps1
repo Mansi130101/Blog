@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('run', 'server', 'check', 'maintain')]
+    [ValidateSet('run', 'server', 'verify', 'check', 'maintain')]
     [string]$Mode = 'run'
 )
 $ErrorActionPreference = 'Stop'
@@ -14,6 +14,10 @@ if ($Mode -eq 'server') {
     $logs = Join-Path $runtime 'logs'
     $null = New-Item -ItemType Directory -Path $logs -Force
     & $settings.python (Join-Path $PSScriptRoot 'scheduled_runner.py') *>> (Join-Path $logs "$(Get-Date -Format yyyy-MM-dd).log")
+} elseif ($Mode -eq 'verify') {
+    $logs = Join-Path $runtime 'logs'
+    $null = New-Item -ItemType Directory -Path $logs -Force
+    & $settings.python (Join-Path $PSScriptRoot 'weekly_worker.py') verify *>> (Join-Path $logs "$(Get-Date -Format yyyy-MM-dd).log")
 } else {
     $logs = Join-Path $runtime 'logs'
     $null = New-Item -ItemType Directory -Path $logs -Force

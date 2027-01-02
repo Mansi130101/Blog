@@ -14,9 +14,10 @@ on:
         options: [plan, check-generator, generate, publish]
         default: plan
   schedule:
-    # Daily at 09:00 and 18:00 India time. Hosted execution remains opt-in.
-    # The local Windows task installer uses this same canonical cadence.
-    - cron: "30 3,12 * * *"
+    # Weekly Saturday 20:00 India time. The local task prepares the following
+    # Sunday-Saturday, with Medium publishing at 09:00 and 18:00 India time.
+    # Hosted execution remains opt-in and cannot schedule or publish.
+    - cron: "30 14 * * 6"
 
 permissions:
   contents: read

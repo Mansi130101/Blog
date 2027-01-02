@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ILLUSTRATION_BASE = "https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations"
 IDEA = re.compile(r"^- \[([ xX])\] \*\*(.+?)\*\*\s*(.*)$")
 MARKER = re.compile(r"<!-- idea: ([a-z0-9-]+) -->")
-UNCERTAIN = {"publishing", "needs_reconciliation"}
+UNCERTAIN = {"publishing", "scheduling", "needs_reconciliation"}
 
 
 class Blocked(RuntimeError):
@@ -216,14 +216,16 @@ class Pipeline:
         path = self.root / "automation" / "evidence" / (idea["id"] + ".md")
         return path.read_text(encoding="utf-8").strip() if path.is_file() else ""
 
-    def select(self):
+    def select(self, exclude=()):
         for record in self.state["posts"].values():
             if record["status"] in UNCERTAIN:
                 raise Blocked("An uncertain publication needs reconciliation before another run.")
         eligible = []
         for idea in self.ideas:
+            if idea["id"] in exclude:
+                continue
             record = self.state["posts"].get(idea["id"])
-            if idea["done"] or (record and record["status"] == "published"):
+            if idea["done"] or (record and record["status"] in {"published", "scheduled"}):
                 continue
             if idea["needs_evidence"] and not self.evidence(idea):
                 continue
@@ -236,7 +238,8 @@ class Pipeline:
             return eligible[0]
         themes = {idea["id"]: idea["theme"] for idea in self.ideas}
         recent = [record.get("theme", themes.get(key, ""))
-                  for key, record in self.state["posts"].items() if record["status"] == "published"][-5:]
+                  for key, record in self.state["posts"].items()
+                  if record["status"] == "published" or (exclude and record["status"] == "ready")][-5:]
         def priority(idea):
             theme = idea["theme"]
             return recent.count(theme), max((i for i, value in enumerate(recent) if value == theme), default=-1)
@@ -298,8 +301,8 @@ class Pipeline:
         content = f"{content.strip()}\n\n---\n\n*{self.config['footer']}*\n"
         return title, content, tags
 
-    def generate(self):
-        idea = self.select()
+    def generate(self, exclude=()):
+        idea = self.select(exclude)
         if idea is None:
             return {"status": "nothing_eligible"}
         existing = self.state["posts"].get(idea["id"])
@@ -407,7 +410,17 @@ class Pipeline:
                     record[destination] = candidate
             self.save()
             raise
-        record.update(status="published", medium_id=published["id"], url=url)
+        return self.record_publication(idea_id, published)
+
+    def record_publication(self, idea_id, published):
+        record = self.state["posts"][idea_id]
+        url = published.get("url", "")
+        parsed = urllib.parse.urlparse(url)
+        medium_id = published.get("id", "")
+        if (not isinstance(medium_id, str) or not medium_id
+                or parsed.scheme != "https" or parsed.netloc != "medium.com"):
+            raise Blocked("Unrecognized public article identity.")
+        record.update(status="published", medium_id=medium_id, url=url)
         if self.config.get("maintain_ideas"):
             record["maintenance_status"] = "pending"
         if published.get("medium_draft_url"):

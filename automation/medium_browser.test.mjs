@@ -4,8 +4,9 @@ import { fileURLToPath } from 'node:url';
 import { readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import {
-  IMAGE_ANCHOR, assertIdentity, collectEngagement, configureSubmission, metricValue,
-  prepareEditor, previewDescription, publishPrepared, renderArticle, verifyPublished,
+  IMAGE_ANCHOR, assertIdentity, collectEngagement, configureSchedule, configureSubmission, metricValue,
+  prepareEditor, previewDescription, publishPrepared, renderArticle, scheduleParts, schedulePrepared,
+  verifyPublished, verifyScheduled,
 } from './medium_browser.mjs';
 
 const imageUrl = 'https://raw.githubusercontent.com/Mansi130101/Blog/main/posts/illustrations/example.png';
@@ -114,7 +115,7 @@ after(async () => { await fixtureBrowser?.close(); });
 
 async function fixture(t, username = article.username) {
   const browser = fixtureBrowser ??= await chromium.launch(process.platform === 'win32' ? { channel: 'msedge' } : {});
-  const context = await browser.newContext();
+  const context = await browser.newContext({ timezoneId: 'Asia/Kolkata' });
   t.after(() => context.close());
   const publications = [];
   await context.route('**/*', async route => {
@@ -197,4 +198,61 @@ test('statistics fixture preserves unavailable values instead of inventing zeros
   assert.equal(metrics.stories[0].views, 0);
   assert.equal(metricValue('1.2K'), 1200);
   assert.equal(metricValue('Unavailable'), null);
+});
+
+test('schedule slots reject wrong zones, invalid dates, and unsupported times', () => {
+  assert.deepEqual(scheduleParts('2030-01-06T09:00:00+05:30'), { date: '2030-01-06', time: '09:00' });
+  for (const value of ['2030-01-06T09:00:00Z', '2030-01-06T10:00:00+05:30',
+    '2027-02-29T09:00:00+05:30', 'not a date']) {
+    assert.throws(() => scheduleParts(value));
+  }
+});
+
+test('native scheduling persists the exact slot and a failed guard never clicks', async t => {
+  const { page, context, publications } = await fixture(t);
+  const target = '2030-01-06T09:00:00+05:30';
+  const prepared = { ...article, draftUrl: 'https://medium.com/p/abc123/edit' };
+  await context.route('**/p/abc123/submission', route => route.fulfill({
+    contentType: 'text/html', body: submissionHtml() + `
+      <button onclick="document.querySelector('#scheduling').hidden=false">Schedule for later</button>
+      <section id="scheduling" hidden><input type="date"><input type="time">
+      <button onclick="sessionStorage.setItem('scheduled',document.querySelector('input[type=date]').value
+        +'T'+document.querySelector('input[type=time]').value+':00+05:30');
+        location.href='https://medium.com/p/abc123/edit'">Schedule to publish</button></section>`,
+  }));
+  await context.route('**/p/abc123/edit', route => route.fulfill({
+    contentType: 'text/html', body: `
+      <p>Scheduled to publish <time datetime="${target}">January 6, 2030 at 9:00 AM</time></p>
+      <article><div role="textbox"><h3 data-testid="editorTitleParagraph">${article.title}</h3>
+      <figure><img src="https://miro.medium.com/fixture.png" alt="${article.illustration.alt}">
+      <figcaption>${article.caption}</figcaption></figure><h2>Summary notes</h2>
+      <ul><li>Ask.</li><li>Explain.</li><li>Check.</li></ul><p>${article.footer}</p></div></article>`,
+  }));
+  await page.goto('https://medium.com/p/abc123/submission');
+  await configureSubmissionForFixture(page);
+  await configureSchedule(page, target);
+  await assert.rejects(schedulePrepared(page, prepared, target,
+    async () => { throw new Error('Claim not pushed'); }), /Claim not pushed/);
+  assert.equal(await page.evaluate(() => sessionStorage.getItem('scheduled')), null);
+  let claims = 0;
+  const result = await schedulePrepared(page, prepared, target, async () => { claims++; });
+  assert.equal(result.scheduling_confirmed, true);
+  assert.equal(result.scheduled_at, target);
+  assert.equal(claims, 1);
+  assert.equal(await page.evaluate(() => sessionStorage.getItem('scheduled')), target);
+  assert.equal(publications.length, 0);
+  await assert.rejects(schedulePrepared(page, prepared, target, async () => { claims++; }), /claimed/);
+  assert.equal(claims, 1);
+  await assert.rejects(verifyScheduled(page, prepared, '2030-01-07T09:00:00+05:30'), /exact date and time/);
+});
+
+async function configureSubmissionForFixture(page) {
+  await page.getByRole('checkbox').uncheck();
+}
+
+test('a human challenge is identified without waiting for the missing editor', async t => {
+  const { page } = await fixture(t);
+  await page.goto('https://medium.com/new-story');
+  await page.setContent('<title>Attention Required! | Cloudflare</title><body>Attention Required</body>');
+  await assert.rejects(assertIdentity(page, article.username), /human login or Cloudflare/);
 });

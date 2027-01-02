@@ -8,6 +8,7 @@ from pathlib import Path
 
 from blog_pipeline import ROOT, Pipeline, read_json
 from local_worker import runtime_directory
+from weekly_worker import weekly_status
 
 
 def optional_json(path):
@@ -27,13 +28,16 @@ def status(root=ROOT, runtime=None):
         plan = {"blocked": str(error)}
     return {
         "observed_at": datetime.now(timezone.utc).isoformat(),
-        "schedule": "09:00 and 18:00 India time daily; local Windows Task Scheduler",
-        "availability": "Host awake, owner logged in, clean synced main, and valid browser/Copilot/Git credentials required.",
+        "schedule": "Weekly Saturday 20:00 IST preparation; Medium schedules 14 posts for Sunday–Saturday.",
+        "availability": "Host awake and owner logged in for weekly preparation; confirmed Medium schedules do not rely on the host at publication time.",
         "last_run": optional_json(runtime / "last-run.json"), "queue": plan,
+        "weekly": weekly_status(journal),
+        "github_actions": "Green test runs do not confirm scheduling or publication.",
         "analytics": {"available": metrics is not None, "sampled_at": metrics.get("sampled_at") if metrics else None,
                       "stories_measured": len(metrics.get("stories", [])) if metrics else None,
                       "note": "Private metrics remain in local app data, not this endpoint or Git."},
         "posts": [{"title": item["title"], "status": item["status"], "url": item.get("url"),
+                   "scheduled_at": item.get("scheduled_at"), "verification_error": item.get("verification_error"),
                    "maintenance_status": item.get("maintenance_status")}
                   for item in journal["posts"].values()],
     }

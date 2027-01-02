@@ -40,7 +40,7 @@ def retryable_before_publication(error, root):
         return False
     try:
         state = read_json(root / "automation" / "state.json")
-        return (all(record["status"] not in {"publishing", "needs_reconciliation"}
+        return (all(record["status"] not in {"publishing", "scheduling", "needs_reconciliation"}
                     for record in state["posts"].values())
                 and not git(root, "status", "--porcelain", "--untracked-files=all"))
     except (OSError, ValueError, KeyError, subprocess.SubprocessError):

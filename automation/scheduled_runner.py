@@ -27,7 +27,7 @@ def run(run_once, sleep=time.sleep, max_retries=3, delay_seconds=180, max_delay_
 
 
 def main():
-    worker = Path(__file__).with_name("local_worker.py")
+    worker = Path(__file__).with_name("weekly_worker.py")
 
     def run_once():
         result = subprocess.run([sys.executable, str(worker), "run"], capture_output=True,

@@ -1,8 +1,9 @@
 # Blog automation
 
 Medium is the destination, not GitHub Pages. A bounded Windows worker uses the
-owner-authorized Edge profile, Copilot CLI, and Playwright. It can prepare and
-publish at most one illustrated article per run without a per-post prompt.
+owner-authorized Edge profile, Copilot CLI, and Playwright. Once weekly it prepares
+14 distinct illustrated articles and schedules them natively in Medium. Medium,
+not the laptop, owns their future publication times.
 
 The first live browser publication was verified anonymously:
 [What happens inside a neural network?](https://medium.com/@mansiuniyal130101/what-happens-inside-a-neural-network-1d6b21a5b83e).
@@ -24,7 +25,8 @@ Do not overwrite its subsequent manual improvements or publish it again as a tes
 New posts use a concrete hook, clear sections, a worked example, an original
 illustration with alt text and a native caption, a short **Your turn** exercise
 and question, and 3-5 final **Summary notes** bullets. Eligible themes rotate.
-An existing ready draft takes precedence over selecting another topic.
+An existing ready draft takes precedence; weekly preparation excludes drafts already
+assigned to another slot so it can fill the entire week.
 Illustrations use numbered flows, alternating reading paths, or panel grids with
 four palettes. New drafts never repeat the preceding illustration's layout or
 palette. Existing published images are preserved; legacy specifications remain
@@ -45,13 +47,15 @@ explicit owner-selected end-only placement may not meet its guidance.
 Mechanical tests cannot guarantee factual correctness, originality, policy
 compliance, or that unreviewed AI prose is ready for publication.
 
-## Independent local schedule and status
+## Weekly preparation and independent publication
 
-The cadence is **09:00 and 18:00 India time daily**. The canonical UTC cron is
-`30 3,12 * * *` in `.github/workflows/blog-automation.yml`; the Windows installer
-derives its daily triggers from that value. Do not enable a second hosted
-publisher. The GitHub workflow tests pushes and allows manual generation;
-hosted browser publication is explicitly rejected.
+Preparation runs **Saturday at 20:00 India time**, filling Sunday–Saturday with
+posts at **09:00 and 18:00 India time daily**. The canonical weekly UTC cron is
+`30 14 * * 6` in `.github/workflows/blog-automation.yml`; the Windows installer
+derives its weekly trigger from that value. `weekly_worker.py` defines the daily
+publication slots, also used to derive read-only verification triggers. Do not
+enable a second hosted publisher. Green GitHub runs mean tests passed, not that
+posts were scheduled or published; hosted browser publication remains rejected.
 
 With the existing local Python/Pillow, Node.js 22+, installed Edge, and authorized
 Copilot/Git credentials:
@@ -70,31 +74,74 @@ environment and run `npm ci --ignore-scripts` from `automation` first.
 The installer records the selected Python executable and PATH outside Git.
 Run it from the intended environment. No global identity or credentials change.
 
-Two limited, current-user Windows tasks belong to this setup:
-`Blog-Medium-Autopublish` and `Blog-Automation-Status`. The first starts only at
-future scheduled slots, not on installation or after missed slots. The second
-starts the read-only status service now and at owner logon, with bounded restart.
-Overlapping task starts are ignored. The worker has a 25-minute limit and no
-automatic publication retry after a claim or ambiguous result. For a confirmed
+Three limited, current-user Windows tasks belong to this setup:
+`Blog-Medium-Autopublish` (weekly preparation and scheduling, despite its legacy
+name), `Blog-Medium-Verify` (anonymous, read-only checks at 09:15 and 18:15 IST),
+and `Blog-Automation-Status` (read-only dashboard now and at owner logon).
+Installation starts neither scheduling nor verification. Overlapping task starts
+are ignored, and a checkout lock also prevents different workers overlapping.
+The weekly worker has a three-hour limit; verification has a two-hour limit.
+There is no automatic submission retry after a claim or ambiguous result. For a confirmed
 temporary Git fetch or browser network failure proven to be before publication,
 each scheduled run retries up to three times, after 3, 6, and 8 minutes
-(subject to the 25-minute task limit). Later scheduled slots try again. A
+(subject to the task limit). A
 Cloudflare challenge, authentication problem, changed account, unknown error, or
 uncertain publication stops immediately rather than repeatedly contacting or
 trying to bypass the protection.
 
 Status: **http://127.0.0.1:8765/**, `/health`, and `/status`. There are no HTTP
 publishing, editing, or browser-control endpoints. The dashboard shows last-run
-errors, journal outcomes, queue readiness, and analytics freshness, not private
-engagement counts. Check Windows Task Scheduler for current enabled/next-run state.
+errors, journal outcomes, queue readiness, upcoming confirmed schedules, expired
+unscheduled slots, and overdue unverified articles. Missing verification is not
+proof that a post failed to publish. No private engagement counts are exposed.
+Check Windows Task Scheduler for current enabled/next-run state.
 
 This is not a cloud deployment or a Windows system service: the host must remain
-awake and the owner logged in. Browser windows may appear during a run. Headless
+awake and the owner logged in for preparation/scheduling and verification. Once
+Medium confirms a schedule, publication does not require this host to be awake.
+Browser windows may appear during a run. Headless
 access failed during setup; normal Edge is used rather than attempting to bypass
 platform controls. Network access, a clean synchronized `main`, and valid Medium,
 Copilot, and Git credentials remain necessary. No always-on availability is promised.
 
-## One bounded editorial cycle
+## Resumable seven-day batch
+
+Preparation does not open Medium or require browser access. Each draft, image,
+and unique slot assignment is committed and pushed before continuing. Personal
+stories without real evidence remain ineligible. A generator failure preserves
+completed drafts; resuming the same batch does not regenerate or reassign them.
+
+```powershell
+# Use the same explicit start date when resuming a partially completed week.
+python automation\weekly_worker.py prepare --start 2027-01-03
+python automation\weekly_worker.py schedule --start 2027-01-03
+# Or perform both phases; the default publication start is tomorrow.
+python automation\weekly_worker.py run --start 2027-01-03
+# No publishing or scheduling side effects:
+python automation\weekly_worker.py verify
+python automation\weekly_worker.py plan
+```
+
+The batch spans seven full days, not the remaining days of the calendar week.
+All 14 assignments must be prepared before scheduling starts. Expired slots are
+not moved or published in a catch-up burst. Scheduling uses the web-only
+[Medium native scheduler](https://help.medium.com/hc/en-us/articles/216650227-Schedule-to-publish),
+with a browser context explicitly set to India time. Medium documents publication
+within five minutes of the chosen time; subsequent edits still affect the scheduled
+story and do not cancel its schedule.
+
+The journal transitions `ready` → `scheduling` → `scheduled` → `published`.
+Before the final scheduling click, its claim must be pushed, the worktree clean,
+the exact account pinned, and the target slot unchanged. An exclusive, flushed
+`schedule-clicked.json` marker records the one submission. Scheduling success is
+accepted only after reloading the saved draft and verifying an explicit schedule
+and its exact date/time. Changed or unsupported controls stop rather than guessing.
+An ambiguous result becomes `needs_reconciliation`; never resubmit it blindly.
+Only anonymous confirmation of the public article checks the backlog item off.
+Read-only verification also adds a follow-up after confirmed publication.
+
+The following immediate-publication commands are retained for compatibility,
+but are **not invoked by any installed task**:
 
 `python automation\local_worker.py run` performs one real publication cycle;
 do not use it as a harmless connectivity check. It locks this checkout, safely

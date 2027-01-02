@@ -63,3 +63,10 @@ class BrowserMedium:
             raise BrowserFailure("Browser account changed after the publication claim.")
         return self.request("publish", idea_id=payload["idea_id"], attempt=payload["attempt"],
                             article=payload)
+
+    def schedule(self, payload):
+        return self.request("schedule", idea_id=payload["idea_id"], attempt=payload["attempt"],
+                            scheduled_at=payload["scheduled_at"], article=payload)
+
+    def verify_scheduled_publication(self, article):
+        return self.request("verify-scheduled", article=article)

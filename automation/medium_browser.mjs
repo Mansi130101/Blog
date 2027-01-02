@@ -43,6 +43,11 @@ export function canonical(value) {
 }
 
 export async function assertIdentity(page, username) {
+  const text = await page.locator('body').innerText();
+  if (/attention required|verify you are human|cloudflare.*(?:challenge|blocked)|captcha/i.test(text)
+      || /attention required.*cloudflare/i.test(await page.title())) {
+    throw new Error('Medium requires a human login or Cloudflare challenge; no automatic retry.');
+  }
   await page.getByTestId('editorTitleParagraph').waitFor({ state: 'visible', timeout: 30000 });
   await page.locator('button[data-action="open-userActions"]').click();
   const profile = page.getByRole('menu').locator('a[href^="https://medium.com/@"]').first();
@@ -184,6 +189,89 @@ export async function publishPrepared(page, article, beforeClick) {
   const url = new URL(page.url());
   if (!url.pathname.endsWith(`-${draftId}`)) throw new Error('Published URL does not match the claimed draft.');
   return url.origin + url.pathname;
+}
+
+export function scheduleParts(scheduledAt) {
+  if (!/^\d{4}-\d{2}-\d{2}T(?:09|18):00:00\+05:30$/.test(scheduledAt)
+      || !Number.isFinite(Date.parse(scheduledAt))
+      || new Date(Date.parse(scheduledAt) + 330 * 60000).toISOString().slice(0, 16)
+        !== scheduledAt.slice(0, 16)) {
+    throw new Error('Schedule must be a 09:00 or 18:00 India-time slot.');
+  }
+  return { date: scheduledAt.slice(0, 10), time: scheduledAt.slice(11, 16) };
+}
+
+async function scheduleInputs(page) {
+  let date = page.locator('input[type="date"]');
+  let time = page.locator('input[type="time"]');
+  if (await date.count() === 0) date = page.getByRole('textbox', { name: /^(?:publish )?date$/i });
+  if (await time.count() === 0) time = page.getByRole('textbox', { name: /^(?:publish )?time$/i });
+  if (await date.count() !== 1 || await time.count() !== 1) {
+    throw new Error('Medium scheduling controls changed; inspect the date and time inputs manually.');
+  }
+  return { date, time };
+}
+
+export async function configureSchedule(page, scheduledAt) {
+  const parts = scheduleParts(scheduledAt);
+  if (await page.evaluate(() => new Date().getTimezoneOffset()) !== -330) {
+    throw new Error('Medium scheduling timezone is not India time.');
+  }
+  await page.getByRole('button', { name: 'Schedule for later', exact: true }).click();
+  const inputs = await scheduleInputs(page);
+  await inputs.date.fill(parts.date);
+  await inputs.time.fill(parts.time);
+  await inputs.time.press('Tab');
+  if (await inputs.date.inputValue() !== parts.date || await inputs.time.inputValue() !== parts.time) {
+    throw new Error('Medium did not retain the requested date and time.');
+  }
+}
+
+export async function verifyScheduled(page, article, scheduledAt) {
+  const parts = scheduleParts(scheduledAt);
+  await page.goto(article.draftUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await verifyEditor(page, article);
+  const notices = await page.getByText(/\bscheduled (?:to publish|for|on)\b/i).evaluateAll(
+    elements => elements.filter(element => !element.closest('article')).map(element => element.textContent));
+  const text = canonical(notices.join(' ')).toLowerCase();
+  if (!text) {
+    throw new Error('Medium did not persist an explicit scheduled-story confirmation.');
+  }
+  const moment = new Date(scheduledAt);
+  const timestamp = await page.locator('time[datetime]').evaluateAll(
+    elements => elements.filter(element => !element.closest('article')).map(element => element.getAttribute('datetime')));
+  if (timestamp.some(value => Date.parse(value) === moment.getTime())) return;
+  const dates = ['long', 'short'].flatMap(month => [
+    new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', year: 'numeric', month, day: 'numeric' }).format(moment),
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', year: 'numeric', month, day: 'numeric' }).format(moment),
+  ]);
+  const compact = value => canonical(value).toLowerCase().replace(/[,\s]/g, '');
+  const times = [parts.time, new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true,
+  }).format(moment)];
+  if (dates.some(value => compact(text).includes(compact(value)))
+      && times.some(value => compact(text).includes(compact(value)))) return;
+  throw new Error('Scheduled story exists, but its exact date and time could not be verified; reconcile manually.');
+}
+
+export async function schedulePrepared(page, article, scheduledAt, beforeClick) {
+  const draftId = article.draftUrl.match(/^https:\/\/medium\.com\/p\/([a-f0-9]+)\/edit$/)?.[1];
+  if (!draftId || new URL(page.url()).pathname !== `/p/${draftId}/submission`) {
+    throw new Error('Not on the claimed draft scheduling page.');
+  }
+  const parts = scheduleParts(scheduledAt);
+  const inputs = await scheduleInputs(page);
+  if (await inputs.date.inputValue() !== parts.date || await inputs.time.inputValue() !== parts.time
+      || canonical(await page.getByRole('textbox', { name: 'Story preview title' }).inputValue())
+        !== canonical(article.title) || await page.getByRole('checkbox').isChecked()) {
+    throw new Error('Scheduling settings changed before the final click.');
+  }
+  await beforeClick();
+  // Scheduling is a publication side effect. Never retry an ambiguous final click.
+  await page.getByRole('button', { name: 'Schedule to publish', exact: true }).click({ timeout: 15000 });
+  await page.getByText(/scheduled (?:to publish|for|on)/i).first().waitFor({ timeout: 30000 });
+  await verifyScheduled(page, article, scheduledAt);
+  return { medium_draft_url: article.draftUrl, scheduled_at: scheduledAt, scheduling_confirmed: true };
 }
 
 export async function verifyPublished(browser, url, article) {
