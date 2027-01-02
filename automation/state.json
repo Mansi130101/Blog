@@ -135,7 +135,7 @@
       "follow_up_id": "followup-5e6898d611290bc6"
     },
     "from-a-scattered-idea-to-a-useful-outline": {
-      "status": "ready",
+      "status": "scheduling",
       "title": "From a scattered idea to a useful outline.",
       "tags": [
         "Blogging",
@@ -175,7 +175,10 @@
       "theme": "Blogging and reader-first communication",
       "last_prepublication_failure": "local-20261229T123005Z-e84c4eb7",
       "scheduled_at": "2027-01-03T09:00:00+05:30",
-      "batch_start": "2027-01-03"
+      "batch_start": "2027-01-03",
+      "attempt": "weekly-8cb436a7cf8b412aaad33c691cb9df11",
+      "medium_user_id": "mansiuniyal130101",
+      "publishing_method": "browser-schedule"
     },
     "remembering-vocabulary-through-context-not-isolated-lists": {
       "status": "ready",
