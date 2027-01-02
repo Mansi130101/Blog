@@ -605,6 +605,48 @@
       "theme": "GRE preparation and learning strategies",
       "scheduled_at": "2027-01-08T18:00:00+05:30",
       "batch_start": "2027-01-03"
+    },
+    "rag-fine-tuning-or-a-better-prompt": {
+      "status": "ready",
+      "title": "RAG, fine-tuning, or a better prompt?",
+      "tags": [
+        "AI",
+        "RAG",
+        "Fine-tuning",
+        "Prompting"
+      ],
+      "illustration": {
+        "title": "Match the support failure to the intervention",
+        "alt": "Numbered explanation: 1 identify the shop's failure, 2 clarify instructions, 3 retrieve policy, 4 consider behavior training, 5 evaluate replies.",
+        "caption": "The hypothetical shop separates unclear instructions, missing policy information, and inconsistent behavior before choosing an intervention and checking its replies.",
+        "layout": "cards",
+        "palette": "sage",
+        "steps": [
+          {
+            "label": "1. Identify the failure",
+            "detail": "Separate long replies, missing current policy, and repeated response-format errors."
+          },
+          {
+            "label": "2. Improve the prompt",
+            "detail": "Specify brevity, supporting policy passages, and acknowledgment of insufficient information."
+          },
+          {
+            "label": "3. Retrieve the policy with RAG",
+            "detail": "Supply relevant passages from the maintained policy collection; check retrieval and interpretation."
+          },
+          {
+            "label": "4. Consider fine-tuning",
+            "detail": "Use suitable examples for persistent behavior problems, not as the default way to update policy facts."
+          },
+          {
+            "label": "5. Evaluate the replies",
+            "detail": "Compare answers with the actual policy and required format; combine methods only when justified."
+          }
+        ]
+      },
+      "theme": "AI and machine learning",
+      "scheduled_at": "2027-01-09T09:00:00+05:30",
+      "batch_start": "2027-01-03"
     }
   },
   "weekly_batches": {
@@ -621,7 +663,8 @@
         "2027-01-07T09:00:00+05:30": "gratitude-beyond-a-daily-list",
         "2027-01-07T18:00:00+05:30": "a-minimum-routine-for-a-difficult-week",
         "2027-01-08T09:00:00+05:30": "an-accessibility-checklist-for-a-medium-article",
-        "2027-01-08T18:00:00+05:30": "reading-comprehension-finding-the-argument-before-the-answer"
+        "2027-01-08T18:00:00+05:30": "reading-comprehension-finding-the-argument-before-the-answer",
+        "2027-01-09T09:00:00+05:30": "rag-fine-tuning-or-a-better-prompt"
       },
       "created_at": "2027-01-02T17:48:01.234921+05:30"
     }
