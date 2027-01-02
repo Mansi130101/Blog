@@ -96,7 +96,7 @@ Theme tags: GRE Preparation, Vocabulary, Study Strategy.
 
 ### Topics and practical guides
 
-- [ ] **Remembering vocabulary through context, not isolated lists.** Compare example sentences, word families, and spaced review.
+- [ ] **Remembering vocabulary through context, not isolated lists.** Compare example sentences, word families, and spaced review. <!-- idea: remembering-vocabulary-through-context-not-isolated-lists -->
 - [ ] **How to review a wrong verbal answer.** Use original practice examples to separate vocabulary, reasoning, and timing mistakes.
 - [ ] **Reading comprehension: finding the argument before the answer.** Walk through an original short passage and its structure.
 - [ ] **A GRE study plan that changes with your diagnostic results.** Follow up on the earlier preparation guide; verify the current official test format.

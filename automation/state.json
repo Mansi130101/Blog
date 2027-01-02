@@ -176,12 +176,55 @@
       "last_prepublication_failure": "local-20261229T123005Z-e84c4eb7",
       "scheduled_at": "2027-01-03T09:00:00+05:30",
       "batch_start": "2027-01-03"
+    },
+    "remembering-vocabulary-through-context-not-isolated-lists": {
+      "status": "ready",
+      "title": "Remembering vocabulary through context, not isolated lists.",
+      "tags": [
+        "GRE",
+        "Vocabulary",
+        "Learning",
+        "Study strategies"
+      ],
+      "illustration": {
+        "title": "From recognizing laconic to using it",
+        "alt": "Five numbered explanations cover laconic's meaning, a brief reply, its adverb form, delayed recall, and checking a fresh sentence.",
+        "caption": "1. Check the meaning. 2. Read a revealing example. 3. Compare grammatical forms. 4. Recall after a gap. 5. Check a new sentence. Numbers indicate explanation order, not measured learning gains.",
+        "layout": "flow",
+        "palette": "indigo",
+        "steps": [
+          {
+            "label": "1. Check the meaning",
+            "detail": "Laconic means brief or spare in speech; it does not necessarily mean rude."
+          },
+          {
+            "label": "2. Give it a situation",
+            "detail": "Asked when the report would arrive, the manager gave a laconic reply: 'Tuesday.'"
+          },
+          {
+            "label": "3. Compare related forms",
+            "detail": "A laconic reply becomes answering laconically: the adjective describes a noun; the adverb describes the action."
+          },
+          {
+            "label": "4. Recall after a gap",
+            "detail": "Maya proposes reviews tomorrow, three days later, and one week later, recalling the meaning before checking."
+          },
+          {
+            "label": "5. Check a fresh sentence",
+            "detail": "The candidate's laconic answers left questions unresolved. Check that laconic conveys spareness in speech."
+          }
+        ]
+      },
+      "theme": "GRE preparation and learning strategies",
+      "scheduled_at": "2027-01-03T18:00:00+05:30",
+      "batch_start": "2027-01-03"
     }
   },
   "weekly_batches": {
     "2027-01-03": {
       "slots": {
-        "2027-01-03T09:00:00+05:30": "from-a-scattered-idea-to-a-useful-outline"
+        "2027-01-03T09:00:00+05:30": "from-a-scattered-idea-to-a-useful-outline",
+        "2027-01-03T18:00:00+05:30": "remembering-vocabulary-through-context-not-isolated-lists"
       },
       "created_at": "2027-01-02T17:48:01.234921+05:30"
     }
