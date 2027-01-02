@@ -373,6 +373,47 @@
       "theme": "Blogging and reader-first communication",
       "scheduled_at": "2027-01-05T18:00:00+05:30",
       "batch_start": "2027-01-03"
+    },
+    "how-to-review-a-wrong-verbal-answer": {
+      "status": "ready",
+      "title": "How to review a wrong verbal answer.",
+      "tags": [
+        "GRE",
+        "Verbal reasoning",
+        "Study strategies"
+      ],
+      "illustration": {
+        "title": "Diagnose the mistake before choosing a repair",
+        "alt": "Five numbered checks review the committee question: recall the choice, check vocabulary, explain the contrast, investigate timing, and select a repair.",
+        "caption": "1. Record why equivocal seemed right. 2. Check word meanings. 3. Explain why approval requires compelling evidence. 4. Investigate time pressure. 5. Match the repair to the diagnosis.",
+        "layout": "cards",
+        "palette": "terracotta",
+        "steps": [
+          {
+            "label": "1. Recall the decision",
+            "detail": "Record why equivocal seemed right before reading the explanation."
+          },
+          {
+            "label": "2. Check vocabulary",
+            "detail": "Equivocal means ambiguous; compelling means convincing; irrelevant means unrelated."
+          },
+          {
+            "label": "3. Explain the contrast",
+            "detail": "Initial dismissal changes to later approval: convincing evidence fits the blank."
+          },
+          {
+            "label": "4. Investigate timing",
+            "detail": "Retry before seeing the answer. After seeing it, use a fresh question; untimed success is only a clue."
+          },
+          {
+            "label": "5. Choose a repair",
+            "detail": "Practice word meanings, predict the blank, or preserve the reasoning step under a manageable time limit."
+          }
+        ]
+      },
+      "theme": "GRE preparation and learning strategies",
+      "scheduled_at": "2027-01-06T09:00:00+05:30",
+      "batch_start": "2027-01-03"
     }
   },
   "weekly_batches": {
@@ -383,7 +424,8 @@
         "2027-01-04T09:00:00+05:30": "transfer-learning-in-practice-freeze-fine-tune-or-start-fresh",
         "2027-01-04T18:00:00+05:30": "meditation-when-the-mind-will-not-sit-still",
         "2027-01-05T09:00:00+05:30": "confidence-through-small-responsibilities",
-        "2027-01-05T18:00:00+05:30": "editing-a-technical-paragraph-for-a-beginner"
+        "2027-01-05T18:00:00+05:30": "editing-a-technical-paragraph-for-a-beginner",
+        "2027-01-06T09:00:00+05:30": "how-to-review-a-wrong-verbal-answer"
       },
       "created_at": "2027-01-02T17:48:01.234921+05:30"
     }
