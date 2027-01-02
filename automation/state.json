@@ -275,7 +275,8 @@
       },
       "theme": "AI and machine learning",
       "scheduled_at": "2027-01-04T09:00:00+05:30",
-      "batch_start": "2027-01-03"
+      "batch_start": "2027-01-03",
+      "medium_draft_url": "https://medium.com/p/99ddd83cbe0d/edit"
     },
     "meditation-when-the-mind-will-not-sit-still": {
       "status": "ready",
