@@ -335,6 +335,44 @@
       "theme": "Personal growth and everyday confidence",
       "scheduled_at": "2027-01-05T09:00:00+05:30",
       "batch_start": "2027-01-03"
+    },
+    "editing-a-technical-paragraph-for-a-beginner": {
+      "status": "ready",
+      "title": "Editing a technical paragraph for a beginner.",
+      "tags": [
+        "Technical writing",
+        "Editing",
+        "Blogging",
+        "Beginners"
+      ],
+      "illustration": {
+        "title": "Four checks for a beginner-focused edit",
+        "alt": "Numbered editing checks: 1 identify the price question, 2 explain the cached copy, 3 preserve the old-price risk, 4 acknowledge omitted terminology and scope.",
+        "caption": "Checks 1\u20134 explain the revision: begin with the reader's question, define the cached copy, retain its freshness limitation, and identify what the paragraph leaves out.",
+        "layout": "path",
+        "palette": "indigo",
+        "steps": [
+          {
+            "label": "1. Identify the reader's question",
+            "detail": "The beginner wants to know why an app might display an old product price."
+          },
+          {
+            "label": "2. Explain the cached copy",
+            "detail": "The app can reuse a saved price during its set lifetime instead of checking the database."
+          },
+          {
+            "label": "3. Preserve the freshness limitation",
+            "detail": "A database price change may not appear while the app reuses an older, unexpired copy."
+          },
+          {
+            "label": "4. State the editing tradeoff",
+            "detail": "The revision uses more words, postpones TTL terminology, and does not explain every caching rule."
+          }
+        ]
+      },
+      "theme": "Blogging and reader-first communication",
+      "scheduled_at": "2027-01-05T18:00:00+05:30",
+      "batch_start": "2027-01-03"
     }
   },
   "weekly_batches": {
@@ -344,7 +382,8 @@
         "2027-01-03T18:00:00+05:30": "remembering-vocabulary-through-context-not-isolated-lists",
         "2027-01-04T09:00:00+05:30": "transfer-learning-in-practice-freeze-fine-tune-or-start-fresh",
         "2027-01-04T18:00:00+05:30": "meditation-when-the-mind-will-not-sit-still",
-        "2027-01-05T09:00:00+05:30": "confidence-through-small-responsibilities"
+        "2027-01-05T09:00:00+05:30": "confidence-through-small-responsibilities",
+        "2027-01-05T18:00:00+05:30": "editing-a-technical-paragraph-for-a-beginner"
       },
       "created_at": "2027-01-02T17:48:01.234921+05:30"
     }
