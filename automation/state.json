@@ -489,6 +489,43 @@
       "theme": "Spirituality and self-discovery",
       "scheduled_at": "2027-01-07T09:00:00+05:30",
       "batch_start": "2027-01-03"
+    },
+    "a-minimum-routine-for-a-difficult-week": {
+      "status": "ready",
+      "title": "A minimum routine for a difficult week.",
+      "tags": [
+        "Personal growth",
+        "Routines",
+        "Everyday confidence"
+      ],
+      "illustration": {
+        "title": "A minimum routine that protects what matters",
+        "alt": "Four numbered explanations: identify essentials, pause optional habits, define adequate actions, and restart one habit without catching up.",
+        "caption": "1. Protect necessary obligations. 2. Let optional habits wait. 3. Choose smaller actions that meet real needs. 4. Resume one habit without repaying missed days.",
+        "layout": "flow",
+        "palette": "indigo",
+        "steps": [
+          {
+            "label": "Identify essentials",
+            "detail": "Meera protects meals, appointment information, the bill due this week, and an honest work update."
+          },
+          {
+            "label": "Pause optional habits",
+            "detail": "Journaling and a full evening tidy can wait during this demanding week."
+          },
+          {
+            "label": "Define adequate actions",
+            "detail": "Choose an available meal, keep appointment details accessible, address the bill, and send the work update."
+          },
+          {
+            "label": "Restart one habit",
+            "detail": "When pressure eases, write one new journal entry without trying to replace every missed entry."
+          }
+        ]
+      },
+      "theme": "Personal growth and everyday confidence",
+      "scheduled_at": "2027-01-07T18:00:00+05:30",
+      "batch_start": "2027-01-03"
     }
   },
   "weekly_batches": {
@@ -502,7 +539,8 @@
         "2027-01-05T18:00:00+05:30": "editing-a-technical-paragraph-for-a-beginner",
         "2027-01-06T09:00:00+05:30": "how-to-review-a-wrong-verbal-answer",
         "2027-01-06T18:00:00+05:30": "how-do-we-know-a-computer-vision-model-is-any-good",
-        "2027-01-07T09:00:00+05:30": "gratitude-beyond-a-daily-list"
+        "2027-01-07T09:00:00+05:30": "gratitude-beyond-a-daily-list",
+        "2027-01-07T18:00:00+05:30": "a-minimum-routine-for-a-difficult-week"
       },
       "created_at": "2027-01-02T17:48:01.234921+05:30"
     }

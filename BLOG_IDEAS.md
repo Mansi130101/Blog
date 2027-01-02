@@ -62,7 +62,7 @@ Theme tags: Personal Growth, Confidence, Habits & Routines, Productivity, Resili
 
 - [x] **[Goals vs. systems: what does balance look like on a normal Tuesday?](https://medium.com/@mansiuniyal130101/goals-vs-systems-what-does-balance-look-like-on-a-normal-tuesday-57b22b020672)** Extend the earlier goal-versus-routine post into a workable weekly plan. <!-- idea: goals-vs-systems-what-does-balance-look-like-on-a-normal-tuesday -->
 - [ ] **Confidence through small responsibilities.** Build on the confidence article with age-appropriate examples that avoid gender stereotypes. <!-- idea: confidence-through-small-responsibilities -->
-- [ ] **A minimum routine for a difficult week.** Separate essentials from optional habits and explain how to restart gently.
+- [ ] **A minimum routine for a difficult week.** Separate essentials from optional habits and explain how to restart gently. <!-- idea: a-minimum-routine-for-a-difficult-week -->
 - [ ] **Feedback without turning it into an identity.** Offer a process for extracting useful information from criticism.
 
 - [ ] **What counts as done? Give one everyday task a clear finish line** A goal gives direction and a system helps you act, but when do you stop? Learn to write a simple definition of done for an open-ended task, such as studying or tidying. Try separating what is necessary today from optional extras before you begin. Reader prompt: For one task on your list today, what would count as done, and what could stay optional? Follow-up to [this published article](https://medium.com/@mansiuniyal130101/goals-vs-systems-what-does-balance-look-like-on-a-normal-tuesday-57b22b020672). <!-- idea: followup-5e6898d611290bc6 -->
