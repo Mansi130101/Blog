@@ -8,6 +8,7 @@ import {
 } from './medium_browser.mjs';
 
 let input, context, browser, page, draftUrl, candidateUrl;
+let submissionAttempted = false;
 try {
   let raw = '';
   for await (const chunk of process.stdin) raw += chunk;
@@ -100,6 +101,7 @@ try {
             scheduled_at: input.scheduled_at }));
           await marker.sync();
         } finally { await marker.close(); }
+        submissionAttempted = true;
       };
       if (input.action === 'schedule') {
         const result = await schedulePrepared(page, article, input.scheduled_at, beforeClick);
@@ -116,7 +118,7 @@ try {
   if (!draftUrl && /^https:\/\/medium\.com\/p\/[a-f0-9]+\/edit$/.test(current ?? '')) draftUrl = current;
   const title = await page?.title().catch(() => '');
   console.log(JSON.stringify({ ok: false, error: `${error.message} Page: ${title ?? ''} ${current ?? ''}`,
-    draft_url: draftUrl, candidate_url: candidateUrl ?? current }));
+    draft_url: draftUrl, candidate_url: candidateUrl ?? current, submission_attempted: submissionAttempted }));
   process.exitCode = 1;
 } finally {
   await context?.close();

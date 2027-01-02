@@ -9,10 +9,11 @@ import sys
 
 
 class BrowserFailure(ValueError):
-    def __init__(self, message, draft_url=None, candidate_url=None):
+    def __init__(self, message, draft_url=None, candidate_url=None, submission_attempted=None):
         super().__init__(message)
         self.draft_url = draft_url
         self.candidate_url = candidate_url
+        self.submission_attempted = submission_attempted
 
 
 class BrowserMedium:
@@ -49,7 +50,8 @@ class BrowserMedium:
             raise BrowserFailure("Browser returned no valid result; run npm ci in automation first.") from None
         if process.returncode or not reply.get("ok"):
             raise BrowserFailure(reply.get("error", "Browser publication failed."),
-                                 reply.get("draft_url"), reply.get("candidate_url"))
+                                 reply.get("draft_url"), reply.get("candidate_url"),
+                                 reply.get("submission_attempted"))
         return reply["result"]
 
     def me(self):

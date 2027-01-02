@@ -122,7 +122,13 @@ def schedule_batch(pipeline, start, save, checkpoint, now=None):
             record.update(status="scheduled", medium_draft_url=draft_url,
                           schedule_confirmed_at=now_ist().isoformat())
         except Exception as error:
-            record["status"] = "needs_reconciliation"
+            if getattr(error, "submission_attempted", None) is False:
+                record.update(status="ready", last_scheduling_failure=attempt,
+                              last_scheduling_error=str(error))
+                for key in ("attempt", "medium_user_id", "publishing_method"):
+                    record.pop(key, None)
+            else:
+                record["status"] = "needs_reconciliation"
             draft_url = getattr(error, "draft_url", None)
             if draft_url and re.fullmatch(r"https://medium\.com/p/[a-f0-9]+/edit", draft_url):
                 record["medium_draft_url"] = draft_url
@@ -196,6 +202,9 @@ def weekly_status(journal, now=None):
         alerts.append("An ambiguous attempt requires reconciliation before any more scheduling.")
     return {"cadence": "Weekly Saturday 20:00 IST preparation; Sunday–Saturday 09:00 and 18:00 IST posts",
             "publication_times_ist": list(TIMES),
+            "batches": [{"start": start, "assigned_posts": len(batch.get("slots", {})),
+                        "prepared_at": batch.get("prepared_at"), "scheduled_at": batch.get("scheduled_at")}
+                       for start, batch in journal.get("weekly_batches", {}).items()],
             "confirmed_future_posts": len(upcoming), "coverage_days_at_two_posts_daily": len(upcoming) / 2,
             "overdue_unverified_titles": overdue, "unscheduled_future_slots": missing,
             "expired_unconfirmed_slots": expired, "alerts": alerts}
@@ -214,6 +223,8 @@ def main():
     report = {"attempt": "weekly-" + uuid.uuid4().hex, "command": args.command,
               "started_at": now_ist().isoformat(), "status": "running"}
     write_json(runtime / "last-run.json", report)
+    if args.command != "verify":
+        write_json(runtime / "last-weekly-run.json", report)
     changed = False
     try:
         with execution_lock(ROOT):
@@ -243,6 +254,8 @@ def main():
         report["finished_at"] = now_ist().isoformat()
         write_json(runtime / "runs" / (report["attempt"] + ".json"), report)
         write_json(runtime / "last-run.json", report)
+        if args.command != "verify":
+            write_json(runtime / "last-weekly-run.json", report)
     if changed and report["status"] != "blocked":
         return subprocess.call([sys.executable, str(Path(__file__).resolve()),
                                 *sys.argv[1:], "--reloaded"])

@@ -88,12 +88,17 @@ each scheduled run retries up to three times, after 3, 6, and 8 minutes
 Cloudflare challenge, authentication problem, changed account, unknown error, or
 uncertain publication stops immediately rather than repeatedly contacting or
 trying to bypass the protection.
+If this week's batch was already explicitly prepared, reinstalling skips tonight's
+weekly trigger. Resume that same batch manually after resolving access; the next
+automatic batch runs the following Saturday.
 
 Status: **http://127.0.0.1:8765/**, `/health`, and `/status`. There are no HTTP
 publishing, editing, or browser-control endpoints. The dashboard shows last-run
 errors, journal outcomes, queue readiness, upcoming confirmed schedules, expired
 unscheduled slots, and overdue unverified articles. Missing verification is not
 proof that a post failed to publish. No private engagement counts are exposed.
+The last weekly batch result is kept separately so a successful read-only check
+cannot hide a scheduling failure.
 Check Windows Task Scheduler for current enabled/next-run state.
 
 This is not a cloud deployment or a Windows system service: the host must remain
@@ -137,6 +142,8 @@ the exact account pinned, and the target slot unchanged. An exclusive, flushed
 accepted only after reloading the saved draft and verifying an explicit schedule
 and its exact date/time. Changed or unsupported controls stop rather than guessing.
 An ambiguous result becomes `needs_reconciliation`; never resubmit it blindly.
+An explicitly reported failure before any submission marker/click leaves the
+draft `ready`, with its failed attempt recorded; it is not retried in that run.
 Only anonymous confirmation of the public article checks the backlog item off.
 Read-only verification also adds a follow-up after confirmed publication.
 

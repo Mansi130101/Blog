@@ -40,6 +40,12 @@ $next = [datetime]::UtcNow.Date.AddHours([int]$match.Groups[2].Value).AddMinutes
 while ([int]$next.DayOfWeek -ne [int]$match.Groups[3].Value -or $next -le [datetime]::UtcNow) {
     $next = $next.AddDays(1)
 }
+$state = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'state.json') -Raw | ConvertFrom-Json
+$nextBatch = $next.AddMinutes(330).Date.AddDays(1).ToString('yyyy-MM-dd')
+if ($state.weekly_batches -and $state.weekly_batches.psobject.Properties[$nextBatch]) {
+    # An explicit run already prepared this week. Resume it manually, not again tonight.
+    $next = $next.AddDays(7)
+}
 $triggers = New-ScheduledTaskTrigger -Weekly -WeeksInterval 1 -DaysOfWeek $next.ToLocalTime().DayOfWeek -At $next.ToLocalTime()
 $triggers.StartBoundary = $next.ToString("yyyy-MM-ddTHH:mm:ss'Z'")
 $plan = & $python (Join-Path $PSScriptRoot 'weekly_worker.py') plan | ConvertFrom-Json
@@ -88,12 +94,21 @@ Register-ScheduledTask -TaskName $names[2] -Description $description -Principal 
 # No StartWhenAvailable: sleeping through a slot must not cause a catch-up publication burst.
 $statusTask = Get-ScheduledTask -TaskName $names[1]
 if ($statusTask.State -eq 'Running') { Stop-ScheduledTask -TaskName $names[1] }
+$serverScript = Join-Path $PSScriptRoot 'status_server.py'
+$servers = @(Get-CimInstance Win32_Process -Filter "Name = 'python.exe'" |
+    Where-Object { $_.CommandLine -and $_.CommandLine.IndexOf($serverScript, [StringComparison]::OrdinalIgnoreCase) -ge 0 })
+foreach ($server in $servers) {
+    $identity = Invoke-CimMethod -InputObject $server -MethodName GetOwnerSid
+    if ($identity.Sid -ne $owner) { throw 'A status worker belongs to another user; refusing to restart it.' }
+    Stop-Process -Id $server.ProcessId -ErrorAction SilentlyContinue
+}
 Start-ScheduledTask -TaskName $names[1]
 $healthy = $false
-for ($attempt = 0; $attempt -lt 12; $attempt++) {
+for ($attempt = 0; $attempt -lt 24; $attempt++) {
     try {
         $health = Invoke-RestMethod -Uri "http://127.0.0.1:$port/health" -TimeoutSec 5
-        if ($health.service -eq 'blog-automation-status' -and $health.ok) {
+        $status = Invoke-RestMethod -Uri "http://127.0.0.1:$port/status" -TimeoutSec 5
+        if ($health.service -eq 'blog-automation-status' -and $health.ok -and $status.weekly) {
             $healthy = $true
             break
         }

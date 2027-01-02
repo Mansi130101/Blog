@@ -47,7 +47,7 @@ jobs:
         working-directory: automation
       - run: npm test
         working-directory: automation
-      - run: python automation/blog_pipeline.py plan
+      - run: python automation/weekly_worker.py plan
 
   run:
     needs: test

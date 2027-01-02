@@ -1,4 +1,5 @@
 from datetime import datetime
+import json
 import unittest
 from unittest.mock import Mock
 from unittest.mock import patch
@@ -6,6 +7,7 @@ from unittest.mock import patch
 from PIL import Image
 
 from blog_pipeline import Blocked, Pipeline
+from browser_medium import BrowserFailure, BrowserMedium
 import test_blog_pipeline as fixtures
 from weekly_worker import IST, prepare_batch, schedule_batch, verify_due, week_slots, weekly_status
 
@@ -103,6 +105,37 @@ class WeeklyBatchTests(unittest.TestCase):
         with self.assertRaisesRegex(Blocked, "uncertain"):
             schedule_batch(self.pipeline, self.start, self.save, Mock(), self.now)
         self.assertEqual(self.client.schedule.call_count, 1)
+
+    def test_proven_preclick_challenge_preserves_ready_draft_without_retrying(self):
+        self.prepare()
+        self.client.schedule.side_effect = BrowserFailure("Cloudflare human challenge",
+                                                         submission_attempted=False)
+        with self.assertRaisesRegex(BrowserFailure, "Cloudflare"):
+            schedule_batch(self.pipeline, self.start, self.save, Mock(), self.now)
+        self.assertTrue(all(r["status"] == "ready" for r in self.pipeline.state["posts"].values()))
+        self.assertEqual(self.client.schedule.call_count, 1)
+        record = next(iter(self.pipeline.state["posts"].values()))
+        self.assertIn("last_scheduling_failure", record)
+        self.assertNotIn("attempt", record)
+
+    def test_browser_reply_proof_controls_safe_ready_vs_ambiguous_recovery(self):
+        self.prepare()
+        browser = BrowserMedium(self.root, self.pipeline.config)
+        process = Mock(returncode=1)
+        self.client.schedule.side_effect = browser.schedule
+        with patch("browser_medium.sys.platform", "win32"), \
+                patch.dict("os.environ", {"LOCALAPPDATA": str(self.root)}), \
+                patch("browser_medium.shutil.which", return_value="node"), \
+                patch("browser_medium.subprocess.Popen", return_value=process):
+            for attempted, expected in [(False, "ready"), (True, "needs_reconciliation")]:
+                process.communicate.return_value = (json.dumps({
+                    "ok": False, "error": "Challenge or lost response",
+                    "submission_attempted": attempted,
+                }), "")
+                with self.assertRaises(BrowserFailure):
+                    schedule_batch(self.pipeline, self.start, self.save, Mock(), self.now)
+                self.assertEqual(next(iter(self.pipeline.state["posts"].values()))["status"], expected)
+        self.assertEqual(self.client.schedule.call_count, 2)
 
     def test_wrong_schedule_confirmation_requires_reconciliation(self):
         self.prepare()

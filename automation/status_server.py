@@ -21,7 +21,8 @@ def optional_json(path):
 def status(root=ROOT, runtime=None):
     runtime = runtime or runtime_directory()
     journal = optional_json(root / "automation" / "state.json") or {"posts": {}}
-    metrics = optional_json(runtime / "engagement.json")
+    config = optional_json(root / "automation" / "config.json") or {}
+    metrics = optional_json(runtime / "engagement.json") if config.get("collect_engagement", True) else None
     try:
         plan = Pipeline(root).plan()
     except Exception as error:
@@ -31,6 +32,7 @@ def status(root=ROOT, runtime=None):
         "schedule": "Weekly Saturday 20:00 IST preparation; Medium schedules 14 posts for Sunday–Saturday.",
         "availability": "Host awake and owner logged in for weekly preparation; confirmed Medium schedules do not rely on the host at publication time.",
         "last_run": optional_json(runtime / "last-run.json"), "queue": plan,
+        "last_weekly_run": optional_json(runtime / "last-weekly-run.json"),
         "weekly": weekly_status(journal),
         "github_actions": "Green test runs do not confirm scheduling or publication.",
         "analytics": {"available": metrics is not None, "sampled_at": metrics.get("sampled_at") if metrics else None,
@@ -38,6 +40,7 @@ def status(root=ROOT, runtime=None):
                       "note": "Private metrics remain in local app data, not this endpoint or Git."},
         "posts": [{"title": item["title"], "status": item["status"], "url": item.get("url"),
                    "scheduled_at": item.get("scheduled_at"), "verification_error": item.get("verification_error"),
+                   "last_scheduling_error": item.get("last_scheduling_error"),
                    "maintenance_status": item.get("maintenance_status")}
                   for item in journal["posts"].values()],
     }
@@ -75,6 +78,10 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
+class StatusHTTPServer(ThreadingHTTPServer):
+    allow_reuse_address = False
+
+
 if __name__ == "__main__":
     port = read_json(ROOT / "automation" / "config.json").get("status_port", 8765)
-    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
+    StatusHTTPServer(("127.0.0.1", port), Handler).serve_forever()

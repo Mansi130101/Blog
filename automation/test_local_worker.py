@@ -77,6 +77,19 @@ class EditorialLoopTests(unittest.TestCase):
             self.assertNotIn("123456", json.dumps(result))
             self.assertNotIn("98765", json.dumps(result))
 
+    def test_successful_verification_does_not_hide_last_weekly_failure(self):
+        with tempfile.TemporaryDirectory() as work:
+            runtime = Path(work)
+            (runtime / "last-run.json").write_text(json.dumps({
+                "command": "verify", "status": "success",
+            }))
+            (runtime / "last-weekly-run.json").write_text(json.dumps({
+                "command": "schedule", "status": "blocked", "error": "Human challenge",
+            }))
+            result = status(self.pipeline.root, runtime)
+            self.assertEqual(result["last_run"]["status"], "success")
+            self.assertEqual(result["last_weekly_run"]["error"], "Human challenge")
+
     def test_interaction_requirement_and_theme_rotation(self):
         self.pipeline.config["require_interaction"] = True
         with self.assertRaisesRegex(Blocked, "Your turn"):
