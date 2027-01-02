@@ -319,7 +319,8 @@
       },
       "theme": "Spirituality and self-discovery",
       "scheduled_at": "2027-01-04T18:00:00+05:30",
-      "batch_start": "2027-01-03"
+      "batch_start": "2027-01-03",
+      "medium_draft_url": "https://medium.com/p/f1e6a99576a8/edit"
     },
     "confidence-through-small-responsibilities": {
       "status": "ready",
