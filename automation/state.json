@@ -568,6 +568,43 @@
       "theme": "Blogging and reader-first communication",
       "scheduled_at": "2027-01-08T09:00:00+05:30",
       "batch_start": "2027-01-03"
+    },
+    "reading-comprehension-finding-the-argument-before-the-answer": {
+      "status": "ready",
+      "title": "Reading comprehension: finding the argument before the answer.",
+      "tags": [
+        "GRE",
+        "Reading comprehension",
+        "Study strategies"
+      ],
+      "illustration": {
+        "title": "Four checks for finding the library argument",
+        "alt": "Numbered explanation: 1 survey interest, 2 attendance limits, 3 a limited trial recommendation, and 4 why answer B preserves the argument.",
+        "caption": "Read the explanation in numbered order: distinguish expressed interest from attendance, preserve uncertainty, identify the trial recommendation, and match it to answer B.",
+        "layout": "path",
+        "palette": "indigo",
+        "steps": [
+          {
+            "label": "1. Survey signal",
+            "detail": "Respondents want after-work access. Expressed interest does not establish future attendance."
+          },
+          {
+            "label": "2. Attendance limit",
+            "detail": "Existing evening attendance is low, but inconvenient days are only a possible explanation."
+          },
+          {
+            "label": "3. Qualified recommendation",
+            "detail": "Test one additional evening and assess attendance before making a permanent change."
+          },
+          {
+            "label": "4. Match the main point",
+            "detail": "Answer B preserves the limited trial. A and C claim more certainty than the passage supports."
+          }
+        ]
+      },
+      "theme": "GRE preparation and learning strategies",
+      "scheduled_at": "2027-01-08T18:00:00+05:30",
+      "batch_start": "2027-01-03"
     }
   },
   "weekly_batches": {
@@ -583,7 +620,8 @@
         "2027-01-06T18:00:00+05:30": "how-do-we-know-a-computer-vision-model-is-any-good",
         "2027-01-07T09:00:00+05:30": "gratitude-beyond-a-daily-list",
         "2027-01-07T18:00:00+05:30": "a-minimum-routine-for-a-difficult-week",
-        "2027-01-08T09:00:00+05:30": "an-accessibility-checklist-for-a-medium-article"
+        "2027-01-08T09:00:00+05:30": "an-accessibility-checklist-for-a-medium-article",
+        "2027-01-08T18:00:00+05:30": "reading-comprehension-finding-the-argument-before-the-answer"
       },
       "created_at": "2027-01-02T17:48:01.234921+05:30"
     }
