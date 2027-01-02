@@ -227,7 +227,8 @@
       },
       "theme": "GRE preparation and learning strategies",
       "scheduled_at": "2027-01-03T18:00:00+05:30",
-      "batch_start": "2027-01-03"
+      "batch_start": "2027-01-03",
+      "medium_draft_url": "https://medium.com/p/7c596b7721ca/edit"
     },
     "transfer-learning-in-practice-freeze-fine-tune-or-start-fresh": {
       "status": "ready",
