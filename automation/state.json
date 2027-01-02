@@ -135,7 +135,7 @@
       "follow_up_id": "followup-5e6898d611290bc6"
     },
     "from-a-scattered-idea-to-a-useful-outline": {
-      "status": "scheduling",
+      "status": "ready",
       "title": "From a scattered idea to a useful outline.",
       "tags": [
         "Blogging",
@@ -176,12 +176,9 @@
       "last_prepublication_failure": "local-20261229T123005Z-e84c4eb7",
       "scheduled_at": "2027-01-03T09:00:00+05:30",
       "batch_start": "2027-01-03",
-      "last_scheduling_failure": "weekly-8cb436a7cf8b412aaad33c691cb9df11",
-      "last_scheduling_error": "Medium requires a human login or Cloudflare challenge; no automatic retry.",
-      "reconciliation_note": "Failure was in the initial editor/account check, before preparing a Medium draft. No prepared-draft artifact or submission marker was created.",
-      "attempt": "weekly-35c2e90e3aa646ceb75a45c5868f5607",
-      "medium_user_id": "mansiuniyal130101",
-      "publishing_method": "browser-schedule"
+      "last_scheduling_failure": "weekly-35c2e90e3aa646ceb75a45c5868f5607",
+      "last_scheduling_error": "Medium requires a human login or Cloudflare challenge; no automatic retry. Page: Attention Required! | Cloudflare https://medium.com/new-story",
+      "reconciliation_note": "Failure was in the initial editor/account check, before preparing a Medium draft. No prepared-draft artifact or submission marker was created."
     },
     "remembering-vocabulary-through-context-not-isolated-lists": {
       "status": "ready",
