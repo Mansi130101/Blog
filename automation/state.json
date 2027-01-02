@@ -709,7 +709,8 @@
         "2027-01-09T09:00:00+05:30": "rag-fine-tuning-or-a-better-prompt",
         "2027-01-09T18:00:00+05:30": "devotion-discipline-and-the-need-to-be-perfect"
       },
-      "created_at": "2027-01-02T17:48:01.234921+05:30"
+      "created_at": "2027-01-02T17:48:01.234921+05:30",
+      "prepared_at": "2027-01-02T18:05:14.716965+05:30"
     }
   }
 }
