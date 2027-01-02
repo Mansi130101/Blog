@@ -298,6 +298,43 @@
       "theme": "Spirituality and self-discovery",
       "scheduled_at": "2027-01-04T18:00:00+05:30",
       "batch_start": "2027-01-03"
+    },
+    "confidence-through-small-responsibilities": {
+      "status": "ready",
+      "title": "Confidence through small responsibilities.",
+      "tags": [
+        "Confidence",
+        "Personal growth",
+        "Parenting"
+      ],
+      "illustration": {
+        "title": "Small responsibility, supported ownership",
+        "alt": "Four numbered explanations show Sam choosing a bag-packing task, checking three items, correcting an omission with support, and noticing a repeatable action.",
+        "caption": "Sam\u2019s hypothetical bag-packing example: 1. Agree on the task. 2. Check the three items. 3. Correct an omission. 4. Notice useful effort. Numbers indicate explanation order, not measured progress.",
+        "layout": "cards",
+        "palette": "sage",
+        "steps": [
+          {
+            "label": "Agree on the task",
+            "detail": "Sam will pack a folder, notebook, and pencil case; an adult makes sure the items are available."
+          },
+          {
+            "label": "Check the three items",
+            "detail": "Sam compares the packed bag with the written checklist before the adult steps in."
+          },
+          {
+            "label": "Correct an omission",
+            "detail": "If the notebook is missing, Sam uses the checklist to find the gap, with help available."
+          },
+          {
+            "label": "Notice useful effort",
+            "detail": "Feedback names Sam\u2019s checking and correction, without treating success as a measure of personal worth."
+          }
+        ]
+      },
+      "theme": "Personal growth and everyday confidence",
+      "scheduled_at": "2027-01-05T09:00:00+05:30",
+      "batch_start": "2027-01-03"
     }
   },
   "weekly_batches": {
@@ -306,7 +343,8 @@
         "2027-01-03T09:00:00+05:30": "from-a-scattered-idea-to-a-useful-outline",
         "2027-01-03T18:00:00+05:30": "remembering-vocabulary-through-context-not-isolated-lists",
         "2027-01-04T09:00:00+05:30": "transfer-learning-in-practice-freeze-fine-tune-or-start-fresh",
-        "2027-01-04T18:00:00+05:30": "meditation-when-the-mind-will-not-sit-still"
+        "2027-01-04T18:00:00+05:30": "meditation-when-the-mind-will-not-sit-still",
+        "2027-01-05T09:00:00+05:30": "confidence-through-small-responsibilities"
       },
       "created_at": "2027-01-02T17:48:01.234921+05:30"
     }
