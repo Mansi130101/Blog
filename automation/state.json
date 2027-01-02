@@ -451,6 +451,44 @@
       "theme": "AI and machine learning",
       "scheduled_at": "2027-01-06T18:00:00+05:30",
       "batch_start": "2027-01-03"
+    },
+    "gratitude-beyond-a-daily-list": {
+      "status": "ready",
+      "title": "Gratitude beyond a daily list.",
+      "tags": [
+        "Gratitude",
+        "Spirituality",
+        "Everyday care",
+        "Self-discovery"
+      ],
+      "illustration": {
+        "title": "Gratitude made practical",
+        "alt": "Four numbered explanations: 1 notice the neighbor\u2019s soup, 2 give specific thanks, 3 ask about groceries, and 4 deliver requested items without expecting praise.",
+        "caption": "A hypothetical example of appreciation becoming care: notice the contribution, thank the neighbor, ask what is useful, and fulfill the agreed grocery request.",
+        "layout": "cards",
+        "palette": "sage",
+        "steps": [
+          {
+            "label": "1. Notice the contribution",
+            "detail": "The neighbor\u2019s soup made dinner easier during a busy week."
+          },
+          {
+            "label": "2. Give specific thanks",
+            "detail": "Return the clean container and acknowledge the effort behind the meal."
+          },
+          {
+            "label": "3. Ask what would help",
+            "detail": "Offer to pick up groceries; agree on the requested bread, milk, and reimbursement."
+          },
+          {
+            "label": "4. Follow through without a reward",
+            "detail": "Deliver the agreed items without requiring praise or a returned favor."
+          }
+        ]
+      },
+      "theme": "Spirituality and self-discovery",
+      "scheduled_at": "2027-01-07T09:00:00+05:30",
+      "batch_start": "2027-01-03"
     }
   },
   "weekly_batches": {
@@ -463,7 +501,8 @@
         "2027-01-05T09:00:00+05:30": "confidence-through-small-responsibilities",
         "2027-01-05T18:00:00+05:30": "editing-a-technical-paragraph-for-a-beginner",
         "2027-01-06T09:00:00+05:30": "how-to-review-a-wrong-verbal-answer",
-        "2027-01-06T18:00:00+05:30": "how-do-we-know-a-computer-vision-model-is-any-good"
+        "2027-01-06T18:00:00+05:30": "how-do-we-know-a-computer-vision-model-is-any-good",
+        "2027-01-07T09:00:00+05:30": "gratitude-beyond-a-daily-list"
       },
       "created_at": "2027-01-02T17:48:01.234921+05:30"
     }
